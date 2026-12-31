@@ -1,0 +1,1169 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Bilinear and Two-Step Nilpotent Ergodic Averages Collapse into Centralizer Boxes},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\I}{\mathcal{I}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\QQ}{\mathcal{Q}}
+\newcommand{\TT}{\mathcal{T}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\NN}{\mathcal{N}}
+\newcommand{\conj}{\mathcal{C}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{id}}
+
+\title[Centralizer boxes for nilpotent ergodic averages]{Bilinear and Two-Step Nilpotent Ergodic Averages Collapse into Centralizer Boxes}
+\author{Dave Goel}
+\subjclass[2020]{Primary 37A30; Secondary 37A15, 37A25, 37A35}
+\keywords{nilpotent group actions, multiple ergodic averages, Gowers uniformity norms, nilsequences, commutator-box peeling, Pinsker factor, Gaussian actions}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25853258}{December 31, 2026, 23:55 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/MMNNW.TQJBN}{mathpreprints.org/MMNNW.TQJBN}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+While $L^2$-norm convergence of multiple ergodic averages for measure-preserving actions of nilpotent groups was established by Walsh, almost-everywhere pointwise convergence and pointwise Gowers uniformity beyond distal systems remain widely open, even for linear bilinear averages $\frac{1}{N}\sum_{n=1}^N f_1(T_U^n x)\,f_2(T_V^n x)$ of the discrete Heisenberg group $H_3(\mathbb{Z})$. We introduce \emph{commutator-box peeling}, a quantitative finite-scale reduction method that collapses non-abelian nilpotent multiple ergodic averages and all integrated finite-interval Gowers $U^{s+1}([1,N])$-moments of $\prod_{m=1}^k f_m(T_m^n x)$---for arbitrary distinct pairs in $c$-step nilpotent groups and arbitrary pairwise distinct $k$-tuples in $2$-step nilpotent groups---into explicit finite-scale boxes supported inside the centralizer $C_G(T_l)$, and inside the abelian subgroup $\langle T_l,Z(G)\rangle$ whenever $G$ is $2$-step nilpotent and $T_l$ fails to commute with every other $T_m$ (or whenever the Engel length equals $c$ for $c$-step pairs).
+
+First, for any two transformations $U,V$ in a $c$-step nilpotent group $G$ of arbitrary step $c\ge 1$, an exact iterated-commutator identity reduces every finite-interval Gowers $U^{s+1}([1,N])$-moment and every weighted $L^2$-average (uniformly over $1$-bounded weights) in $r\le c$ steps, with explicit constant $2^{s+2}$ independent of $c$, to a commuting $(s+2)$-fold box along $(U,y_r(h))$ where $y_r$ is the terminal Engel commutator. Second, for arbitrary $k\ge 2$ pairwise distinct elements $T_1,\ldots,T_k$ of any $2$-step nilpotent group $G$, a two-phase commuting/non-commuting symbolic PET reduction with a zero-shift specialization invariant and closed-form central PET collapses every Gowers $U^{s+1}([1,N])$-moment and weighted $L^2$-average into a non-degenerate box inside $C_G(T_l)$.
+
+Even though every homomorphism $G\to\mathbb{Z}$ vanishes on $[G,G]$, restricting to the subgroup $H\le C_G(T_l)$ containing the commutator box permits $l$-transverse homomorphisms $\phi:H\to\mathbb{Z}$ that do not vanish on commutators. This yields quantitative $N^{-\gamma}$ Gowers decay for $H$-covariant $\phi$-martingale differences, unconditional simultaneous-nilsequence reduction to the abelian-subgroup Pinsker factor $\Pi_H(X)$ (strictly refining the full-group Pinsker factor $\Pi_G(X)$), and unconditional simultaneous-nilsequence convergence for Bernoulli and $K$-subgroup actions. Inside zero $H_3(\mathbb{Z})$-entropy (where $\Pi_{H_3(\mathbb{Z})}(X)=\mathcal{B}$), we exhibit an explicit faithful automorphism action of $H_3(\mathbb{Z})$ on the solenoid product $\Sigma_6^{\mathbb{Z}}$ with $h_{H_3(\mathbb{Z})}(\Sigma_6^{\mathbb{Z}})=0$ yet trivial subgroup half-space tails for every non-central element outside $\langle V,Z\rangle$, proving simultaneous-nilsequence convergence for all pairwise distinct non-identity $k$-tuples with at most one element in $\langle V,Z\rangle$. Finally, combining commutator-box peeling with a self-contained Mal'cev coordinate word-length bound and edge-cover Gowers boosting removes the $\alpha>1$ Borel--Cantelli barrier for pointwise Gowers uniformity and simultaneous-nilsequence convergence of stationary real Gaussian actions of finitely generated nilpotent groups $G$ with arbitrarily slow logarithmic covariance decay $|\varphi(g)|=O((\log(2+|g|_G))^{-\alpha})$ ($\alpha>0$; fixed arbitrary bounded weights for $\alpha>2^{r_0-1}$), separated from half-space peeling by an explicit zero-$H_3(\mathbb{Z})$-entropy singular Riesz-product Gaussian Heisenberg action whose finite coordinate-grid half-space tails on $\langle U,Z\rangle$ and $\langle V,Z\rangle$ are full. A quantitative multiple-mixing criterion and a sharpness counterexample complete the paper.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/MMNNW.TQJBN}{mathpreprints.org/MMNNW.TQJBN} and \href{https://github.com/david44hello/paper_pointwise_gowers_nilpotent_groups/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-31, 23:55 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25853258}{doi:10.5281/zenodo.25853258} (latest \href{https://doi.org/10.5281/zenodo.25853257}{25853257}) \textperiodcentered{} \href{https://github.com/david44hello/paper_pointwise_gowers_nilpotent_groups/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_pointwise_gowers_nilpotent_groups/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $G$ be a countable $c$-step nilpotent group ($c\ge 1$) with lower central series
+\[
+ G = G_1 \trianglerighteq G_2 \trianglerighteq \cdots \trianglerighteq G_c \trianglerighteq G_{c+1} = \{1\},
+ \qquad G_{j+1} := [G,G_j],
+\]
+where $[a,b] := aba^{-1}b^{-1}$, let $Z(G)$ denote the center of $G$, and let $C_G(g):=\{h\in G : [g,h]=1\}$ denote the centralizer of $g\in G$. A \emph{measure-preserving left $G$-system} $(X,\B,\mu,G)$ consists of a standard probability space $(X,\B,\mu)$ together with invertible measure-preserving transformations $T_g:X\to X$ ($g\in G$) satisfying $T_{gh}=T_g\circ T_h$ and $T_1=\id_X$. Throughout, all $\sigma$-algebra equalities, inclusions, and measurability statements for $L^2$-limits are understood modulo $\mu$-null sets. Given $k\ge 1$, elements $T_1,\ldots,T_k\in G$ (we frequently write $T_m$ for both the group element and the transformation $T_{T_m}$ when no confusion can arise), bounded measurable functions $f_1,\ldots,f_k\in L^\infty(X)$, and a bounded weight sequence $w=(w_n)_{n\in\N}\in\ell^\infty(\N)$, we study the weighted multiple ergodic averages
+\begin{equation}\label{eq:avg}
+ A_N(w;f_1,\ldots,f_k)(x) := \frac{1}{N}\sum_{n=1}^{N} w_n \prod_{m=1}^{k} f_m(T_m^n x)
+\end{equation}
+and the finite-interval Gowers uniformity norms of the orbit product
+\begin{equation}\label{eq:gx}
+ g_x(n) := \prod_{m=1}^{k} f_m(T_m^n x), \qquad \tilde g_{x,N}(n) := g_x(n)\mathbf{1}_{[1,N]}(n).
+\end{equation}
+
+In a landmark paper, Walsh~\cite{Walsh} proved that the unweighted averages~\eqref{eq:avg} (and indeed general polynomial nilpotent averages) converge in $L^2(\mu)$ for every measure-preserving action of a nilpotent group $G$, extending the commuting norm-convergence theorem of Tao~\cite{Tao}, the commuting ergodic box-seminorm framework of Host~\cite{Host}, and the single-transformation characteristic-factor theory of Host and Kra~\cite{HK05}. Walsh's argument, however, relies on an infinitary Hilbert-space energy increment and yields neither quantitative convergence rates nor almost-everywhere pointwise convergence. For pointwise convergence of multiple ergodic averages, decisive progress beyond single transformations has been achieved for distal systems by Huang, Shao, and Ye~\cite{HSY} and Donoso and Sun~\cite{DonosoSun}, whereas almost-everywhere convergence for general non-abelian nilpotent group actions---even for the simplest linear bilinear average $\frac{1}{N}\sum_{n=1}^N f_1(U^n x)\,f_2(V^n x)$ of the discrete Heisenberg group $H_3(\Z)=\langle U,V,Z : [U,V]=Z,\;[U,Z]=[V,Z]=1\rangle$---remains open in full generality.
+
+The purpose of this paper is to establish a quantitative, completely self-contained finite-scale framework (modulo the published nilsequence uniformity criterion of Host and Kra~\cite{HK} and equidistribution of nilmanifold orbits of Leibman~\cite{Leibman}) that yields almost-everywhere vanishing of all finite-interval Gowers norms, simultaneous convergence along all nilsequences of every finite step, and (for zero-mean or orthogonal-to-tail observables under the half-space, multiple-mixing, or $\alpha>2^{r_0-1}$ Gaussian hypotheses of Theorems~\ref{thm:halfspace}, \ref{thm:gaussian}(a), and~\ref{thm:mixing}(a)) almost-everywhere vanishing for fixed arbitrary bounded weights across broad classes of non-abelian nilpotent group actions: actions with non-trivial abelian-subgroup Pinsker or half-space structure, zero-entropy algebraic solenoid actions of $H_3(\Z)$, and arbitrarily slow logarithmic-decay Gaussian actions of finitely generated nilpotent groups. A companion paper~\cite{GoelCommuting} develops a finite-scale box-seminorm framework for commuting ($\Z^r$) actions; the present paper is completely self-contained (with no logical dependence on~\cite{GoelCommuting}) and addresses the non-abelian nilpotent setting, where every homomorphism $G\to\Z$ vanishes identically on $[G,G]$.
+
+\subsection*{Idea of the proof: commutator-box peeling}
+A basic obstruction separates non-abelian nilpotent groups from abelian groups $\Z^r$: every group homomorphism $\phi:G\to\Z$ vanishes identically on the commutator subgroup $[G,G]$, so naive full-group half-space filtrations cannot separate vertices shifted by commutators. Our central mechanism, which we call \emph{commutator-box peeling}, bypasses this obstruction in two stages.
+
+First, for any pair $U,V$ in a $c$-step nilpotent group $G$, setting $q_0(n)=U^n V^{-n}$ and iterating the discrete derivative $q_j(n)=q_{j-1}(n+h_j)q_{j-1}(n)^{-1}$ yields the exact group identity
+\[
+ q_j(n) = U^{n+h_1}\,x_j(h_1,\ldots,h_j)\,U^{-(n+h_1)} \qquad (j\ge 2),
+\]
+where $x_1(h_1)=V^{-h_1}$ and $x_{j+1}=[U^{h_{j+1}},x_j]$. At the terminal Engel length $r=r(U,V)\le c$, the terminal commuting shift $y_r(h)$ (equal to $(UV^{-1})^{h_1}$ for $r=1$ and to $x_r(h)$ for $r\ge 2$) commutes with $U$, so $q_r(n)=y_r(h)$ becomes independent of $n$. Repeated van der Corput differencing (combined with a four-line universal weight-elimination lemma) collapses every finite-interval Gowers $U^{s+1}([1,N])$-moment and every weighted $L^2$-average of $f_1(U^n x)f_2(V^n x)$ into a single-slot \emph{commuting} box of $f_1$ along $(U,y_r(h))$ inside $C_G(U)$, with explicit constant $2^{s+2}$ independent of $c$ (Theorem~\ref{thm:engel}).
+
+Second, for arbitrary $k\ge 2$ distinct elements $T_1,\ldots,T_k$ of any $2$-step nilpotent group $G$, we partition the non-target slots into those commuting with $T_l$ ($\CC$) and those not commuting with $T_l$ ($\NN$), and run a two-phase symbolic nilpotent PET reduction eliminating $\CC$ before $\NN$. A \emph{zero-shift specialization invariant} proves that the $\CC$-phase factors out as a single pre-box inside $C_G(T_l)$ while every $\NN$-phase bit introduces a fresh linear-in-$n$ central frequency $[T_l,T_{m(t-1)}]^{-h_t}\in Z(G)\setminus\{1\}$. All resulting central frequencies are pairwise distinct, so closed-form central PET collapses the entire $k$-fold average into a single surviving copy whose non-commuting prefix cancels by measure-preservation, leaving a non-degenerate box entirely inside $C_G(T_l)$---and entirely inside the abelian subgroup $\langle T_l,Z(G)\rangle$ whenever $\CC=\emptyset$ (Theorem~\ref{thm:2step}).
+
+Because the final box lives inside the subgroup $H\le C_G(T_l)$ rather than all of $G$, homomorphisms $\phi:H\to\Z$ \emph{can} be nonzero on commutators. This unlocks quantitative $N^{-\gamma}$ martingale-difference peeling and unconditional reduction to the abelian-subgroup Pinsker factor $\Pi_H(X)$ (Theorem~\ref{thm:halfspace} and Corollary~\ref{cor:pinsker}), an explicit zero-$H_3(\Z)$-entropy solenoid action on $\Sigma_6^\Z$ with trivial subgroup half-space tails built via a quadratic valuation shift (Theorem~\ref{thm:solenoid}), and---via self-contained Mal'cev polynomial coordinates and edge-cover Gowers boosting---unconditional simultaneous-nilsequence convergence for Gaussian $G$-actions with arbitrarily slow logarithmic decay $(\log(2+|g|_G))^{-\alpha}$, $\alpha>0$ (Theorem~\ref{thm:gaussian}).
+
+\subsection{Finite-interval Gowers norms and nilsequences}\label{sec:defs}
+For a sequence $a:\Z\to\C$ supported on $[1,N]=\{1,\ldots,N\}$ ($N\ge 1$) and an integer $q\ge 1$, define its finite-interval Gowers $U^q([1,N])$-quantity by
+\begin{equation}\label{eq:gowersdef}
+ \|a\|_{U^q([1,N])}^{2^q}
+  := \frac{1}{N^{q+1}}\sum_{n,v_1,\ldots,v_q\in\Z}
+     \prod_{\omega\in\{0,1\}^q}\conj^{|\omega|} a(n+\omega\cdot v),
+\end{equation}
+where $\conj(z):=\overline{z}$, $|\omega|:=\sum_{j=1}^q \omega_j$, and $\omega\cdot v:=\sum_{j=1}^q \omega_j v_j$. For $q=1$ this gives $\|a\|_{U^1([1,N])}=|\frac{1}{N}\sum_{n=1}^N a(n)|$; for $q\ge 2$, Lemma~\ref{lem:gowers}(a) records that $\|\cdot\|_{U^q([1,N])}$ is a norm on functions supported on $[1,N]$ satisfying Gowers--Cauchy--Schwarz and $\|a\|_{U^q([1,N])}\le 2^{1/4}\|a\|_{U^{q+1}([1,N])}$. For any integer $N\ge 1$, we write
+\[
+ \E_{|h|<N} F(h) := \frac{1}{2N-1}\sum_{h=-(N-1)}^{N-1} F(h),
+ \qquad
+ \E_{h\in(-N,N)^m} F(h) := \frac{1}{(2N-1)^m}\sum_{h\in(-N,N)^m\cap\Z^m} F(h).
+\]
+
+Following~\cite{HK}, for an integer $d\ge 1$, a \emph{basic $d$-step nilsequence} is a sequence of the form $\psi(n)=F(g^n x_0)$, where $N_0/\Gamma$ is a $d$-step nilmanifold (the quotient of a $d$-step nilpotent Lie group $N_0$ by a discrete cocompact subgroup $\Gamma$), $g\in N_0$, $x_0\in N_0/\Gamma$, and $F\in C(N_0/\Gamma)$. A \emph{$d$-step nilsequence} is a uniform limit on $\Z$ of basic $d$-step nilsequences; a $0$-step nilsequence is a constant sequence. Throughout, we write $e(t):=e^{2\pi\mathrm{i}t}$ for $t\in\R$.
+
+\subsection{Statements of main results}\label{sec:results}
+
+Our first theorem is the exact $c$-step Engel-commutator box reduction for pairs of non-commuting transformations in a nilpotent group of arbitrary step $c\ge 1$.
+
+\begin{definition}[Engel length and terminal Engel commutator]\label{def:engel}
+Let $G$ be a $c$-step nilpotent group and let $U,V\in G$ with $U\ne 1$ and $U\ne V$. Define maps $x_j:\Z^j\to G_j$ ($j\ge 1$) recursively by
+\[
+ x_1(h_1) := V^{-h_1}, \qquad x_{j+1}(h_1,\ldots,h_{j+1}) := \big[U^{h_{j+1}},\,x_j(h_1,\ldots,h_j)\big].
+\]
+Since $G_{c+1}=\{1\}$, we have $x_{c+1}\equiv 1$. The \emph{Engel length} $r=r(U,V)\in\{1,\ldots,c\}$ of $V$ with respect to $U$ is defined by setting $r(U,V):=1$ whenever $[U,V]=1$ (which covers the case $V=1$ as well), and when $[U,V]\ne 1$ taking $r(U,V)\in\{2,\ldots,c\}$ to be the largest integer $r\ge 2$ such that $x_r$ is not identically $1$ (such $r$ exists since $x_2(1,1)=[U,V^{-1}]\ne 1$ and $x_{c+1}\equiv 1$, and satisfies $[U,x_r(h)]=1$ for all $h\in\Z^r$). Define the \emph{terminal commuting shift} $y_r:\Z^r\to C_G(U)$ by
+\[
+ y_r(h_1,\ldots,h_r) := \begin{cases} (UV^{-1})^{h_1} & \text{if } r=1\text{ (i.e.\ }[U,V]=1\text{)}, \\ x_r(h_1,\ldots,h_r) & \text{if } r\ge 2. \end{cases}
+\]
+We write $H_{U,V}:=\langle U,\{y_r(h):h\in\Z^r\}\rangle\le C_G(U)$.
+\end{definition}
+
+Note that for every $h\in\Z^r$, $y_r(h)$ commutes with $U$ and $y_r$ is not identically $1$ (since $U\ne V$ when $r=1$, and by definition of $r$ when $r\ge 2$). Moreover, whenever $r=c$ (in particular, for every non-commuting pair in any $2$-step nilpotent group, every non-commuting pair with $[U,[U,V]]\ne 1$ in a $3$-step nilpotent group, every generating pair $(U,V)$ of a $2$-generated free $c$-step nilpotent group, and every adapted generating pair $(U,V)$ with $\operatorname{ad}_U^{c-1}(V)\ne 1$ of a $2$-generated $c$-step filiform group), $y_r(h)\in G_c\subseteq Z(G)$, so $H_{U,V}\subseteq\langle U,Z(G)\rangle$ is abelian.
+
+\begin{theorem}[Exact $c$-step Engel-commutator box reduction]\label{thm:engel}
+Let $(X,\B,\mu,G)$ be a measure-preserving left action of a $c$-step nilpotent group $G$ ($c\ge 1$), let $U,V\in G$ satisfy $U\ne 1$ and $U\ne V$, and let $r=r(U,V)\in\{1,\ldots,c\}$ and $y_r:\Z^r\to C_G(U)$ be as in Definition~\ref{def:engel}. For all $f_1,f_2\in L^\infty(X)$ with $\|f_1\|_\infty,\|f_2\|_\infty\le 1$, every integer $s\ge 0$, and every $N\ge 1$, writing $g_x(n):=f_1(U^n x)f_2(V^n x)$ and $\tilde g_{x,N}:=g_x\mathbf{1}_{[1,N]}$, we have:
+\begin{enumerate}
+ \item[\textup{(a)}] \emph{(Gowers $U^{s+1}$ bound.)}
+ \begin{equation}\label{eq:engel_gowers}
+  \int_X \|\tilde g_{x,N}\|_{U^{s+1}([1,N])}^{2^{s+1}}\,d\mu(x)
+   \le 2^{s+2}\left(\E_{v\in(-N,N)^{s+1}}\E_{h\in(-N,N)^r}\big|I_{U,y_r}(f_1;v,h)\big|\right)^{2^{-r}},
+ \end{equation}
+ where $I_{U,y_r}(f_1;v,h)$ is the commuting $(s+2)$-fold box integral
+ \begin{equation}\label{eq:engel_box}
+  I_{U,y_r}(f_1;v,h)
+   := \int_X \prod_{\omega\in\{0,1\}^{s+1}}\prod_{\epsilon\in\{0,1\}}
+      \conj^{|\omega|+\epsilon} f_1\big(T_{U^{\omega\cdot v} y_r(h)^\epsilon} w\big)\,d\mu(w).
+ \end{equation}
+ \item[\textup{(b)}] \emph{(Uniformly weighted $L^2$ bound.)} Uniformly over all sequences $w=(w_n)_{n\in\N}$ with $|w_n|\le 1$,
+ \begin{equation}\label{eq:engel_L2}
+  \left\|\frac{1}{N}\sum_{n=1}^{N} w_n f_1(U^n x)f_2(V^n x)\right\|_{L^2(X)}^2
+   \le 2\left(\E_{v_1\in(-N,N)}\E_{h\in(-N,N)^r}\big|I_{U,y_r}(f_1;v_1,h)\big|^2\right)^{2^{-(r+1)}},
+ \end{equation}
+ where $I_{U,y_r}(f_1;v_1,h)$ is~\eqref{eq:engel_box} with $s=0$.
+\end{enumerate}
+\end{theorem}
+
+Our second theorem extends commutator-box peeling to arbitrary $k\ge 2$ pairwise distinct elements of any $2$-step nilpotent group $G$.
+
+\begin{theorem}[Two-phase $k$-fold central-box reduction for $2$-step nilpotent groups]\label{thm:2step}
+Let $(X,\B,\mu,G)$ be a measure-preserving left action of a $2$-step nilpotent group $G$ (so $[G,G]\subseteq Z(G)$). Let $k\ge 2$, let $T_1,\ldots,T_k\in G$ be pairwise distinct, fix a target slot $l\in\{1,\ldots,k\}$ with $T_l\ne 1$, and partition $\{1,\ldots,k\}\setminus\{l\}=\CC\sqcup\NN$ where
+\[
+ \CC := \{m\ne l : [T_l,T_m]=1\}, \qquad \NN := \{m\ne l : [T_l,T_m]\ne 1\}.
+\]
+Let $H_l:=C_G(T_l)$ (note that if $\CC=\emptyset$, then the subgroup generated by all shifts below lies entirely inside the abelian subgroup $\langle T_l,Z(G)\rangle$). There exist integers $M_1\ge 0$, $t_0\in\{0,\ldots,M_1+1\}$, $L\ge 0$, and $R\ge 1$ depending only on $(k,T_1,\ldots,T_k,l)$ (with $t_0=0$ and $L\ge 1$ when $\CC=\emptyset$; $t_0\in\{1,\ldots,M_1\}$ and $L\ge 1$ when $\CC\ne\emptyset$ and $\NN\ne\emptyset$; and $t_0=M_1+1,L=0$ when $\NN=\emptyset$), together with explicit maps
+\[
+ d_t:\Z^t\to C_G(T_l)\quad (1\le t\le t_0), \qquad z_j:\Z^{M_1+2}\to Z(G)\quad (1\le j\le L),
+\]
+such that:
+\begin{enumerate}
+ \item[\textup{(i)}] \emph{(Structure and non-degeneracy of box directions.)}
+ \begin{itemize}
+  \item Each $d_t(h_1,\ldots,h_t)$ has $d_t(h_1,\ldots,h_{t-1},0)=1$ and $d_t(0,\ldots,0,h_t)=(T_l T_{m_t}^{-1})^{h_t}$ for some $m_t\in\CC$; moreover $d_t(h_1,\ldots,h_t)\equiv (T_l T_{m_t}^{-1})^{h_t}\pmod{Z(G)}$, and its central factor is an integer-valued polynomial of degree at most $2$ in $(h_1,\ldots,h_t)$ valued in $Z(G)$ (specifically a finite product of powers of commutators $[T_i,T_j]$ with polynomial exponents of degree $\le 2$).
+  \item When $\NN\ne\emptyset$, writing $h=(h_1,\ldots,h_{M_1})\in\Z^{M_1}$, each $z_j(h,h',u_j)=b_j(h,h')^{u_j}$ where $b_j:\Z^{M_1+1}\to Z(G)$ is a homomorphism of the free abelian group $\Z^{M_1+1}$ into $Z(G)$ satisfying either $b_j(0,h')=[T_l,T_{m_*}]^{-h'}$ for some $m_*\in\NN$, or $b_j(0,\ldots,0,h_r,0,\ldots,0)=[T_l,T_{m'_r}]^{\pm h_r}$ for some $r\in\{t_0+1,\ldots,M_1\}$ and $m'_r\in\NN$.
+ \end{itemize}
+ \item[\textup{(ii)}] \emph{(Finite-scale Gowers $U^{s+1}$ and weighted $L^2$ bounds.)} Setting $p:=M_1+1+L$ (or $p:=M_1+1$ when $\NN=\emptyset$) and writing $\mathbf{h}=(h_1,\ldots,h_{M_1},h',u_1,\ldots,u_L)\in\Z^p$, define for every $s\ge 0$, $v\in\Z^{s+1}$, $\mathbf{h}\in\Z^p$, and $(\omega,\tau,\epsilon)\in\{0,1\}^{s+1}\times\{0,1\}^{t_0}\times\{0,1\}^L$ the vertex shift
+ \begin{equation}\label{eq:2step_vertex}
+  g_{\omega,\tau,\epsilon}(v,\mathbf{h})
+   := T_l^{\omega\cdot v}\cdot \Big(\prod_{t=1}^{t_0} d_t(h_1,\ldots,h_t)^{\tau_t}\Big)
+      \cdot \prod_{j=1}^{L} z_j(h,h',u_j)^{\epsilon_j} \;\in\; H_l
+ \end{equation}
+ (where $\prod_{t=1}^{t_0} d_t^{\tau_t}:=d_1^{\tau_1}\cdots d_{t_0}^{\tau_{t_0}}$ is ordered left-to-right, and $h'$ is appended as the $(M_1+1)$-st coordinate of $d_{t_0}$ when $\NN=\emptyset$, so $t_0=M_1+1$ and $L=0$), and the $2^{s+1+t_0+L}$-vertex box integral
+ \begin{equation}\label{eq:2step_box}
+  \mathcal{J}_{s}(f_l;v,\mathbf{h})
+   := \int_X \prod_{\omega\in\{0,1\}^{s+1}}\prod_{\tau\in\{0,1\}^{t_0}}\prod_{\epsilon\in\{0,1\}^{L}}
+      \conj^{|\omega|+|\tau|+|\epsilon|} f_l\big(T_{g_{\omega,\tau,\epsilon}(v,\mathbf{h})}w\big)\,d\mu(w).
+ \end{equation}
+ Then for all $f_1,\ldots,f_k\in L^\infty(X)$ with $\|f_m\|_\infty\le 1$, every $s\ge 0$, and every $N\ge 1$,
+ \begin{equation}\label{eq:2step_gowers}
+  \int_X \|\tilde g_{x,N}\|_{U^{s+1}([1,N])}^{2^{s+1}}\,d\mu(x)
+   \le 2^{s+2}\left(\E_{v\in(-N,N)^{s+1}}\E_{\mathbf{h}\in(-N,N)^p}\big|\mathcal{J}_s(f_l;v,\mathbf{h})\big|\right)^{2^{-R}},
+ \end{equation}
+ and uniformly over all sequences $w=(w_n)_{n\in\N}$ with $|w_n|\le 1$,
+ \begin{equation}\label{eq:2step_L2}
+  \left\|\frac{1}{N}\sum_{n=1}^{N} w_n \prod_{m=1}^{k} f_m(T_m^n x)\right\|_{L^2(X)}^2
+   \le 2\left(\E_{v_1\in(-N,N)}\E_{\mathbf{h}\in(-N,N)^p}\big|\mathcal{J}_0(f_l;v_1,\mathbf{h})\big|^2\right)^{2^{-(R+1)}}.
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Crucially, the outer exponent $2^{-R}$ in~\eqref{eq:2step_gowers} depends \emph{only} on $(k,T_1,\ldots,T_k,l)$ and is completely independent of the Gowers step $s$.
+
+We now pass from finite-scale commutator boxes to almost-everywhere convergence via subgroup half-space filtrations. Let $H\le G$ be a subgroup and $\phi:H\to\Z$ a group homomorphism. An \emph{$H$-covariant $\phi$-filtration} on $(X,\B,\mu,G)$ is an increasing sequence $(\F_m)_{m\in\Z}$ of sub-$\sigma$-algebras of $\B$ satisfying $T_g^{-1}(\F_m)=\F_{m+\phi(g)}$ for all $g\in H$ and $m\in\Z$. Notice that because $\Z$ is abelian, $(T_{gh})^{-1}(\F_m)=T_h^{-1}(T_g^{-1}(\F_m))=\F_{m+\phi(g)+\phi(h)}=\F_{m+\phi(gh)}$ is consistent even if $H$ is non-abelian. We write $\F_\infty:=\bigvee_{m\in\Z}\F_m$ and $\F_{-\infty}:=\bigcap_{m\in\Z}\F_m$.
+
+\begin{definition}[Subgroup $l$-transversality]\label{def:transverse}
+Let $T_1,\ldots,T_k\in G$ be pairwise distinct with $T_l\ne 1$, and assume either:
+\begin{itemize}
+ \item \emph{Case I ($c$-step pairs):} $k=2$, $l=1$, $T_1=U$, $T_2=V$ in an arbitrary $c$-step nilpotent group $G$, $H=H_{U,V}\le C_G(U)$; we call a homomorphism $\phi:H\to\Z$ \emph{$1$-transverse} if $\phi(U)\ne 0$ and $\phi\circ y_r:\Z^r\to\Z$ is not identically zero.
+ \item \emph{Case II ($2$-step $k$-tuples):} $G$ is $2$-step nilpotent, $k\ge 2$, $H=C_G(T_l)$ (or $H=\langle T_l,Z(G)\rangle$ when $\CC=\emptyset$); we call a homomorphism $\phi:H\to\Z$ \emph{$l$-transverse} if
+ \begin{equation}\label{eq:transverse}
+  \phi(T_l)\ne 0, \qquad
+  \phi(T_l T_m^{-1})\ne 0\;\;(\forall m\in\CC), \qquad
+  \phi([T_l,T_m])\ne 0\;\;(\forall m\in\NN).
+ \end{equation}
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Subgroup half-space peeling]\label{thm:halfspace}
+Assume either Case~I or Case~II of Definition~\ref{def:transverse}, let $\phi:H\to\Z$ be an $l$-transverse homomorphism, and let $(\F_m)_{m\in\Z}$ be an $H$-covariant $\phi$-filtration on $(X,\B,\mu,G)$. Let $r_0:=r$ in Case~I and $r_0:=R$ in Case~II.
+\begin{enumerate}
+ \item[\textup{(a)}] \emph{(Quantitative decay for $\phi$-martingale differences.)} There exists a constant $C_0>0$ depending only on $(c,k,T_1,\ldots,T_k,l,\phi)$ such that for every $m_0\in\Z$, every $d\in L^\infty(\F_{m_0})$ with $\E[d\mid\F_{m_0-1}]=0$ and $\|d\|_\infty\le 1$, all $f_m\in L^\infty(X)$ ($m\ne l$) with $\|f_m\|_\infty\le 1$, every integer $s\ge 0$, and every $N\ge 2$, writing $g_x^{(d)}(n):=d(T_l^n x)\prod_{m\ne l}f_m(T_m^n x)$ and $\tilde g_{x,N}^{(d)}:=g_x^{(d)}\mathbf{1}_{[1,N]}$,
+ \begin{equation}\label{eq:hs_gowers}
+  \int_X \|\tilde g_{x,N}^{(d)}\|_{U^{s+1}([1,N])}^{2^{s+1}}\,d\mu(x)
+   \le 2^{s+2}\left(\frac{C_0+s+1}{2N-1}\right)^{2^{-r_0}},
+ \end{equation}
+ and uniformly over all $1$-bounded sequences $w=(w_n)_{n\in\N}$,
+ \begin{equation}\label{eq:hs_L2}
+  \left\|\frac{1}{N}\sum_{n=1}^{N} w_n g_x^{(d)}(n)\right\|_{L^2(X)}^2
+   \le 2\left(\frac{C_0+1}{2N-1}\right)^{2^{-(r_0+1)}}.
+ \end{equation}
+ \item[\textup{(b)}] \emph{(Pointwise Gowers uniformity and simultaneous nilsequence reduction.)} For all $f_1,\ldots,f_k\in L^\infty(X)$ with $f_l\in L^\infty(\F_\infty)$ and $\E[f_l\mid\F_{-\infty}]=0$, there is a conull set $X'\subseteq X$ such that for every $x\in X'$:
+ \begin{enumerate}
+  \item[\textup{(i)}] $\lim_{N\to\infty}\|\tilde g_{x,N}\|_{U^q([1,N])}=0$ for every integer $q\ge 1$;
+  \item[\textup{(ii)}] $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N \psi(n)\,g_x(n)=0$ simultaneously for every nilsequence $\psi$ of every finite step.
+ \end{enumerate}
+ Moreover, for each fixed bounded sequence $w\in\ell^\infty(\N)$, $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N w_n g_x(n)=0$ for $\mu$-almost every $x\in X$.
+\end{enumerate}
+\end{theorem}
+
+When $H$ is a finitely generated abelian subgroup of $G$, every finite partition $\PP$ of $X$ generates an $H$-covariant $\phi$-filtration $\HH_m(\PP):=\bigvee_{\phi(g)\le m} T_g^{-1}\PP$ whose tail $\TT_\phi(\PP):=\bigcap_{m\in\Z}\HH_m(\PP)$ is contained in the abelian-subgroup Pinsker factor $\Pi_H(X)$ (the $\sigma$-algebra of all measurable sets $A\in\B$ whose two-set partition $\{A,A^c\}$ has zero $H$-entropy $h_H(\{A,A^c\})=0$, where $\Tor(H)$ is the torsion subgroup of $H$ and $h_H$ is the F\o lner entropy of $H\cong\Z^d\oplus\Tor(H)$ along the F\o lner sequence $B_N\times\Tor(H)$ with $B_N:=\{0,\ldots,N-1\}^d$, equivalently via any finite-index free abelian subgroup $\Z^d\le H$). Recall more generally that for any countable amenable (in particular, nilpotent) group $G$ with left F\o lner sequence $(F_N)$, the entropy of a finite partition $\PP$ is $h_G(\PP):=\lim_{N\to\infty}|F_N|^{-1}H(\bigvee_{g\in F_N}T_g^{-1}\PP)$ and the system entropy is $h_G(X):=\sup_{\PP}h_G(\PP)$. This yields a completely self-contained sub-Pinsker reduction for non-abelian nilpotent group actions.
+
+\begin{corollary}[Abelian-subgroup Pinsker reduction and $K$-subgroup actions]\label{cor:pinsker}
+Assume either Case~I or Case~II of Definition~\ref{def:transverse}, and suppose in addition that the subgroup $H$ is finitely generated and abelian (which holds automatically in Case~I whenever $r=c$, and in Case~II whenever $G$ is finitely generated and either $\CC=\emptyset$ or $C_G(T_l)$ is abelian---for instance, for every non-central element $T_l\in H_3(\Z)\setminus Z(H_3(\Z))$). Suppose that $U$ and some $y_r(h_0)$ have infinite order in Case~I, or that $T_l$, all $T_l T_m^{-1}$ ($m\in\CC$), and all $[T_l,T_m]$ ($m\in\NN$) have infinite order in Case~II. Then:
+\begin{enumerate}
+ \item[\textup{(a)}] There exists an $l$-transverse homomorphism $\phi:H\to\Z$, and for all $f_1,\ldots,f_k\in L^\infty(X)$ with $\E[f_l\mid\Pi_H(X)]=0$, conclusions~\textup{(i)}, \textup{(ii)}, and the fixed-weight conclusion of Theorem~\ref{thm:halfspace}\textup{(b)} hold.
+ \item[\textup{(b)}] In particular, suppose either that $(X,\mu,G)$ is a Bernoulli shift of a countable torsion-free $c$-step nilpotent group $G$ (restricting in Case~II to the finitely generated subgroup $G_0:=\langle T_1,\ldots,T_k\rangle\le G$ and setting $H_l^{(0)}:=C_{G_0}(T_l)$ or $\langle T_l,Z(G_0)\rangle$ when $\CC=\emptyset$), or that $(X,\mu,G)$ is any measure-preserving action of a torsion-free $c$-step nilpotent group $G$ such that for each relevant slot $l$ the subgroup $H_l$ is finitely generated abelian with trivial Pinsker factor $\Pi_{H_l}(X)=\{\emptyset,X\}$. If $k=2$ with $T_1,T_2\in G\setminus\{1\}$ distinct and $H_{T_1,T_2},H_{T_2,T_1}$ abelian (Case~I), or if $c\le 2$, $k\ge 1$, and $T_1,\ldots,T_k\in G\setminus\{1\}$ are pairwise distinct such that every non-central slot $l$ has $H_l$ (respectively $H_l^{(0)}$) abelian and at most one slot $T_m\in Z(G)$ is central with $\Pi_{\langle T_m\rangle}(X)=\{\emptyset,X\}$ (e.g.\ any pairwise distinct non-identity elements of $H_3(\Z)$ with at most one central element), then for all $f_1,\ldots,f_k\in L^\infty(X)$, for $\mu$-almost every $x\in X$ and simultaneously for every nilsequence $\psi$ of every finite step,
+ \begin{equation}\label{eq:simconv}
+  \lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^{N}\psi(n)\prod_{m=1}^{k} f_m(T_m^n x)
+   = \left(\prod_{m=1}^{k}\int_X f_m\,d\mu\right)\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^{N}\psi(n).
+ \end{equation}
+\end{enumerate}
+\end{corollary}
+
+Because $\Pi_H(X)$ can be strictly smaller than the full-group Pinsker factor $\Pi_G(X)$, commutator-box peeling penetrates deep inside the \emph{zero-$G$-entropy} regime where full-group Pinsker theory is completely vacuous. Our next theorem exhibits an explicit faithful algebraic action of $H_3(\Z)$ with zero $H_3(\Z)$-entropy on which Theorem~\ref{thm:halfspace} nevertheless proves unconditional simultaneous-nilsequence convergence.
+
+\begin{theorem}[Zero-$H_3(\Z)$-entropy solenoid action]\label{thm:solenoid}
+Let $\Sigma_6:=\widehat{\Z[1/6]}$ be the compact abelian $6$-adic solenoid with normalized Haar measure $m_{\Sigma_6}$, and for $r\in\Z[1/6]^\times$ let $\alpha_r:\Sigma_6\to\Sigma_6$ be the dual automorphism $(\alpha_r\chi)(\gamma)=\chi(r\gamma)$. Equip $X:=\Sigma_6^\Z$ with product Haar measure $\mu:=m_{\Sigma_6}^{\otimes\Z}$ and define continuous group automorphisms $T_U,T_V,T_Z:X\to X$ by
+\begin{equation}\label{eq:solenoid_act}
+ (T_U x)_k := x_{k-1}, \qquad
+ (T_V x)_k := \alpha_{3\cdot 2^{-k}}(x_k), \qquad
+ (T_Z x)_k := \alpha_2(x_k) \qquad (k\in\Z).
+\end{equation}
+Then:
+\begin{enumerate}
+ \item[\textup{(a)}] The assignment $(U,V,Z)\mapsto(T_U,T_V,T_Z)$ defines a faithful measure-preserving action of the discrete Heisenberg group $H_3(\Z)$ on $(X,\mu)$ with zero $H_3(\Z)$-entropy: $h_{H_3(\Z)}(X)=0$ along the F\o lner sequence $F_N=\{V^b U^a Z^c:|a|,|b|\le N,\;|c|\le N^2\}$.
+ \item[\textup{(b)}] For every $T=U^a V^b Z^c\in H_3(\Z)$ with $a\ne 0$, letting $T_0=U^{a_0}V^{b_0}$ ($a_0=a/\gcd(a,b)$, $b_0=b/\gcd(a,b)$) generate $C_{H_3(\Z)}(T)=\langle T_0,Z\rangle$, every choice of $\phi(T_0)\in\Z$ and $\phi(Z)=-1$ admits an explicit $C_{H_3(\Z)}(T)$-covariant $\phi$-filtration $(\F_m)_{m\in\Z}$ with $\F_\infty=\B(X)$ and trivial tail $\F_{-\infty}=\{\emptyset,X\}$. Moreover, every non-identity $T=V^b Z^c\in\langle V,Z\rangle\setminus\{1\}$ admits a $\langle T\rangle$-covariant $\phi$-filtration (with $\phi(T)\ne 0$) satisfying $\F_\infty=\B(X)$ and trivial tail $\F_{-\infty}=\{\emptyset,X\}$.
+ \item[\textup{(c)}] Consequently, for every $k\ge 1$, every pairwise distinct $T_1,\ldots,T_k\in H_3(\Z)\setminus\{1\}$ such that at most one $T_m$ lies in $\langle V,Z\rangle$ (in particular, all pairs $(U,V)$, all triples $(U,V,UV)$, and all tuples of elements $U^{a_m}V^{b_m}Z^{c_m}$ with $a_m\ne 0$), and all $f_1,\ldots,f_k\in L^\infty(X)$, the simultaneous-nilsequence convergence~\eqref{eq:simconv} holds for $\mu$-almost every $x\in X$.
+\end{enumerate}
+\end{theorem}
+
+Next, we turn to stationary real Gaussian actions of finitely generated nilpotent groups. Let $G$ be a finitely generated $c$-step nilpotent group with word metric $|\cdot|_G$ relative to a fixed finite symmetric generating set $S$, and let $\Tor(G)$ denote the finite normal subgroup of torsion elements of $G$ (Lemma~\ref{lem:malcev}(a)). Given a symmetric positive-definite function $\varphi:G\to\R$ ($\varphi(g^{-1})=\varphi(g)$ and $\sum_{i,j}\lambda_i\overline{\lambda_j}\varphi(g_i^{-1}g_j)\ge 0$ for all finite $\{g_i\}\subset G$, $\{\lambda_i\}\subset\C$) with $\varphi(1)>0$, Kolmogorov's extension theorem produces a centered real Gaussian process $(Y_u)_{u\in G}$ on $(X_\varphi,\B,\mu_\varphi)=(\R^G,\B(\R^G),\mu_\varphi)$ with covariance $\E[Y_u Y_{u'}]=\varphi(u^{-1}u')$, on which $G$ acts measure-preservingly from the left by $(T_g y)(u):=y(g^{-1}u)$.
+
+\begin{theorem}[Edge-cover Gowers boosting for nilpotent Gaussian actions and zero-entropy singular separation]\label{thm:gaussian}
+Let $G$ be a finitely generated $c$-step nilpotent group with word metric $|\cdot|_G$. Assume either:
+\begin{itemize}
+ \item \emph{Case I ($c$-step pairs):} $k=2$, $l=1$, $T_1=U,T_2=V\in G$ with $U\notin\Tor(G)$ and $y_r(\Z^r)\not\subseteq\Tor(G)$ (automatic when $G$ is torsion-free and $U\ne 1,U\ne V$); or
+ \item \emph{Case II ($2$-step $k$-tuples):} $c\le 2$, $k\ge 2$, $T_1,\ldots,T_k\in G$ pairwise distinct with $T_l\notin\Tor(G)$, $T_l T_m^{-1}\notin\Tor(G)$ for all $m\in\CC$, and $[T_l,T_m]\notin\Tor(G)$ for all $m\in\NN$ (automatic when $G$ is torsion-free and $T_l\ne 1$).
+\end{itemize}
+Let $(X_\varphi,\mu_\varphi,G)$ be a stationary real Gaussian $G$-action whose covariance satisfies
+\begin{equation}\label{eq:logdecay}
+ |\varphi(g)| \le C_\varphi\big(\log(2+|g|_G)\big)^{-\alpha} \qquad \forall g\in G
+\end{equation}
+for some constants $C_\varphi>0$ and \emph{any} $\alpha>0$.
+\begin{enumerate}
+ \item[\textup{(a)}] \emph{(Product factor reduction for arbitrary $\alpha>0$.)} Let $(X_0,\mu_0,G)$ be any measure-preserving left $G$-system, and equip $Y:=X_0\times X_\varphi$ with $\nu:=\mu_0\otimes\mu_\varphi$ and the diagonal $G$-action. For all $f_1,\ldots,f_k\in L^\infty(Y)$ with $\E[f_l\mid X_0]=0$, there is a conull set $Y'\subseteq Y$ such that for every $y\in Y'$:
+ \begin{enumerate}
+  \item[\textup{(i)}] $\lim_{N\to\infty}\|\tilde g_{y,N}\|_{U^q([1,N])}=0$ for every integer $q\ge 1$;
+  \item[\textup{(ii)}] $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N \psi(n)\,g_y(n)=0$ simultaneously for every nilsequence $\psi$ of every finite step.
+ \end{enumerate}
+ Moreover, if $\alpha>2^{r_0-1}$ (where $r_0=r$ in Case~I and $r_0=R$ in Case~II; in particular, $\alpha>1$ in Case~I when $r=1$), then for each fixed $w\in\ell^\infty(\N)$, $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N w_n g_y(n)=0$ for $\nu$-almost every $y\in Y$.
+ \item[\textup{(b)}] \emph{(Unconditional simultaneous-nilsequence convergence on $X_\varphi$.)} If $G$ is torsion-free and either $k=2$ ($c\ge 1$ arbitrary, $T_1,T_2\in G\setminus\{1\}$ distinct) or $c\le 2$ ($k\ge 2$ arbitrary, $T_1,\ldots,T_k\in G\setminus\{1\}$ pairwise distinct), then for all $f_1,\ldots,f_k\in L^\infty(X_\varphi)$ the simultaneous-nilsequence convergence~\eqref{eq:simconv} holds for $\mu_\varphi$-almost every $x\in X_\varphi$.
+ \item[\textup{(c)}] \emph{(Zero-entropy singular Heisenberg Gaussian separation.)} For every $0<\alpha<\frac{1}{2}$, there exists an explicit symmetric purely singular Riesz-product probability measure $\nu\perp m_\T$ on $\T:=\R/\Z$ (with normalized Haar measure $m_\T$ and Fourier coefficients $\hat\nu(n):=\int_\T e(-n\theta)\,d\nu(\theta)$) satisfying $|\hat\nu(n)|=O((\log(2+|n|))^{-\alpha})$ such that
+ \begin{equation}\label{eq:heis_cov}
+  \varphi(U^a V^b Z^c) := \mathbf{1}_{a=0}\,\hat\nu(b)\,\hat\nu(c) \qquad (a,b,c\in\Z)
+ \end{equation}
+ is symmetric and positive-definite on $H_3(\Z)$ and satisfies~\eqref{eq:logdecay}, and its Gaussian action $(X_\varphi,\mu_\varphi,H_3(\Z))$ satisfies:
+ \begin{enumerate}
+  \item[\textup{(i)}] $h_{H_3(\Z)}(X_\varphi)=h_{\langle U,Z\rangle}(X_\varphi)=h_{\langle V,Z\rangle}(X_\varphi)=0$;
+  \item[\textup{(ii)}] for every homomorphism $\phi:\langle U,Z\rangle\to\Z$ with $\phi(Z)\ne 0$ (and likewise on $\langle V,Z\rangle$), every finite coordinate-grid partition $\PP$ (a finite join of single-coordinate interval partitions of the Gaussian coordinates $Y_u$) has full half-space tail $\TT_\phi(\PP)=\bigvee_{g\in\langle U,Z\rangle} T_g^{-1}\PP$, and every coordinate $Y_{u_0}$ ($u_0\in H_3(\Z)$) is measurable (modulo $\mu_\varphi$-null sets) with respect to $\bigcap_{m\in\Z}\F_m$, where $\F_m:=\sigma(Y_{g^{-1}u_0}:g\in\langle U,Z\rangle,\;\phi(g)\le m)$;
+  \item[\textup{(iii)}] nevertheless,~\eqref{eq:simconv} holds for every $k\ge 2$, every pairwise distinct $T_1,\ldots,T_k\in H_3(\Z)\setminus\{1\}$, and all $f_1,\ldots,f_k\in L^\infty(X_\varphi)$.
+ \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+Finally, we record a general quantitative multiple-mixing criterion for non-Gaussian nilpotent actions and verify sharpness of commutator transversality.
+
+\begin{theorem}[Quantitative multiple mixing and sharpness]\label{thm:mixing}\mbox{}
+\begin{enumerate}
+ \item[\textup{(a)}] \emph{(Quantitative multiple mixing.)} Let $G$ be a finitely generated $c$-step nilpotent group with word metric $|\cdot|_G$, and assume Case~I or Case~II of Theorem~\ref{thm:gaussian}, setting $r_0:=r$, $D_s:=s+2$ in Case~I and $r_0:=R$, $D_s:=s+1+t_0+L$ in Case~II. Let $(X,\B,\mu,G)$ be a measure-preserving left $G$-system, and let $\mathcal{D}\subseteq L^\infty_0(X,\mu)$ (bounded zero-mean functions) have dense linear span in $L^2_0(X,\mu)$. Fix an integer $s\ge 0$ and $\beta>2^{r_0}$, and suppose that for every $f\in\mathcal{D}$ there is $C_f>0$ such that for every $2^{D_s}$-element subset $F\subset G$ with separation $\Delta_G(F):=\min_{g\ne g'\in F}|g g'^{-1}|_G\ge 1$ and every sign map $\sigma:F\to\{0,1\}$,
+ \begin{equation}\label{eq:qmix}
+  \left|\int_X \prod_{g\in F}\conj^{\sigma(g)} f(T_g w)\,d\mu(w)\right|
+   \le C_f\big(\log(2+\Delta_G(F))\big)^{-\beta}.
+ \end{equation}
+ Then for all $f_1,\ldots,f_k\in L^\infty(X)$ with $\int_X f_l\,d\mu=0$:
+ \begin{itemize}
+  \item If $s=0$, then for every fixed bounded sequence $w\in\ell^\infty(\N)$, $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N w_n g_x(n)=0$ for $\mu$-almost every $x\in X$.
+  \item If $s\ge 1$, then $\lim_{N\to\infty}\|\tilde g_{x,N}\|_{U^{s+1}([1,N])}=0$ for $\mu$-almost every $x\in X$.
+  \item If~\eqref{eq:qmix} holds (with some $\beta_s>2^{r_0}$) for infinitely many $s\ge 1$, then on a single conull set $\lim_{N\to\infty}\|\tilde g_{x,N}\|_{U^q([1,N])}=0$ for all $q\ge 1$, and hence $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N e(P(n))g_x(n)=0$ simultaneously for all real polynomials $P\in\R[n]$ of every degree.
+ \end{itemize}
+ \item[\textup{(b)}] \emph{(Sharpness of commutator transversality.)} There exists a faithful measure-preserving action $(X,\mu,H_3(\Z))$ together with a $\langle U,Z\rangle$-covariant $\phi$-filtration $(\F_m)_{m\in\Z}$ for the homomorphism $\phi(U^a Z^c)=a$ (which satisfies $\phi(U)=1\ne 0$ but violates $\phi(Z)\ne 0$) and functions $f_1,f_2\in L^\infty(X)$ such that $\E[f_1\mid\F_{-\infty}]=0$ and $\E[f_1\mid\Pi_{\langle U\rangle}(X)]=0$, yet $f_1(U^n x)f_2(V^n x)=1$ identically for all $n\in\Z$ and all $x\in X$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope]\label{rem:scope}
+The general unrestricted pointwise convergence problem for multiple ergodic averages of non-abelian nilpotent group actions (without subgroup Pinsker/half-space, spectral-decay, or distality assumptions) remains open. Our results establish unconditional pointwise Gowers uniformity and simultaneous-nilsequence convergence across all systems covered by Theorems~\ref{thm:halfspace}--\ref{thm:gaussian} (and simultaneous polynomial-phase vanishing under the quantitative multiple-mixing hypotheses of Theorem~\ref{thm:mixing}(a)), with every proof self-contained modulo~\cite{HK} and~\cite{Leibman}.
+\end{remark}
+
+The remainder of the paper is organized as follows. Section~\ref{sec:prelim} records finite-interval Gowers properties, the Host--Kra nilsequence criterion, the universal weight-elimination lemma, and our self-contained Mal'cev polynomial-coordinate and word-length lemma. Section~\ref{sec:box} proves Theorems~\ref{thm:engel} and~\ref{thm:2step}. Section~\ref{sec:halfspace} proves Theorem~\ref{thm:halfspace} and Corollary~\ref{cor:pinsker}. Section~\ref{sec:solenoid} proves Theorem~\ref{thm:solenoid}. Section~\ref{sec:gaussian} establishes the exact Gaussian edge-cover identity and proves Theorem~\ref{thm:gaussian}. Section~\ref{sec:mixing} proves Theorem~\ref{thm:mixing}.
+
+\section{Preliminaries: Gowers norms, weight elimination, and Mal'cev polynomial coordinates}\label{sec:prelim}
+
+We begin by collecting the elementary properties of finite-interval Gowers norms, the Host--Kra nilsequence criterion~\cite{HK}, and a four-line universal weight-elimination lemma valid for arbitrary groups.
+
+\begin{lemma}[Gowers norms, $L^1$ stability, Host--Kra criterion, and weight elimination]\label{lem:gowers}
+Let $N\ge 1$ and let $a,b:\Z\to\C$ be supported on $[1,N]$.
+\begin{enumerate}
+ \item[\textup{(a)}] For every integer $q\ge 2$, $\|a\|_{U^q([1,N])}^{2^q}\ge 0$, the Gowers--Cauchy--Schwarz inequality and triangle inequality hold for $\|\cdot\|_{U^q([1,N])}$, and for every integer $q\ge 1$,
+ \begin{equation}\label{eq:gmon}
+  \|a\|_{U^q([1,N])} \le 2^{1/4}\|a\|_{U^{q+1}([1,N])}.
+ \end{equation}
+ \item[\textup{(b)}] If $|a|\le M$ (with no $L^\infty$-bound assumed on $b$), then for every integer $q\ge 1$, $\|a\|_{U^q([1,N])}\le 2^{q/2^q}M$ and
+ \begin{equation}\label{eq:gl1asym}
+  \|a\|_{U^q([1,N])}^{2^q}
+   \le \|b\|_{U^q([1,N])}\,\|a\|_{U^q([1,N])}^{2^q-1}
+       + 2^q M^{2^q-1}\frac{1}{N}\sum_{n=1}^{N}|a(n)-b(n)|.
+ \end{equation}
+ \item[\textup{(c)}] \emph{(Lacunary interpolation.)} Let $a=(a_n)_{n\in\N}$ satisfy $|a_n|\le 1$, set $\tilde a_N:=a\mathbf{1}_{[1,N]}$, and fix $q\ge 1$. For any $1\le N\le M$,
+ \begin{equation}\label{eq:lac_interp}
+  \|\tilde a_N\|_{U^q([1,N])}
+   \le \left(\frac{M}{N}\right)^{(q+1)/2^q}\|\tilde a_M\|_{U^q([1,M])}
+       + 2\left(\frac{M-N}{N}\right)^{(q+1)/2^q}.
+ \end{equation}
+ In particular, if for every $\rho\in(1,2)\cap\Q$ the lacunary subsequence $N_j=\lfloor\rho^j\rfloor$ satisfies $\lim_{j\to\infty}\|\tilde a_{N_j}\|_{U^q([1,N_j])}=0$, then $\lim_{N\to\infty}\|\tilde a_N\|_{U^q([1,N])}=0$.
+ \item[\textup{(d)}] \emph{(Host--Kra nilsequence criterion~\cite{HK}.)} Let $a=(a_n)_{n\in\N}$ satisfy $|a_n|\le 1$ (extended by $0$ on $\Z\setminus\N$) and let $q\ge 1$. If
+ \begin{equation}\label{eq:hkcond}
+  \lim_{H\to\infty}\limsup_{N\to\infty}
+   \frac{1}{H^q}\sum_{h_1,\ldots,h_q=0}^{H-1}
+   \left|\frac{1}{N}\sum_{n=1}^{N}\prod_{\eta\in\{0,1\}^q}\conj^{|\eta|} a(n+\eta\cdot h)\right|
+   = 0,
+ \end{equation}
+ then $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N \psi(n)\,a_n=0$ simultaneously for every $(q-1)$-step nilsequence $\psi$.
+ \item[\textup{(e)}] \emph{(Universal weight elimination.)} Let $(X,\B,\mu,G)$ be a measure-preserving action of any group $G$, let $T_1,\ldots,T_k\in G$, and let $f_1,\ldots,f_k\in L^\infty(X)$. Then uniformly over all sequences $w=(w_n)_{n\in\N}$ with $|w_n|\le 1$ and every $N\ge 1$,
+ \begin{equation}\label{eq:weight_elim}
+  \left\|\frac{1}{N}\sum_{n=1}^{N} w_n\prod_{m=1}^{k} f_m(T_m^n x)\right\|_{L^2(X)}^2
+   \le \left\|\frac{1}{N}\sum_{n=1}^{N}\prod_{m=1}^{k}(f_m\otimes\overline{f_m})\circ(T_m\times T_m)^n\right\|_{L^2(X\times X)}.
+ \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{Parts (a)--(b).} Write $\Delta_v a(n):=a(n+v)\overline{a(n)}$. For $q=2$, substituting $m=n+v_2$ gives $\|a\|_{U^2([1,N])}^4=\frac{1}{N}\sum_{v_1\in\Z}|\frac{1}{N}\sum_{n\in\Z}(\Delta_{v_1}a)(n)|^2\ge 0$, whose $v_1=0$ term equals $\frac{1}{N}(\frac{1}{N}\sum_{n=1}^N |a(n)|^2)^2$ (giving definiteness at $q=2$, and hence for all $q\ge 2$ once~\eqref{eq:gmon} is proved). For every $q\ge 2$, the sum $\frac{1}{N}\sum_{|v_q|<N}\|\Delta_{v_q}a\|_{U^{q-1}([1,N])}^{2^{q-1}}$ expands to the complex conjugate of $\|a\|_{U^q([1,N])}^{2^q}$ and is inductively real and non-negative, whence $\|a\|_{U^q([1,N])}^{2^q}=\frac{1}{N}\sum_{|v_q|<N}\|\Delta_{v_q}a\|_{U^{q-1}([1,N])}^{2^{q-1}}\ge 0$. For any family $(a_\omega)_{\omega\in\{0,1\}^q}$ supported on $[1,N]$, define the $2^q$-linear form
+\[
+ \langle(a_\omega)\rangle_{U^q([1,N])}
+  := N^{-(q+1)}\sum_{n,v}\prod_{\omega\in\{0,1\}^q}\conj^{|\omega|}a_\omega(n+\omega\cdot v).
+\]
+Separating $\omega=(\omega',\omega_q)$ via $(n,v_q)\leftrightarrow(n_0,n_1)=(n,n+v_q)$, applying Cauchy--Schwarz in $v'\in\Z^{q-1}$, and iterating across the $q$ coordinates gives $|\langle(a_\omega)\rangle_{U^q([1,N])}|\le\prod_\omega\|a_\omega\|_{U^q([1,N])}$, which yields the triangle inequality for $\|\cdot\|_{U^q([1,N])}$ ($q\ge 2$). For monotonicity~\eqref{eq:gmon}, $q=1$ follows from $\|a\|_{U^1([1,N])}^2=\frac{1}{N}\sum_{|v_1|<N}\frac{1}{N}\sum_n(\Delta_{v_1}a)(n)\le\sqrt{2}\,\|a\|_{U^2([1,N])}^2$ (since at most $2N-1<2N$ terms $v_1$ are nonzero), giving $M_1=2^{1/4}$; for $q\ge 2$, Cauchy--Schwarz over $|v_q|<N$ yields $M_q=M_{q-1}^{1/2}2^{1/2^{q+1}}\le 2^{1/4}$ by induction. For~(b), when $q=1$ we have $\|a\|_{U^1}\le M\le 2^{1/2}M$ and multiplying $\|a\|_{U^1}\le\|b\|_{U^1}+\frac{1}{N}\sum_{n=1}^N|a(n)-b(n)|$ by $\|a\|_{U^1}\le M$ gives~\eqref{eq:gl1asym}. For $q\ge 2$, every nonzero term in~\eqref{eq:gowersdef} has $n\in[1,N]$ and $|v_j|<N$, giving $\|a\|_{U^q([1,N])}^{2^q}\le 2^q M^{2^q}$. Splitting only the $\omega=0$ slot as $a=b+(a-b)$ gives $\|a\|_{U^q}^{2^q}=\langle b,a,\ldots,a\rangle_{U^q}+\langle a-b,a,\ldots,a\rangle_{U^q}$, where the first term is at most $\|b\|_{U^q}\|a\|_{U^q}^{2^q-1}$ by Gowers--Cauchy--Schwarz and the second is bounded by $N^{-(q+1)}\sum_{n=1}^N|a(n)-b(n)|\cdot(2N)^q M^{2^q-1}=2^q M^{2^q-1}\frac{1}{N}\sum_{n=1}^N|a(n)-b(n)|$.
+
+\medskip
+\noindent\textbf{Part (c).} Write $\|f\|_{U^q(\Z)}^{2^q}:=\sum_{n,v_1,\ldots,v_q\in\Z}\prod_{\omega\in\{0,1\}^q}\conj^{|\omega|}f(n+\omega\cdot v)$ so that $\|\tilde a_N\|_{U^q([1,N])}=N^{-(q+1)/2^q}\|\tilde a_N\|_{U^q(\Z)}$. Since $\tilde a_N=\tilde a_M-a\mathbf{1}_{(N,M]}$, the triangle inequality for $\|\cdot\|_{U^q(\Z)}$ (for $q=1$ this is simply $|\sum_{n=1}^N a_n|\le|\sum_{n=1}^M a_n|+(M-N)$, giving the sharper constant $1\le 2$ since $(q+1)/2^q=1$) gives
+\[
+ \|\tilde a_N\|_{U^q(\Z)} \le \|\tilde a_M\|_{U^q(\Z)} + \|a\mathbf{1}_{(N,M]}\|_{U^q(\Z)}.
+\]
+Since $a\mathbf{1}_{(N,M]}$ is supported in an interval of length $M-N$ and $|a|\le 1$, we have $\|a\mathbf{1}_{(N,M]}\|_{U^q(\Z)}^{2^q}\le 2^q(M-N)^{q+1}$. Dividing by $N^{(q+1)/2^q}$ yields~\eqref{eq:lac_interp}. Given $\rho\in(1,2)\cap\Q$, for all large $N$ pick $j$ with $N_j\le N<N_{j+1}$; then $N_{j+1}/N\le\rho+o(1)$ and $(N_{j+1}-N)/N\le\rho-1+o(1)$, so $\limsup_{N\to\infty}\|\tilde a_N\|_{U^q([1,N])}\le 2(\rho-1)^{(q+1)/2^q}\to 0$ as $\rho\downarrow 1$.
+
+\medskip
+\noindent\textbf{Part (d).} For $q=1$, van der Corput's inequality on $[1,N]$ with shifts $h\in\{0,\ldots,H-1\}$ gives
+\[
+ \left|\frac{1}{N}\sum_{n=1}^{N} a_n\right|
+  \le \frac{H}{N}+\left(\frac{2H}{N}+\frac{2}{H}\sum_{d=0}^{H-1}\left|\frac{1}{N}\sum_{n=1}^{N} a_n\overline{a_{n+d}}\right|\right)^{1/2},
+\]
+so taking $\limsup_{N\to\infty}$ and then $H\to\infty$ proves the $q=1$ case. For $q\ge 2$, let $\psi$ be any $(q-1)$-step nilsequence, and choose a sequence $N_j\to\infty$ achieving $\limsup_{N\to\infty}|\frac{1}{N}\sum_{n=1}^N \psi(n)\,a_n|$. Since $|a_n|\le 1$, diagonalization (as noted after~\cite[Definition~2.1]{HK}) yields a subsequence $\mathbf{I}=([1,N_{j_m}])_{m\ge 1}$ on which $a$ satisfies property~$P(q)$ of~\cite[Definition~2.1]{HK}, meaning that $c_h(\mathbf{I},a):=\lim_{m\to\infty}\frac{1}{N_{j_m}}\sum_{n=1}^{N_{j_m}}\prod_{\eta\in\{0,1\}^q}\conj^{|\eta|}a(n+\eta\cdot h)$ exists for every $h\in\Z^q$. For every fixed $H\ge 1$, the finite sum $\frac{1}{H^q}\sum_{h\in[0,H-1]^q}|c_h(\mathbf{I},a)|$ equals the limit along $N_{j_m}$ of the inner average in~\eqref{eq:hkcond} and is therefore bounded by the $\limsup_{N\to\infty}$ in~\eqref{eq:hkcond}. Letting $H\to\infty$,~\cite[Proposition~2.2 and Definition~2.3]{HK} yield $\|a\|_{\mathbf{I},q}=0$, whence~\cite[Corollary~2.14]{HK} (letting $\delta\downarrow 0$) forces $\lim_{m\to\infty}\frac{1}{N_{j_m}}\sum_{n=1}^{N_{j_m}}\psi(n)\,a_n=0$. Hence $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N \psi(n)\,a_n=0$ simultaneously for every $(q-1)$-step nilsequence $\psi$.
+
+\medskip
+\noindent\textbf{Part (e).} Let $A_N(x):=\frac{1}{N}\sum_{n=1}^N w_n\prod_{m=1}^k f_m(T_m^n x)$ and $B_N(x,x'):=\frac{1}{N}\sum_{n=1}^N\prod_{m=1}^k(f_m\otimes\overline{f_m})((T_m\times T_m)^n(x,x'))$. If $\|A_N\|_2=0$,~\eqref{eq:weight_elim} is trivial. Otherwise, by Cauchy--Schwarz in $n$ (using $|w_n|\le 1$) and then Cauchy--Schwarz in $(x,x')\in X\times X$,
+\begin{align*}
+ \|A_N\|_{L^2(X)}^2
+  &= \frac{1}{N}\sum_{n=1}^{N} w_n \left\langle \prod_{m=1}^{k} f_m\circ T_m^n,\,A_N\right\rangle_{L^2(X)} \\
+  &\le \left(\frac{1}{N}\sum_{n=1}^{N}\left|\left\langle \prod_{m=1}^{k} f_m\circ T_m^n,\,A_N\right\rangle_{L^2(X)}\right|^2\right)^{1/2} \\
+  &= \big(\langle B_N,\,A_N\otimes\overline{A_N}\rangle_{L^2(X\times X)}\big)^{1/2}
+   \le \|B_N\|_{L^2(X\times X)}^{1/2}\,\|A_N\|_{L^2(X)}.
+\end{align*}
+Dividing both sides by $\|A_N\|_{L^2(X)}>0$ and squaring yields~\eqref{eq:weight_elim}.
+\end{proof}
+
+We next record an elementary polynomial zero/small-value counting bound and our self-contained Mal'cev polynomial-coordinate and word-length lemma for finitely generated nilpotent groups.
+
+\begin{lemma}[Polynomial small-value count]\label{lem:smallval}
+Let $P\in\Q[x_1,\ldots,x_d]$ be a nonzero polynomial of total degree $D\ge 1$ taking integer values on $\Z^d$, and let $N\ge 1$ and $M\ge 0$.
+\begin{enumerate}
+ \item[\textup{(a)}] The number of zeros of $P$ in $(-N,N)^d\cap\Z^d$ is at most $D\,(2N-1)^{d-1}$.
+ \item[\textup{(b)}] There exists a constant $C_P>0$ depending only on $P$ such that for all $N\ge 1$ and all $M\ge 0$,
+ \begin{equation}\label{eq:smallval}
+  \big|\{x\in(-N,N)^d\cap\Z^d : |P(x)|\le M\}\big|
+   \le C_P\,(M+1)\,(2N-1)^{d-1}.
+ \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{Part (a)} is the standard Schwartz--Zippel induction on $d$: for $d=1$, $P$ has at most $D$ roots; for $d\ge 2$, write $P(x_1,\ldots,x_d)=\sum_{j=0}^{D_1} Q_j(x_2,\ldots,x_d)x_1^j$ with $Q_{D_1}\not\equiv 0$ of degree $\le D-D_1$. By induction, $Q_{D_1}$ vanishes on at most $(D-D_1)(2N-1)^{d-2}$ tuples $(x_2,\ldots,x_d)$, each contributing at most $2N-1$ values of $x_1$, while every remaining tuple gives at most $D_1$ roots $x_1$, for a total of at most $(D-D_1+D_1)(2N-1)^{d-1}=D(2N-1)^{d-1}$.
+
+\medskip
+\noindent\textbf{Part (b).} Choose a common denominator $q\in\N$ such that $\widetilde P:=qP\in\Z[x_1,\ldots,x_d]$. Relabeling variables so $x_1$ appears with degree $D_1\in\{1,\ldots,D\}$, write $\widetilde P(x)=\sum_{j=0}^{D_1} Q_j(x')x_1^j$ where $x'=(x_2,\ldots,x_d)$ and $Q_{D_1}\in\Z[x']\setminus\{0\}$ has degree $\le D-D_1$. By~(a), at most $(D-D_1)(2N-1)^{d-2}$ tuples $x'\in(-N,N)^{d-1}\cap\Z^{d-1}$ satisfy $Q_{D_1}(x')=0$, contributing at most $(D-D_1)(2N-1)^{d-1}$ points. For any $x'$ with $Q_{D_1}(x')\ne 0$, we have $|Q_{D_1}(x')|\ge 1$ (as $Q_{D_1}\in\Z[x']$). Writing $\widetilde P(x_1,x')=Q_{D_1}(x')\prod_{i=1}^{D_1}(x_1-\zeta_i)$ with roots $\zeta_1,\ldots,\zeta_{D_1}\in\C$, every $x_1\in\Z$ satisfying $|P(x_1,x')|\le M$ (i.e.\ $|\widetilde P(x_1,x')|\le qM$) satisfies $\prod_{i=1}^{D_1}|x_1-\zeta_i|\le qM$, so $|x_1-\zeta_i|\le (qM)^{1/D_1}\le qM+1$ for at least one index $i$. Since each interval of radius $qM+1$ contains at most $2qM+3$ integers, at most $D_1(2qM+3)$ integers $x_1$ occur for each good $x'$. Summing over all $x'\in(-N,N)^{d-1}\cap\Z^{d-1}$ yields~\eqref{eq:smallval} with $C_P:=D+3D_1 q$.
+\end{proof}
+
+
+\begin{lemma}[Mal'cev polynomial coordinates and collector word-length bound]\label{lem:malcev}
+Let $G$ be a finitely generated $c$-step nilpotent group ($c\ge 1$) with finite symmetric generating set $S$ and word metric $|\cdot|_G$.
+\begin{enumerate}
+ \item[\textup{(a)}] The torsion elements $\Tor(G)$ form a finite normal subgroup of $G$, and every subgroup of $G$ is finitely generated. Passing to the torsion-free quotient $\bar G:=G/\Tor(G)$ with lower central series $\bar G_1=\bar G\ge\bar G_2\ge\cdots\ge\bar G_{c+1}=\{1\}$, define the isolated lower central series $\widehat G_r:=\{g\in\bar G:\exists m\ge 1,\;g^m\in\bar G_r\}$ for $1\le r\le c+1$ (so $\widehat G_1=\bar G$, $\widehat G_c\subseteq Z(\bar G)$, and $\widehat G_{c+1}=\{1\}$). Then:
+ \begin{enumerate}
+  \item[\textup{(i)}] Each $\widehat G_r$ is a normal subgroup of $\bar G$, each quotient $\widehat G_r/\widehat G_{r+1}\cong\Z^{d_r}$ ($1\le r\le c$, $d_r\ge 0$) is free abelian, and $[\widehat G_r,\widehat G_s]\subseteq\widehat G_{r+s}$ for all $r,s\ge 1$ (with $\widehat G_m:=\{1\}$ for $m>c$).
+  \item[\textup{(ii)}] Lifting a $\Z$-basis of each $\widehat G_r/\widehat G_{r+1}$ to elements $e_{r,1},\ldots,e_{r,d_r}\in\widehat G_r$ (set $D:=\sum_{r=1}^c d_r$), every $g\in\bar G$ admits a unique normal form
+  \[
+   g = \prod_{r=1}^{c}\prod_{i=1}^{d_r} e_{r,i}^{n_{r,i}(g)}, \qquad n(g)=\big(n_{r,i}(g)\big)_{r,i}\in\Z^D.
+  \]
+  In these coordinates, multiplication $(x,y)\mapsto n(xy)$, inversion $x\mapsto n(x^{-1})$, and integer powers $(x,m)\mapsto n(x^m)$ ($m\in\Z$) are given by polynomials with rational coefficients (taking integer values on $\Z^D$).
+  \item[\textup{(iii)}] There exists a constant $C_G>0$ such that for every $g\in G$ (with projection $\bar g\in\bar G$) and every $1\le r\le c$, $1\le i\le d_r$,
+  \begin{equation}\label{eq:word_coord}
+   |n_{r,i}(\bar g)| \le C_G\big(1+|\bar g|_{\bar G}\big)^r \le C_G\big(1+|g|_G\big)^r,
+  \end{equation}
+  where $|\bar g|_{\bar G}$ is the word length in $\bar G$ with respect to the image of $S$.
+ \end{enumerate}
+ \item[\textup{(b)}] \emph{(Polynomiality of subgroup homomorphisms.)} For any subgroup $H\le G$ and any group homomorphism $\phi:H\to\Z$, $\phi$ factors through $\bar H:=H/(H\cap\Tor(G))\le\bar G$, and there exists a polynomial $Q_\phi\in\Q[n_{r,i}]$ such that $\phi(g)=Q_\phi(n(\bar g))$ for all $g\in H$. In particular, for any $U,V\in G$ and $r=r(U,V)$, the map $\phi\circ y_r:\Z^r\to\Z$ (for any $\phi:H_{U,V}\to\Z$) is an integer-valued polynomial on $\Z^r$.
+ \item[\textup{(c)}] \emph{(Word-length small-value count.)} Let $P:\Z^d\to G$ be a map whose projection $\bar P:\Z^d\to\bar G$ has polynomial Mal'cev coordinates $n(\bar P(x))\in\Q[x_1,\ldots,x_d]^D$. If $\bar P$ is nonconstant (equivalently, $P(\Z^d)$ is not contained in a single coset of $\Tor(G)$), then with $\theta_0:=\frac{1}{2c}$ there exists a constant $C>0$ (depending only on $G$ and $P$) such that for all $N\ge 2$,
+ \begin{equation}\label{eq:word_smallval}
+  \frac{1}{(2N-1)^d}\big|\{x\in(-N,N)^d\cap\Z^d : |P(x)|_G\le N^{\theta_0}\}\big|
+   \le C\,N^{-1/2}.
+ \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{Part (a).} We first verify by induction on $c$ that (1) every subgroup of a finitely generated $c$-step nilpotent group $G$ is finitely generated, and (2) every finitely generated $c$-step nilpotent group generated by torsion elements is finite. Both are immediate for $c=1$. For $c\ge 2$, let $H\le G$; then $H\cap G_c\le G_c$ is a subgroup of a finitely generated abelian group (as $G_c$ is generated by finitely many $c$-fold commutators in $S$) and hence finitely generated, while $H/(H\cap G_c)\hookrightarrow G/G_c$ is finitely generated by induction, so $H$ is finitely generated. Similarly, if $G=\langle s_1,\ldots,s_m\rangle$ with $s_i^{a_i}=1$, then $G/G_c$ is finite by induction; since $G_c\subseteq Z(G)$, the commutator map $G\times G_{c-1}\to G_c$ is bilinear, so $G_c$ is generated by finitely many commutators $[s_i,w_j]$ (with $w_j$ lifting generators of $G_{c-1}/G_c$) each of finite order $[s_i,w_j]^{a_i}=[s_i^{a_i},w_j]=1$, whence $G_c$ is finite and $|G|=|G/G_c||G_c|<\infty$. Consequently, for any $x,y\in\Tor(G)$, $\langle x,y\rangle$ is finite, so $xy^{-1}\in\Tor(G)$; thus $\Tor(G)$ is a normal subgroup, finitely generated by~(1), and hence finite by~(2).
+
+For~(i), we first note that if $K$ is any torsion-free nilpotent group and $g\in K$ satisfies $g^m\in Z(K)$ ($m\ge 1$), then $g\in Z(K)$: indeed, if $g\notin Z(K)$, pick $h_1\in K$ with $[g,h_1]\ne 1$ and set $h_{j+1}:=[g,h_j]$; by nilpotency there is a largest $r\ge 1$ with $h_{r+1}=[g,h_r]\ne 1$ and $[g,h_{r+1}]=1$. Then $g$ commutes with $[g,h_r]$, so $[g^m,h_r]=[g,h_r]^m=1$, contradicting that $K$ is torsion-free. Now in $\bar G=G/\Tor(G)$, for each $1\le r\le c+1$ the quotient $\bar G/\bar G_r$ is finitely generated nilpotent, so $\widehat G_r/\bar G_r=\Tor(\bar G/\bar G_r)$ is a finite normal subgroup; thus $\widehat G_r$ is a normal subgroup of $\bar G$ with $\widehat G_1=\bar G$ and $\widehat G_{c+1}=\Tor(\bar G)=\{1\}$. To check $[\widehat G_r,\widehat G_s]\subseteq\widehat G_{r+s}$, pass to the torsion-free nilpotent quotient $Q:=\bar G/\widehat G_{r+s}$ (which is torsion-free because $g^m\in\widehat G_{r+s}\implies g^{mk}\in\bar G_{r+s}\implies g\in\widehat G_{r+s}$), where $[\bar G_r,\bar G_s]\subseteq\bar G_{r+s}=\{1\}$. If $x\in\widehat G_r$ and $y\in\widehat G_s$ satisfy $x^a\in\bar G_r$ and $y^b\in\bar G_s$ ($a,b\ge 1$), then in $Q$ we have $[x^a,y^b]=1$. Applying the center-isolation fact above first in $K=\langle x,y^b\rangle\le Q$ gives $x^a\in Z(K)\implies x\in Z(K)\implies [x,y^b]=1$, and applying it again in $K'=\langle x,y\rangle\le Q$ gives $y^b\in Z(K')\implies y\in Z(K')\implies [x,y]=1$. Hence $[x,y]\in\widehat G_{r+s}$. In particular, $[\widehat G_r,\widehat G_r]\subseteq\widehat G_{2r}\subseteq\widehat G_{r+1}$, so each quotient $\widehat G_r/\widehat G_{r+1}$ is abelian, finitely generated (by~(1)), and torsion-free, hence $\cong\Z^{d_r}$; also $[\bar G,\widehat G_c]=[\widehat G_1,\widehat G_c]\subseteq\widehat G_{c+1}=\{1\}$, so $\widehat G_c\subseteq Z(\bar G)$.
+
+For~(ii), we prove the following slightly stronger statement (which recovers~(ii) for $K=\bar G$ and $K^{(r)}=\widehat G_r$): for \emph{any} group $K$ admitting a finite strongly central filtration $K=K^{(1)}\ge K^{(2)}\ge\cdots\ge K^{(L+1)}=\{1\}$ ($L\ge 1$) with $[K^{(r)},K^{(s)}]\subseteq K^{(r+s)}$ (setting $K^{(m)}:=\{1\}$ for $m>L$) and free abelian quotients $K^{(r)}/K^{(r+1)}\cong\Z^{d_r}$ ($d_r\ge 0$), lifting a $\Z$-basis of each $K^{(r)}/K^{(r+1)}$ to elements $e_{r,1},\ldots,e_{r,d_r}\in K^{(r)}$ yields a unique normal form $g=\prod_{r=1}^L\prod_{i=1}^{d_r} e_{r,i}^{n_{r,i}(g)}$ ($n(g)\in\Z^D$, $D=\sum_{r=1}^L d_r$) in which multiplication $(x,y)\mapsto n(xy)$, inversion $x\mapsto n(x^{-1})$, and integer powers $(x,m)\mapsto n(x^m)$ ($m\in\Z$) are given by polynomials with rational coefficients. Uniqueness and existence of $n(g)$ follow by immediate induction on $r=1,\ldots,L$. We prove polynomiality by induction on the filtration length $L\ge 1$. For $L=1$, $K\cong\Z^{d_1}$ is free abelian and $n(xy)=n(x)+n(y)$, $n(x^{-1})=-n(x)$, $n(x^m)=m\,n(x)$. For $L\ge 2$, the quotient $K/K^{(L)}$ inherits the length-$(L-1)$ strongly central filtration $K^{(r)}/K^{(L)}$ ($1\le r\le L$) with the same basis lifts $e_{r,i}K^{(L)}$ ($r<L$), so by the induction hypothesis all coordinates $n_{r,i}$ ($r<L$) of $xy$, $x^{-1}$, and $x^m$ are rational polynomials in $n(x),n(y),m$. Likewise, the subgroup $M:=K^{(2)}$ inherits the length-$(L-1)$ strongly central filtration $M^{(j)}:=K^{(j+1)}$ ($1\le j\le L$, since $[M^{(j)},M^{(k)}]=[K^{(j+1)},K^{(k+1)}]\subseteq K^{(j+k+2)}\subseteq M^{(j+k)}$) with the \emph{exact same} basis elements $\{e_{r,i}\}_{2\le r\le L}$ and restricted coordinates $(n_{r,i})_{2\le r\le L}$; hence by the induction hypothesis, multiplication, inversion, and integer powers inside $K^{(2)}$ are already polynomial in $(n_{r,i})_{2\le r\le L}$. It remains to prove polynomiality of the central coordinate vector $n_L\in\Z^{d_L}$ (which is additive on $K^{(L)}\subseteq Z(K)$).
+
+We prove simultaneously by downward induction on the weight $W:=r+s$ (from $L$ down to $2$) that for all $r,s\ge 1$ with $r+s=W$:
+\begin{enumerate}
+ \item[\textup{(I)}] for any fixed $g\in K^{(r)}$ and $h\in K^{(s)}$, $n([g^a,h^b])\in\Z^D$ is a polynomial in $(a,b)\in\Z^2$;
+ \item[\textup{(II)}] for any fixed $g\in K^{(r)}$ and any $y=\prod_{t=s}^{L-1}\prod_{i=1}^{d_t} e_{t,i}^{y_{t,i}}\in K^{(s)}$, $n([g^a,y])\in\Z^D$ is a polynomial in $(a,(y_{t,i}))$.
+\end{enumerate}
+For $W=L$, we have $[K^{(r)},K^{(s)}]\subseteq K^{(L)}\subseteq Z(K)$, so the commutator is bilinear: $[g^a,h^b]=[g,h]^{ab}$ (giving~(I)) and $[g^a,y]=\prod_{i=1}^{d_s}[g,e_{s,i}]^{a y_{s,i}}$ (giving~(II)), while for $W>L$ both commutators are identically $1$. Now let $2\le W<L$ and assume~(I) and~(II) hold for all weights $>W$. To prove~(I) for $r+s=W$, set $F_1(a):=[g^a,h]\in K^{(W)}\subseteq K^{(2)}$; it satisfies $F_1(0)=1$ and
+\[
+ F_1(a+1) = g\,F_1(a)\,g^{-1}\cdot [g,h] = \big[g,F_1(a)\big]\cdot F_1(a)\cdot [g,h] \qquad (\forall a\in\Z).
+\]
+By $K/K^{(L)}$, the coordinates $p_{t,i}(a):=n_{t,i}(F_1(a))$ ($W\le t<L$) are polynomials in $a$. Since $[g,K^{(L)}]=\{1\}$, $[g,F_1(a)]=[g,\prod_{t=W}^{L-1}\prod_i e_{t,i}^{p_{t,i}(a)}]$, where $g\in K^{(r)}$ and the second argument lies in $K^{(W)}$ with weight $r+W>W$; hence by~(II) at weight $r+W$, $n([g,F_1(a)])$ is a polynomial in $a$. Because $[g,F_1(a)],F_1(a),[g,h]\in K^{(2)}$, multiplication in $K^{(2)}$ is polynomial in $(n_{t,i})_{t\ge 2}$, and additivity of $n_L$ on $K^{(L)}\subseteq Z(K)$ cancels $n_L(F_1(a))$ in the difference, $n_L(F_1(a+1))-n_L(F_1(a))$ is a rational polynomial in $a$ for all $a\in\Z$. Since every polynomial $P(a)=\sum_j \gamma_j\binom{a}{j}$ has a unique antidifference $Q(a)=\sum_j\gamma_j\binom{a}{j+1}$ with $Q(0)=0$ and $Q(a+1)-Q(a)=P(a)$ for all $a\in\Z$, $n_L([g^a,h])$ is a polynomial in $a\in\Z$. Next, $F(a,b):=[g^a,h^b]\in K^{(W)}\subseteq K^{(2)}$ satisfies $F(a,0)=1$ and
+\[
+ F(a,b+1) = F(a,b)\cdot h^b F_1(a) h^{-b} = F(a,b)\cdot \big[h^b,F_1(a)\big]\cdot F_1(a) \qquad (\forall a,b\in\Z).
+\]
+Since $h\in K^{(s)}$ and $F_1(a)\in K^{(W)}$ have weight $s+W>W$, applying~(II) at weight $s+W$ shows that $n([h^b,F_1(a)])$ is a polynomial in $(a,b)\in\Z^2$; by polynomial multiplication in $K^{(2)}$, $n_L(F(a,b+1))-n_L(F(a,b))$ is a polynomial in $(a,b)\in\Z^2$, and antidifferencing in $b$ proves~(I) at weight $W$. To deduce~(II) at weight $W$, write $y=x_1\cdots x_q$ where each $x_k=e_{t_k,i_k}^{y_{t_k,i_k}}\in K^{(t_k)}$ ($t_k\ge s$), and induct on $q\ge 1$. For $q=1$,~(II) follows directly from~(I) (since $r+t_1\ge W$). For $q\ge 2$, write $y=x_1 y'$ with $y'=x_2\cdots x_q\in K^{(s)}$; the identity $[g^a,x_1 y']=[g^a,x_1]\cdot[x_1,[g^a,y']]\cdot[g^a,y']$ expresses $[g^a,y]$ as a product of three elements of $K^{(2)}$, where $[g^a,x_1]$ has polynomial coordinates by~(I), $[g^a,y']\in K^{(W)}$ has polynomial coordinates by induction on $q$, and $[x_1,[g^a,y']]=[e_{t_1,i_1}^{y_{t_1,i_1}},[g^a,y']]$ has weight $t_1+W>W$ so its coordinates are polynomial in $(y_{t_1,i_1},n_{<L}([g^a,y']))$ by~(II) at weight $>W$. Polynomial multiplication in $K^{(2)}$ completes the proof of~(II) at weight $W$.
+
+Now to show $n_L(xy)$ is a polynomial in $(n(x),n(y))$, write $x=\prod_{r=1}^L\prod_{i=1}^{d_r} e_{r,i}^{a_{r,i}}$ and $y=\prod_{r=1}^L\prod_{i=1}^{d_r} e_{r,i}^{b_{r,i}}$, and collect the product $xy$ into normal form by moving each $e_{r,i}^{b_{r,i}}$ past all factors to its left using $u^a v^b = v^b u^a [u^{-a},v^{-b}]$ (each commutator lying in $K^{(2)}$ with polynomial coordinates in $(a,b)$ by~(I), and moving commutators past remaining factors using~(II) together with polynomial multiplication in $K^{(2)}$). Since every commutator step occurs inside $K^{(2)}$ and the number of collection steps depends only on $D$ and $L$, $n_L(xy)$ is a polynomial in $(n(x),n(y))$. Likewise, reversing the factors of $x$ gives $x^{-1}=\prod_{r=L}^{1}\prod_{i=d_r}^{1} e_{r,i}^{-a_{r,i}}$ (in reverse order), which has polynomial coordinates by repeated polynomial multiplication. Finally, for $(x,m)\mapsto n(x^m)$, the coordinates $n_{<L}(x^m)$ are already polynomials in $(n(x),m)$, so $n_L(x^{m+1})-n_L(x^m)=n_L(x^m\cdot x)-n_L(x^m)$ is a polynomial in $(n_{<L}(x^m),n(x))$, hence a polynomial in $(n(x),m)$ for all $m\in\Z$; antidifferencing in $m$ from $n_L(x^0)=0$ gives polynomiality of $n_L(x^m)$ on $\Z^D\times\Z$.
+
+For~(iii), let $L:=|\bar g|_{\bar G}\le |g|_G$, so $\bar g=s_1\cdots s_L$ with each $s_\ell$ in the image of $S$ in $\bar G$. Express each generator $s\in S$ as a fixed normal-form word in $\{e_{r,i}^{\pm 1}\}$, producing a word for $\bar g$ containing at most $K_0 L$ letters of weight $r$ ($1\le r\le c$, where $e_{r,i}$ has weight $r$). Order the basis elements $\{e_{r,i}\}$ linearly in non-decreasing order of weight $r=1,\ldots,c$ and collect them one basis element at a time. When collecting a basis element $e$ of weight $r$, suppose that prior to this round the word contains at most $C_t(1+L)^t$ occurrences of letters of weight $t$ for every $t\in\{r,\ldots,c\}$, and collect the occurrences of $e^{\pm 1}$ from left to right. Moving an occurrence of $e^{\pm 1}$ to the left past a remaining letter $u^{\pm 1}$ ($u\ne e$) of weight $t\ge r$ replaces $u^{\pm 1}e^{\pm 1}$ by $e^{\pm 1}u^{\pm 1}[u^{\mp 1},e^{\mp 1}]$, where $[u^{\mp 1},e^{\mp 1}]\in\widehat G_{r+t}$ is expanded as a fixed normal-form word of length $\le K_1$ in basis elements of weight $\ge r+t\ge 2r>r$. In particular, no new letters of weight $r$ are created during the round, so at most $N_r^{\mathrm{tot}}:=C_r(1+L)^r$ occurrences of $e^{\pm 1}$ are moved, and each passes any letter instance of weight $t\ge r$ (whether present initially or created earlier in the round) at most once. Letting $N_w^{\mathrm{tot}}$ denote the total number of weight-$w$ letter instances ever present during the round, upward induction on $w=r+1,\ldots,c$ via
+\[
+ N_w^{\mathrm{tot}} \le C_w(1+L)^w + \sum_{t=r}^{w-r} K_1\,C_r(1+L)^r\,N_t^{\mathrm{tot}}
+\]
+shows that $N_w^{\mathrm{tot}}\le C'_w(1+L)^w$ for every $w\in\{r+1,\ldots,c\}$. At completion, $|n_{r,i}(\bar g)|$ is bounded by the final number of occurrences of $e_{r,i}^{\pm 1}$, yielding~\eqref{eq:word_coord}.
+
+\medskip
+\noindent\textbf{Part (b).} Since $\Z$ is torsion-free, $\phi(H\cap\Tor(G))=\{0\}$, so $\phi$ factors through $\bar H:=H/(H\cap\Tor(G))\le\bar G$. Define $\bar H_r:=\bar H\cap\widehat G_r$ ($1\le r\le c+1$). For each $r$, the inclusion $\bar H_r/\bar H_{r+1}\hookrightarrow\widehat G_r/\widehat G_{r+1}\cong\Z^{d_r}$ embeds $\bar H_r/\bar H_{r+1}$ as a free abelian subgroup $\cong\Z^{m_r}$ ($0\le m_r\le d_r$). Choose lifts $f_{r,1},\ldots,f_{r,m_r}\in\bar H_r$ of a $\Z$-basis of $\bar H_r/\bar H_{r+1}$, so every $h\in\bar H$ has a unique normal form $h=\prod_{r=1}^c\prod_{j=1}^{m_r} f_{r,j}^{a_{r,j}(h)}$ with $a_{r,j}(h)\in\Z$, and $\phi(h)=\sum_{r=1}^c\sum_{j=1}^{m_r} a_{r,j}(h)\,\phi(f_{r,j})$. We show by induction on $r=1,\ldots,c$ that each $a_{r,j}(h)$ is a rational polynomial in $n(h)$: for $r=1$, the embedding $\bar H_1/\bar H_2\hookrightarrow\Z^{d_1}$ has a $\Q$-linear left inverse, so $a_{1,j}(h)$ is a $\Q$-linear function of $(n_{1,i}(h))_{i=1}^{d_1}$. Given that all $a_{s,j}(h)$ for $s<r$ are polynomials in $n(h)$, set $h^{(r)}:=(\prod_{s=1}^{r-1}\prod_{j=1}^{m_s} f_{s,j}^{a_{s,j}(h)})^{-1} h\in\bar H_r$; by part~(a)(ii), the Mal'cev coordinates $n(h^{(r)})$ are polynomials in $n(h)$, and applying a $\Q$-linear left inverse of $\bar H_r/\bar H_{r+1}\hookrightarrow\Z^{d_r}$ to $(n_{r,i}(h^{(r)}))_{i=1}^{d_r}$ expresses $a_{r,j}(h)$ as a polynomial in $n(h)$. Thus $\phi(h)=Q_\phi(n(h))$ for a polynomial $Q_\phi\in\Q[n_{r,i}]$. For any $U,V\in G$ (even if $G$ is not finitely generated), replacing $G$ by the finitely generated subgroup $K:=\langle U,V\rangle$ and applying~(a)(ii) shows that $n(\overline{y_r(h)})$ is a polynomial in $h\in\Z^r$ (as $y_r$ is built from $U^{h_j},V^{-h_1}$ by finitely many multiplications and inversions), whence $\phi\circ y_r=Q_\phi\circ n\circ\overline{y_r}$ is an integer-valued polynomial on $\Z^r$.
+
+\medskip
+\noindent\textbf{Part (c).} Because $\bar P:\Z^d\to\bar G$ is nonconstant, at least one Mal'cev coordinate $P_{r,i}(x):=n_{r,i}(\bar P(x))\in\Q[x_1,\ldots,x_d]$ ($1\le r\le c$, $1\le i\le d_r$) is a nonconstant polynomial (hence has total degree $\ge 1$). By~\eqref{eq:word_coord}, whenever $|P(x)|_G\le N^{\theta_0}$ (with $\theta_0=\frac{1}{2c}$), we have
+\[
+ |P_{r,i}(x)| \le C_G(1+N^{\theta_0})^r \le C_G(2N^{\theta_0})^c = 2^c C_G\,N^{1/2}.
+\]
+Applying Lemma~\ref{lem:smallval}(b) to $P_{r,i}$ with $M:=2^c C_G N^{1/2}$ bounds the number of such $x\in(-N,N)^d\cap\Z^d$ by $C_{P_{r,i}}(2^c C_G N^{1/2}+1)(2N-1)^{d-1}$. Dividing by $(2N-1)^d$ yields~\eqref{eq:word_smallval}.
+\end{proof}
+
+\section{Commutator-box peeling: proofs of Theorems~\texorpdfstring{\ref{thm:engel} and~\ref{thm:2step}}{2 and 3}}\label{sec:box}
+
+\begin{proof}[Proof of Theorem~\ref{thm:engel}]
+\textbf{Part (a).} Fix $s\ge 0$, $N\ge 1$, and $f_1,f_2\in L^\infty(X)$ with $\|f_1\|_\infty,\|f_2\|_\infty\le 1$. For each $v=(v_1,\ldots,v_{s+1})\in(-N,N)^{s+1}\cap\Z^{s+1}$, let $I_N(v):=\{n\in\Z:n+\omega\cdot v\in[1,N]\;\forall\omega\in\{0,1\}^{s+1}\}$, which is a (possibly empty) subinterval of $[1,N]$, and define the $1$-bounded functions
+\[
+ G_{1,v}(y) := \prod_{\omega\in\{0,1\}^{s+1}}\conj^{|\omega|} f_1(T_{U^{\omega\cdot v}} y),
+ \qquad
+ G_{2,v}(y) := \prod_{\omega\in\{0,1\}^{s+1}}\conj^{|\omega|} f_2(T_{V^{\omega\cdot v}} y).
+\]
+Because $U^{n+\omega\cdot v}=U^{\omega\cdot v}U^n$ and $V^{n+\omega\cdot v}=V^{\omega\cdot v}V^n$ hold in every group $G$, expanding~\eqref{eq:gowersdef} and integrating over $X$ yields
+\[
+ \int_X \|\tilde g_{x,N}\|_{U^{s+1}([1,N])}^{2^{s+1}}\,d\mu(x)
+  = \frac{1}{N^{s+1}}\sum_{v\in(-N,N)^{s+1}}
+    \frac{1}{N}\sum_{n\in I_N(v)}
+    \int_X G_{1,v}(T_{U^n} x)\,G_{2,v}(T_{V^n} x)\,d\mu(x).
+\]
+In the inner integral, perform the measure-preserving change of variables $y=T_{V^n}x$ (i.e.\ $x=T_{V^{-n}}y$). Writing $q_0(n):=U^n V^{-n}$, we have $T_{U^n}(T_{V^{-n}}y)=T_{q_0(n)}y$, so $G_{2,v}(y)$ becomes independent of $n$:
+\[
+ \int_X \|\tilde g_{x,N}\|_{U^{s+1}([1,N])}^{2^{s+1}}\,d\mu(x)
+  = \frac{1}{N^{s+1}}\sum_{v\in(-N,N)^{s+1}}
+    \int_X G_{2,v}(y)\left(\frac{1}{N}\sum_{n\in I_N(v)} G_{1,v}(T_{q_0(n)} y)\right)d\mu(y).
+\]
+Applying Cauchy--Schwarz in $y$ (using $\|G_{2,v}\|_2\le 1$), noting that $2N-1<2N$ yields $N^{-(s+1)}\sum_{v}\le 2^{s+1}\E_{v\in(-N,N)^{s+1}}$, and applying Cauchy--Schwarz in $v$ gives
+\begin{equation}\label{eq:engel_step0}
+ \int_X \|\tilde g_{x,N}\|_{U^{s+1}([1,N])}^{2^{s+1}}\,d\mu(x)
+  \le 2^{s+1}\left(\E_{v\in(-N,N)^{s+1}}\left\|\frac{1}{N}\sum_{n\in I_N(v)} G_{1,v}(T_{q_0(n)} y)\right\|_{L^2(X)}^2\right)^{1/2}.
+\end{equation}
+
+Now define recursively for $h_1,\ldots,h_r\in\Z$ the group-valued sequences $q_j(n)=q_j(n;h_1,\ldots,h_j)$ ($0\le j\le r$) by $q_0(n)=U^n V^{-n}$ and $q_j(n):=q_{j-1}(n+h_j)\,q_{j-1}(n)^{-1}$ ($1\le j\le r$). We verify the exact group identity:
+\begin{equation}\label{eq:engel_id}
+ q_1(n) = U^{h_1}\cdot U^n x_1(h_1) U^{-n},
+ \qquad
+ q_j(n) = U^{n+h_1}\,x_j(h_1,\ldots,h_j)\,U^{-(n+h_1)} \quad (j\ge 2).
+\end{equation}
+Indeed, for $j=1$, $q_1(n)=U^{n+h_1}V^{-n-h_1}V^n U^{-n}=U^{n+h_1}V^{-h_1}U^{-n}=U^{h_1}U^n x_1(h_1)U^{-n}$. For $j=2$,
+\begin{align*}
+ q_2(n) = q_1(n+h_2)q_1(n)^{-1}
+  &= \big(U^{h_1}U^{n+h_2}x_1 U^{-(n+h_2)}\big)\big(U^n x_1^{-1} U^{-n} U^{-h_1}\big) \\
+  &= U^{n+h_1}\big(U^{h_2}x_1 U^{-h_2} x_1^{-1}\big)U^{-(n+h_1)}
+   = U^{n+h_1}\,x_2(h_1,h_2)\,U^{-(n+h_1)}.
+\end{align*}
+For $j\ge 2$, assuming~\eqref{eq:engel_id} for $j$, we obtain
+\begin{align*}
+ q_{j+1}(n) = q_j(n+h_{j+1})q_j(n)^{-1}
+  &= \big(U^{n+h_{j+1}+h_1}x_j U^{-(n+h_{j+1}+h_1)}\big)
+     \big(U^{n+h_1}x_j^{-1} U^{-(n+h_1)}\big) \\
+  &= U^{n+h_1}\big(U^{h_{j+1}}x_j U^{-h_{j+1}}x_j^{-1}\big)U^{-(n+h_1)} \\
+  &= U^{n+h_1}\,x_{j+1}(h_1,\ldots,h_{j+1})\,U^{-(n+h_1)},
+\end{align*}
+proving~\eqref{eq:engel_id} for all $j\ge 1$. At the Engel length $r=r(U,V)$: if $r=1$ (so $[U,V]=1$), then $q_1(n)=U^{h_1}V^{-h_1}=(UV^{-1})^{h_1}=y_1(h_1)$; if $r\ge 2$, then $x_{r+1}(h_1,\ldots,h_r,1)=[U,x_r(h)]=1$, so $x_r(h)$ commutes with $U$ and $q_r(n)=U^{n+h_1}x_r(h)U^{-(n+h_1)}=x_r(h)=y_r(h)$. In both cases, $q_r(n)\equiv y_r(h)$ is independent of $n$ and commutes with $U$.
+
+For any $1$-bounded function $G\in L^\infty(X)$, any subinterval $I\subseteq[1,N]$, and any $j\in\{1,\ldots,r\}$, expanding the $L^2$-norm squared, writing $h_j=n'-n\in(-N,N)$, and changing variables $z=T_{q_{j-1}(n)}y$ gives
+\begin{align}
+ \left\|\frac{1}{N}\sum_{n\in I} G(T_{q_{j-1}(n)}y)\right\|_{L^2(X)}^2
+  &= \frac{1}{N}\sum_{|h_j|<N}\int_X \overline{G(z)}\left(\frac{1}{N}\sum_{n\in I\cap(I-h_j)} G(T_{q_j(n)}z)\right)d\mu(z). \label{eq:vdc_single}
+\end{align}
+For $j\in\{1,\ldots,r-1\}$, applying Cauchy--Schwarz in $z$ (using $\|G\|_2\le 1$), replacing $\frac{1}{N}\sum_{|h_j|<N}$ by $2\E_{|h_j|<N}$, and applying Cauchy--Schwarz in $h_j$ yields
+\[
+ \left\|\frac{1}{N}\sum_{n\in I} G(T_{q_{j-1}(n)}y)\right\|_{L^2(X)}^2
+  \le 2\left(\E_{|h_j|<N}\left\|\frac{1}{N}\sum_{n\in I\cap(I-h_j)} G(T_{q_j(n)}z)\right\|_{L^2(X)}^2\right)^{1/2}.
+\]
+At the final step $j=r$, because $q_r(n)=y_r(h)$ is independent of $n$ and $|I\cap(I-h_r)|\le N$,~\eqref{eq:vdc_single} gives
+\[
+ \left\|\frac{1}{N}\sum_{n\in I} G(T_{q_{r-1}(n)}y)\right\|_{L^2(X)}^2
+  \le 2\,\E_{|h_r|<N}\left|\int_X \overline{G(z)}\,G(T_{y_r(h)}z)\,d\mu(z)\right|.
+\]
+Applying this chain to $G=G_{1,v}$ and $I=I_N(v)$ inside~\eqref{eq:engel_step0} (using Jensen's inequality / concavity of $t\mapsto t^{1/2}$ to pull each $\E_{|h_j|<N}$ inside the outer root) yields
+\begin{multline*}
+ \int_X \|\tilde g_{x,N}\|_{U^{s+1}([1,N])}^{2^{s+1}}\,d\mu(x) \\
+  \le 2^{s+1+\frac{1}{2}+\cdots+\frac{1}{2^r}}
+      \left(\E_{v\in(-N,N)^{s+1}}\E_{h\in(-N,N)^r}\left|\int_X \overline{G_{1,v}(z)}\,G_{1,v}(T_{y_r(h)}z)\,d\mu(z)\right|\right)^{2^{-r}}.
+\end{multline*}
+Since $\sum_{j=1}^r 2^{-j}=1-2^{-r}<1$, the prefactor is $<2^{s+2}$. Finally, since $U$ and $y_r(h)$ commute,
+\[
+ \overline{G_{1,v}(w)}\,G_{1,v}(T_{y_r(h)}w)
+  = \overline{\prod_{\omega\in\{0,1\}^{s+1}}\prod_{\epsilon\in\{0,1\}}\conj^{|\omega|+\epsilon}f_1\big(T_{U^{\omega\cdot v}y_r(h)^\epsilon}w\big)},
+\]
+whose integral has modulus $|I_{U,y_r}(f_1;v,h)|$, proving~\eqref{eq:engel_gowers}.
+
+\medskip
+\noindent\textbf{Part (b).} By Lemma~\ref{lem:gowers}(e), the left-hand side of~\eqref{eq:engel_L2} is at most $\|B_N\|_{L^2(X\times X)}=(\|B_N\|_{L^2(X\times X)}^2)^{1/2}$, where
+\[
+ B_N(x,x') := \frac{1}{N}\sum_{n=1}^{N} (f_1\otimes\overline{f_1})\big((U\times U)^n(x,x')\big)\,(f_2\otimes\overline{f_2})\big((V\times V)^n(x,x')\big).
+\] Note that $\|B_N\|_{L^2(X\times X)}^2=\int_{X\times X}\|\tilde B_{(x,x'),N}\|_{U^1([1,N])}^2\,d(\mu\times\mu)$ is the $s=0$ case of part~(a) applied to the diagonal $G$-system $(X\times X,\mu\times\mu,G)$ and $1$-bounded functions $f_m\otimes\overline{f_m}$. By Fubini's theorem, the box integral of $f_1\otimes\overline{f_1}$ on $X\times X$ equals $|I_{U,y_r}(f_1;v_1,h)|^2$. Taking square roots of~\eqref{eq:engel_gowers} (with $s=0$, where $\sqrt{2^2}=2$) gives~\eqref{eq:engel_L2}.
+\end{proof}
+
+We now turn to the proof of Theorem~\ref{thm:2step} for arbitrary $k\ge 2$ distinct elements of any $2$-step nilpotent group $G$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:2step}]
+Without loss of generality, relabel so that the target slot is $l=1$ ($T_1\ne 1$, $T_1\ne T_m$ for $2\le m\le k$). Since $G$ is $2$-step nilpotent ($[G,G]\subseteq Z(G)$), the commutator map $(a,b)\mapsto [a,b]\in Z(G)$ is bilinear, and for all $a,b\in G$, $z_1\in Z(G)$, and $n\in\Z$,
+\begin{equation}\label{eq:2step_alg}
+ a^n b = b\,a^n\,[a,b]^n, \qquad
+ a^n b^n = [a,b]^{\binom{n}{2}}(ab)^n, \qquad
+ (z_1 c_1 u_1^n)^{-1} = z_1^{-1}[c_1,u_1]^{-n} c_1^{-1} u_1^{-n}
+\end{equation}
+(verifying the middle identity: $(ab)^2=a(ba)b=[b,a]a^2b^2=[a,b]^{-1}a^2b^2$, and induction on $n\in\Z$ yields $a^n b^n=[a,b]^{\binom{n}{2}}(ab)^n$). Consequently, the family $\mathcal{P}_2(G)$ of maps $q:\Z\to G$ of the form
+\[
+ q(n) = z(n)\cdot c\cdot u^n, \qquad c,u\in G,\quad z(n)=z_0 z_1^n z_2^{\binom{n}{2}}\in Z(G)\;\;(z_0,z_1,z_2\in Z(G)),
+\]
+is closed under shifts $n\mapsto n+h$, pointwise multiplication, and pointwise inversion, with the degree of $z(n)$ never exceeding $2$. We assign each $q(n)=z(n)cu^n\in\mathcal{P}_2(G)$ a \emph{PET weight} $w(q)$ ordered lexicographically:
+\[
+ w(q) := \begin{cases}
+  (2,1) & \text{if } u\notin Z(G), \\
+  (1,2) & \text{if } u\in Z(G)\text{ and } z_2\ne 1, \\
+  (1,1) & \text{if } u\in Z(G),\; z_2=1,\text{ and } z_1 u\ne 1, \\
+  (0,0) & \text{if } q(n)\text{ is constant in } n.
+ \end{cases}
+\]
+We say $q(n)$ is \emph{non-central} if $w(q)=(2,1)$, \emph{purely central} if $w(q)\in\{(1,1),(1,2)\}$, and \emph{constant} if $w(q)=(0,0)$.
+
+Fix $s\ge 0$, $N\ge 1$, and $1$-bounded $f_1,\ldots,f_k\in L^\infty(X)$. As in the proof of Theorem~\ref{thm:engel}, define $G_{m,v}(y):=\prod_{\omega\in\{0,1\}^{s+1}}\conj^{|\omega|}f_m(T_{T_m^{\omega\cdot v}}y)$ ($1\le m\le k$) and $I_N(v)\subseteq[1,N]$ so that
+\[
+ \int_X \|\tilde g_{x,N}\|_{U^{s+1}([1,N])}^{2^{s+1}}\,d\mu(x)
+  = \frac{1}{N^{s+1}}\sum_{v\in(-N,N)^{s+1}}
+    \frac{1}{N}\sum_{n\in I_N(v)}
+    \int_X \prod_{m=1}^{k} G_{m,v}(T_{T_m^n} x)\,d\mu(x).
+\]
+
+\medskip
+\noindent\emph{Step 0 (Initial change of variables).} Pick an initial eliminated slot $m_0\in\{2,\ldots,k\}$ as follows: if $\CC\ne\emptyset$, choose $m_0\in\CC$; if $\CC=\emptyset$, choose $m_0\in\NN$. Perform the change of variables $y=T_{T_{m_0}^n}x$ inside the integral, apply Cauchy--Schwarz in $y$ (dropping the $n$-independent $1$-bounded factor $G_{m_0,v}(y)$) and Cauchy--Schwarz in $v$ as in~\eqref{eq:engel_step0}, obtaining
+\begin{multline}\label{eq:2step_step0}
+ \int_X \|\tilde g_{x,N}\|_{U^{s+1}([1,N])}^{2^{s+1}}\,d\mu(x) \\
+  \le 2^{s+1}\left(\E_{v\in(-N,N)^{s+1}}\left\|\frac{1}{N}\sum_{n\in I_N(v)}
+      G_{1,v}(T_{q_0(n)}y)\prod_{m\notin\{1,m_0\}} G_{m,v}(T_{r_m^{(0)}(n)}y)\right\|_{L^2(X)}^2\right)^{1/2},
+\end{multline}
+where $q_0(n):=T_1^n T_{m_0}^{-n}$ and $r_m^{(0)}(n):=T_m^n T_{m_0}^{-n}$.
+
+\medskip
+\noindent\emph{Stage 1 (Two-phase symbolic PET eliminating all non-target slots $m\ge 2$).}
+We inductively bound the $L^2$-norm squared inside~\eqref{eq:2step_step0} by a finite sequence of van der Corput steps $t=1,2,\ldots,M_1$ with shift variables $h_1,\ldots,h_{M_1}\in(-N,N)$. At the beginning of step $t\ge 1$, for each tuple $(v,h_1,\ldots,h_{t-1})$ we have an $L^2$-norm squared of a finite average over a subinterval $I\subseteq[1,N]$ of a product
+\[
+ \Big(\prod_{\eta\in\{0,1\}^{t-1}}\conj^{|\eta|} G_{1,v}(T_{q_\eta^{(t-1)}(n,h)}y)\Big)
+ \cdot \Big(\prod_{\beta\in\mathcal{O}_{t-1}} H_\beta(T_{r_\beta^{(t-1)}(n,h)}y)\Big),
+\]
+where each $H_\beta$ is a $1$-bounded function of the form $\conj^{\sigma_\beta}G_{m(\beta),v}$ with $m(\beta)\in\{2,\ldots,k\}$, and each $r_\beta^{(t-1)}(n,h)\in\mathcal{P}_2(G)$ is symbolically nonconstant in $n$ (i.e.\ not constant in $n$ identically in $h$).
+
+At step $t$, as long as $\mathcal{O}_{t-1}\ne\emptyset$, we select a \emph{pivot} $\beta_*\in\mathcal{O}_{t-1}$ with sequence $r_t^*(n,h):=r_{\beta_*}^{(t-1)}(n,h)$ according to the following strict priority rule:
+\begin{enumerate}
+ \item[\textup{(P1)}] Always choose a pivot of \emph{minimal} symbolic PET weight $w(r_t^*)$ among all active other sequences $\beta\in\mathcal{O}_{t-1}$ (namely $(2,1)$ if $u\notin Z(G)$, else $(1,2)$ if $z_2\ne 1$, else $(1,1)$).
+ \item[\textup{(P2)}] If the minimal active weight is $(1,1)$, always prefer a pivot satisfying $r_t^*(n,0)\equiv 1$ over one with $r_t^*(n,0)\not\equiv 1$.
+ \item[\textup{(P3)}] If the minimal active weight is $(2,1)$, always prefer a pivot originating from a commuting slot $m(\beta_*)\in\CC$ over one originating from $m(\beta_*)\in\NN$.
+\end{enumerate}
+We then expand the $L^2$-norm squared by van der Corput with shift $h_t=n'-n\in(-N,N)$ (as in~\eqref{eq:vdc_single}), change variables $z=T_{r_t^*(n,h)}y$ (multiplying every sequence on the right by $r_t^*(n,h)^{-1}$), drop the $n$-independent $1$-bounded factor $\overline{H_{\beta_*}(z)}$ (together with any other sequences that become symbolically constant in $n$) by Cauchy--Schwarz in $z$, and apply Cauchy--Schwarz in $h_t$, multiplying the outer average by $2$ and taking a square root. Notice from~\eqref{eq:2step_alg} that at every step of Stage~1, both the linear part $u$ and the quadratic central coefficient $z_2$ of every sequence are \emph{independent of $h$} (shifts $n\mapsto n+h_t$ never alter $u$ or $z_2$, and right-multiplications combine $u,z_2$ only by $h$-independent group products and commutators).
+
+We verify three invariants of Stage~1 simultaneously:
+
+\emph{(1) Finite termination.} Define the \emph{class} of an active other sequence $r(n,h)=z(n,h)c(h)u^n$: its class is $u Z(G)\in (G/Z(G))\setminus\{1\}$ when $w=(2,1)$; $z_2\in Z(G)\setminus\{1\}$ when $w=(1,2)$; and the affine homomorphism $h\mapsto z_1(h)u\in Z(G)$ (non-trivial in $h$ or constant $\ne 1$) when $w=(1,1)$. Eliminating a pivot $r_t^*$ of minimal weight $w_*$ drops its unshifted copy, lowers its shifted twin $r_t^*(n+h_t,h)r_t^*(n,h)^{-1}$ to weight strictly below $w_*$ (for $w_*=(2,1)$, $u^{n+h_t}u^{-n}=u^{h_t}$ leaves a purely central sequence of degree $\le 1$; for $w_*=(1,d)$, shifting lowers central degree to $\le d-1$), cancels the leading term of every other sequence in the same class as $r_t^*$ (strictly lowering its weight), and preserves the class of every sequence of strictly higher weight while bijectively translating distinct classes of weight $w_*$ without creating any new class of weight $\ge w_*$ (as conjugation by constants acts trivially on $G/Z(G)$ and $Z(G)$). Thus the triple counting distinct active other classes at weights $((2,1),(1,2),(1,1))$ strictly decreases lexicographically at every step, so Stage~1 terminates in finitely many steps $M_1$ depending only on $(k,T_1,\ldots,T_k)$ (independently of $s$, $N$, and $X$).
+
+\emph{(2) Zero-shift specialization invariant and two-phase split.} We prove by induction on $t\in\{0,1,\ldots,M_1\}$ that there is an index $m(t)\in\{2,\ldots,k\}$ such that:
+\begin{itemize}
+ \item For every target copy $\eta\in\{0,1\}^t$, $q_\eta^{(t)}(n,0)=T_1^n T_{m(t)}^{-n}$.
+ \item Every active other sequence $r_\beta^{(t)}(n,h)$ satisfies either $r_\beta^{(t)}(n,0)\equiv 1$ (in which case, since $u$ and $z_2$ are independent of $h$, it necessarily has weight $(1,1)$) or $r_\beta^{(t)}(n,0)=T_{m(\beta)}^n T_{m(t)}^{-n}$.
+ \item If $\CC\ne\emptyset$ and $\NN\ne\emptyset$, there is a transition index $t_0\in\{1,\ldots,M_1\}$ such that $m(t)\in\CC$ for all $0\le t<t_0$ and $m(t)\in\NN$ for all $t_0\le t\le M_1$; if $\CC=\emptyset$, then $m(t)\in\NN$ for all $0\le t\le M_1$ (set $t_0:=0$); if $\NN=\emptyset$, then $m(t)\in\CC$ for all $0\le t\le M_1$.
+\end{itemize}
+At $t=0$ this holds with $m(0)=m_0$. At step $t\ge 1$, if $r_t^*(n,0)\equiv 1$, then setting $h=0$ leaves every sequence unchanged, so $m(t):=m(t-1)$ preserves all invariants (and the shifted twin of $r_t^*$ also equals $1$ at $h=0$). Suppose instead $r_t^*(n,0)=T_{m_*}^n T_{m(t-1)}^{-n}$ ($m_*=m(\beta_*)\in\{2,\ldots,k\}$). Because every active other sequence with $r_\beta^{(t-1)}(n,0)\equiv 1$ has weight $(1,1)$, priority rules~(P1)--(P2) ensure that \emph{no} such sequence is active at step $t$. Hence multiplying all sequences on the right by $r_t^*(n,0)^{-1}=T_{m(t-1)}^n T_{m_*}^{-n}$ maps every $q_\eta(n,0)$ to $T_1^n T_{m_*}^{-n}$ and every active $r_\beta(n,0)=T_{m(\beta)}^n T_{m(t-1)}^{-n}$ to $T_{m(\beta)}^n T_{m_*}^{-n}$ (or $1$ if $m(\beta)=m_*$), preserving the invariant with $m(t):=m_*$. To verify the two-phase split when $\CC\ne\emptyset$ and $\NN\ne\emptyset$: we start with $m_0\in\CC$. As long as $m(t-1)\in\CC$, any active $\NN$-slot $m\in\NN$ satisfies $T_m T_{m(t-1)}^{-1}\notin Z(G)$ (otherwise $[T_1,T_m]=[T_1,T_{m(t-1)}]=1$, contradicting $m\in\NN$), so every $\NN$-slot has weight $(2,1)$. By~(P1) and~(P3), all $\CC$-slots are completely eliminated before the first $\NN$-pivot $r_{t_0}^*$ is chosen; once $r_{t_0}^*$ is chosen, $m(t_0)\in\NN$ and all remaining other slots lie in $\NN$, so $m(t)\in\NN$ for all $t\ge t_0$.
+
+\emph{(3) Factorization of the $\CC$-phase and exactness of $\NN$-phase frequencies.}
+By~(2), at the start of any step $t\in\{1,\ldots,M_1\}$, all target copies $q_\eta^{(t-1)}(n,h)\in\mathcal{P}_2(G)$ share the same $h$-independent linear part $w_{t-1}^n$ (with $w_{t-1}\equiv T_1 T_{m(t-1)}^{-1}\pmod{Z(G)}$) and the same $h$-independent quadratic central part $Q_{t-1}^{\binom{n}{2}}=[T_1,T_{m(t-1)}]^{-\binom{n}{2}}$ (computed from $q_\eta^{(t-1)}(n,0)=T_1^n T_{m(t-1)}^{-n}=[T_1,T_{m(t-1)}]^{-\binom{n}{2}}(T_1 T_{m(t-1)}^{-1})^n$). Writing
+\[
+ q_0^{(t-1)}(n,h) = z_0(h)\,z_1(h)^n\,Q_{t-1}^{\binom{n}{2}}\cdot c(h)\cdot w_{t-1}^n
+ \qquad (z_0(h),z_1(h)\in Z(G),\; c(h)\in G),
+\]
+a direct computation using centrality of $Z(G)$ yields
+\begin{align}
+ q_0^{(t-1)}(n+h_t,h)&\,q_0^{(t-1)}(n,h)^{-1} \nonumber \\
+  &= \big(z_0(h) z_1(h)^{n+h_t} Q_{t-1}^{\binom{n+h_t}{2}} c(h) w_{t-1}^{n+h_t}\big)
+     \big(w_{t-1}^{-n} c(h)^{-1} Q_{t-1}^{-\binom{n}{2}} z_1(h)^{-n} z_0(h)^{-1}\big) \nonumber \\
+  &= Q_{t-1}^{n h_t}\cdot \Big(z_1(h)^{h_t} Q_{t-1}^{\binom{h_t}{2}} c(h) w_{t-1}^{h_t} c(h)^{-1}\Big)
+   = [T_1,T_{m(t-1)}]^{-n h_t}\cdot \hat c_t(h_1,\ldots,h_t), \label{eq:exact_shift}
+\end{align}
+where $\hat c_t(h_1,\ldots,h_t):=z_1(h)^{h_t} Q_{t-1}^{\binom{h_t}{2}} c(h) w_{t-1}^{h_t} c(h)^{-1}$ is independent of $n$. Absorbing the constant $z_1(0)\in Z(G)$ into $w_{t-1}$ and $c(0)\in Z(G)$ into $z_0(h)$ if needed (indeed, $z_1(h)$ and $c(h)\bmod Z(G)$ remain inductively homogeneous linear in $h_1,\ldots,h_{t-1}$), we have $z_1(0)=1$, $c(0)=1$, and $w_{t-1}=T_1 T_{m(t-1)}^{-1}$ (from $q_0^{(t-1)}(n,0)=T_1^n T_{m(t-1)}^{-n}$), so $\hat c_t(h_1,\ldots,h_{t-1},0)=1$ and $\hat c_t(0,\ldots,0,h_t)=Q_{t-1}^{\binom{h_t}{2}} w_{t-1}^{h_t}$. Moreover, inductively across Stage~1, $z_1(h)$ is a product of powers of commutators $[T_i,T_j]$ with linear exponents in $h_1,\ldots,h_{t-1}$, and $c(h)$ is a product of powers of $T_i$ with linear exponents in $h_1,\ldots,h_{t-1}$ modulo $Z(G)$, so $c(h)w_{t-1}^{h_t}c(h)^{-1}=w_{t-1}^{h_t}[c(h),w_{t-1}^{h_t}]$ has central factor of polynomial degree $\le 2$ in $(h_1,\ldots,h_t)$.
+
+\begin{itemize}
+ \item \emph{During the $\CC$-phase ($1\le t\le t_0$ when $\CC\ne\emptyset$, or $1\le t\le M_1$ when $\NN=\emptyset$):} We have $m(t-1)\in\CC$, so $[T_1,T_{m(t-1)}]=1$, $Q_{t-1}=1$, and $w_{t-1}=T_1 T_{m(t-1)}^{-1}\in C_G(T_1)\setminus\{1\}$. Hence~\eqref{eq:exact_shift} gives $q_0^{(t-1)}(n+h_t,h)q_0^{(t-1)}(n,h)^{-1}=d_t(h_1,\ldots,h_t)\in C_G(T_1)$, completely \emph{independent of $n$}, with $d_t(h_1,\ldots,h_{t-1},0)=1$, $d_t(0,\ldots,0,h_t)=(T_1 T_{m(t-1)}^{-1})^{h_t}$, and $d_t(h)\equiv (T_1 T_{m(t-1)}^{-1})^{h_t}\pmod{Z(G)}$. Because shifting $n\mapsto n+\tau_t h_t$ inside $q_{\tau'}^{(t-1)}(n)=d_{\tau'}\cdot q_0^{(t-1)}(n)$ and right-multiplying by $r_t^*(n)^{-1}$ places $d_t(h_1,\ldots,h_t)^{\tau_t}$ on the \emph{right} of $d_{\tau'}$, namely $q_{(\tau',\tau_t)}^{(t)}(n)=d_{\tau'}\cdot d_t(h_1,\ldots,h_t)^{\tau_t}\cdot q_0^{(t)}(n)$, induction on $t\le t_0$ yields that every target copy at the end of step $t_0$ factors as
+ \[
+  q_\tau^{(t_0)}(n,h_{\le t_0}) = d_\tau(h_{\le t_0})\cdot q_0^{(t_0)}(n,h_{\le t_0}),
+  \qquad d_\tau(h_{\le t_0}) := \prod_{t=1}^{t_0} d_t(h_1,\ldots,h_t)^{\tau_t} \in C_G(T_1),
+ \]
+ with the product ordered left-to-right ($d_1^{\tau_1}\cdots d_{t_0}^{\tau_{t_0}}$).
+ Absorbing the $\CC$-phase box into the single $1$-bounded function
+ \[
+  \widetilde G_{v,h_{\le t_0}}(y) := \prod_{\tau\in\{0,1\}^{t_0}}\conj^{|\tau|} G_{1,v}\big(T_{d_\tau(h_{\le t_0})} y\big)
+ \]
+ collapses the product of all $2^{t_0}$ target copies at step $t_0$ to the single copy
+ \[
+  \widetilde G_{v,h_{\le t_0}}\big(T_{q_0^{(t_0)}(n,h_{\le t_0})} y\big).
+ \]
+ \item \emph{Case $\NN=\emptyset$:} Stage~1 finishes after $M_1$ steps, leaving $\|\frac{1}{N}\sum_{n\in I}\widetilde G_{v,h}(T_{q_0^{(M_1)}(n,h)}y)\|_2^2$. Applying one final van der Corput step with shift $h'\in(-N,N)$ and setting
+ \[
+  d_{M_1+1}(h,h') := q_0^{(M_1)}(n+h',h)\,q_0^{(M_1)}(n,h)^{-1} \in C_G(T_1)
+ \]
+ (independent of $n$ by~\eqref{eq:exact_shift} since $m(M_1)\in\CC$, with $d_{M_1+1}(h,0)=1$ and $d_{M_1+1}(0,h')=(T_1 T_{m(M_1)}^{-1})^{h'}$) eliminates $n$ completely and yields~\eqref{eq:2step_gowers} with $t_0=M_1+1$, $L=0$, and $R=M_1+1$.
+ \item \emph{During the $\NN$-phase ($t_0+1\le t\le M_1$, when $\NN\ne\emptyset$):} We track copies of the single function $\widetilde G_{v,h_{\le t_0}}$ indexed by $\sigma\in\{0,1\}^{t-t_0}$. By~\eqref{eq:exact_shift} and induction on $t\in\{t_0,\ldots,M_1\}$ (since right-multiplication by $r_t^*(n,h)^{-1}$ leaves $q_\sigma q_0^{-1}$ invariant, and shifting $n\mapsto n+h_t$ on $a_\sigma(h)^n\tilde c_\sigma(h) q_0(n,h)$ multiplies $a_\sigma(h)$ by $[T_1,T_{m(t-1)}]^{-h_t}$), at the end of Stage~1 (with $M_2:=M_1-t_0$) every tuple $\sigma=(\sigma_{t_0+1},\ldots,\sigma_{M_1})\in\{0,1\}^{M_2}$ satisfies
+ \begin{equation}\label{eq:exact_freq}
+  q_\sigma^{(M_1)}(n,h)\,q_0^{(M_1)}(n,h)^{-1} = a_\sigma(h)^n\cdot \tilde c_\sigma(h),
+  \qquad
+  a_\sigma(h) := \prod_{r=t_0+1}^{M_1} [T_1,T_{m(r-1)}]^{-\sigma_r h_r} \;\in\; Z(G),
+ \end{equation}
+ with $\tilde c_\sigma(h)\in G$ independent of $n$ and $a_0(h)\equiv 1$. Since every $[T_1,T_{m(r-1)}]\ne 1$ ($r>t_0$) and the variables $h_{t_0+1},\ldots,h_{M_1}$ are independent, all $2^{M_2}$ homomorphisms $a_\sigma:\Z^{M_1}\to Z(G)$ are pairwise distinct.
+\end{itemize}
+
+\medskip
+\noindent\emph{Stage 2 (Final van der Corput $h'$ and closed-form central PET when $\NN\ne\emptyset$).}
+At the end of Stage~1 we have
+\[
+ \left\|\frac{1}{N}\sum_{n\in I}\prod_{\sigma\in\{0,1\}^{M_2}}\conj^{|\sigma|}\widetilde G_{v,h_{\le t_0}}\big(T_{q_\sigma^{(M_1)}(n,h)} y\big)\right\|_{L^2(X)}^2.
+\]
+Apply one van der Corput step with shift $h'\in(-N,N)$ and change variables $z=T_{q_0^{(M_1)}(n,h)}y$. By~\eqref{eq:exact_shift} at $m_*:=m(M_1)\in\NN$, we have $q_0^{(M_1)}(n+h',h)\,q_0^{(M_1)}(n,h)^{-1}=b(h')^n\cdot\hat c_0(h,h')$ where $b(h'):=[T_1,T_{m_*}]^{-h'}\in Z(G)\setminus\{1\}$ and $\hat c_0(h,h')\in G$ is independent of $n$. Dropping the constant unshifted copy $\sigma=0$ by Cauchy--Schwarz in $z$ leaves $L:=2^{M_2+1}-1\ge 1$ active copies of $\widetilde G_{v,h_{\le t_0}}$ with pairwise distinct non-trivial central frequencies
+\[
+ \{a_\sigma(h) : \sigma\in\{0,1\}^{M_2}\setminus\{0\}\} \;\cup\; \{a_\sigma(h)\,b(h') : \sigma\in\{0,1\}^{M_2}\}.
+\]
+Enumerate these $L$ homomorphisms as $A_1(h,h'),\ldots,A_L(h,h')\in Z(G)$ with $A_L(h,h'):=b(h')$ (the shifted copy $(\sigma=0,1)$, which carries constant prefix $\hat c_0(h,h')$) listed \emph{last}, and set $A_0:=1$.
+
+We eliminate $A_1,\ldots,A_{L-1}$ in $L-1$ purely central van der Corput steps with shifts $u_1,\ldots,u_{L-1}\in(-N,N)$ and finish $A_L$ in step $L$ with shift $u_L\in(-N,N)$:
+\begin{itemize}
+ \item At step $j\in\{1,\ldots,L-1\}$ (shift $u_j$), the active frequencies are $\{A_i A_{j-1}^{-1}:j\le i\le L\}$ (all pairwise distinct and non-trivial). Expanding the $L^2$-norm squared with shift $u_j$ and changing variables $z\mapsto T_{(A_j A_{j-1}^{-1})^n}z$ makes class $j$ constant in $n$ (dropped by Cauchy--Schwarz in $z$), shifts every remaining class $i>j$ to frequency $A_i A_j^{-1}$, and duplicates every copy of class $i>j$ by the central shift $(A_i A_{j-1}^{-1})^{u_j}\in Z(G)$. In particular, class $L$ accumulates the central shift $z_j(h,h',u_j):=(A_L A_{j-1}^{-1})^{u_j}\in Z(G)$.
+ \item At the final step $j=L$ (shift $u_L$), only class $L$ remains, consisting of $2^{L-1}$ copies of $\widetilde G_{v,h_{\le t_0}}$ evaluated at $(A_L A_{L-1}^{-1})^n\cdot(\prod_{j=1}^{L-1} z_j^{\epsilon_j})\cdot\hat c_0(h,h')z$. Expanding with shift $u_L$ and changing variables $w'=T_{(A_L A_{L-1}^{-1})^n\hat c_0(h,h')}z$ eliminates both $n$ and the non-commuting prefix $\hat c_0(h,h')$ completely (since $A_L A_{L-1}^{-1}$ and all $z_j$ lie in $Z(G)$ and commute with $\hat c_0(h,h')$), producing the final central shift $z_L(h,h',u_L):=(A_L A_{L-1}^{-1})^{u_L}\in Z(G)$ and (up to global complex conjugation, which preserves the modulus) the box integral $\mathcal{J}_s(f_1;v,\mathbf{h})$ of~\eqref{eq:2step_box}.
+\end{itemize}
+Checking property~(i) for $b_j(h,h'):=A_L(h,h')A_{j-1}(h,h')^{-1}$: for $j=1$, $b_1(h,h')=b(h')=[T_1,T_{m_*}]^{-h'}$; for $j\ge 2$, if $A_{j-1}=a_\sigma(h)$ is unshifted then $b_j(0,h')=b(h')=[T_1,T_{m_*}]^{-h'}$, while if $A_{j-1}=a_\sigma(h)b(h')$ ($\sigma\ne 0$) is shifted then $b_j(h,h')=a_\sigma(h)^{-1}$, so picking $r>t_0$ with $\sigma_r=1$ gives $b_j(0,\ldots,0,h_r,0,\ldots,0)=[T_1,T_{m(r-1)}]^{h_r}$. Counting square-root steps ($1$ at Step~0, $M_1$ in Stage~1, $1$ at shift $h'$, and $L-1$ in Stage~2) yields $R:=M_1+L+1$ (independent of $s$), and the accumulated constant is $2^{s+1}\cdot 2^{\sum_{j=1}^R 2^{-j}}<2^{s+2}$, establishing~\eqref{eq:2step_gowers}. Finally,~\eqref{eq:2step_L2} follows from~\eqref{eq:2step_gowers} ($s=0$) on $X\times X$ via Lemma~\ref{lem:gowers}(e).
+\end{proof}
+
+
+\section{Subgroup half-space peeling and abelian-subgroup Pinsker reduction}\label{sec:halfspace}
+
+\begin{proof}[Proof of Theorem~\ref{thm:halfspace}]
+\textbf{Part (a).} Fix $m_0\in\Z$, $d\in L^\infty(\F_{m_0})$ with $\E[d\mid\F_{m_0-1}]=0$ and $\|d\|_\infty\le 1$, $1$-bounded $f_m\in L^\infty(X)$ ($m\ne l$), $s\ge 0$, and $N\ge 2$. Write the finite-scale box integral from Theorem~\ref{thm:engel} (Case~I) or Theorem~\ref{thm:2step} (Case~II) in unified form as
+\[
+ I(d;v,\mathbf{h}) = \int_X \prod_{\xi\in\{0,1\}^{D_s}}\conj^{|\xi|} d\big(T_{g_\xi(v,\mathbf{h})} w\big)\,d\mu(w),
+\]
+where $D_s=s+2$ and $\mathbf{h}=h\in(-N,N)^r$ in Case~I, and $D_s=s+1+t_0+L$ and $\mathbf{h}\in(-N,N)^p$ in Case~II. Because $\phi:H\to\Z$ is a group homomorphism into the abelian group $\Z$ and every shift in $g_\xi(v,\mathbf{h})$ belongs to $H$, the $\phi$-level of each vertex $\xi\in\{0,1\}^{D_s}$ splits as an exact separable sum:
+\begin{itemize}
+ \item In Case~I ($\xi=(\omega,\epsilon)\in\{0,1\}^{s+1}\times\{0,1\}$):
+ \[
+  \phi\big(g_{\omega,\epsilon}(v,h)\big) = \sum_{j=1}^{s+1}\omega_j\,v_j\phi(U) + \epsilon\,\phi(y_r(h)).
+ \]
+ \item In Case~II ($\xi=(\omega,\tau,\epsilon)\in\{0,1\}^{s+1}\times\{0,1\}^{t_0}\times\{0,1\}^L$):
+ \[
+  \phi\big(g_{\omega,\tau,\epsilon}(v,\mathbf{h})\big)
+   = \sum_{j=1}^{s+1}\omega_j\,v_j\phi(T_l)
+     + \sum_{t=1}^{t_0}\tau_t\,\phi(d_t(h_1,\ldots,h_t))
+     + \sum_{j=1}^{L}\epsilon_j\,u_j\,\phi(b_j(h,h')).
+ \]
+\end{itemize}
+Call a tuple $(v,\mathbf{h})\in(-N,N)^{s+1}\times(-N,N)^{p_0}$ \emph{good} if every one of the $D_s$ coefficients multiplying the bits $\xi_i\in\{0,1\}$ above is nonzero:
+\begin{itemize}
+ \item In Case~I: $v_j\ne 0$ ($1\le j\le s+1$) and $\phi(y_r(h))\ne 0$.
+ \item In Case~II: $v_j\ne 0$ ($1\le j\le s+1$), $\phi(d_t(h_1,\ldots,h_t))\ne 0$ ($1\le t\le t_0$), $u_j\ne 0$ ($1\le j\le L$), and $\phi(b_j(h,h'))\ne 0$ ($1\le j\le L$).
+\end{itemize}
+We claim that for every \emph{good} tuple $(v,\mathbf{h})$, $I(d;v,\mathbf{h})=0$ identically. Indeed, write $\phi(g_\xi(v,\mathbf{h}))=\sum_{i=1}^{D_s}\xi_i\lambda_i$ with $\lambda_i\in\Z\setminus\{0\}$ for all $1\le i\le D_s$. Then $\xi\mapsto\sum_{i=1}^{D_s}\xi_i\lambda_i$ achieves its \emph{strict unique maximum} $M^*:=\sum_{i=1}^{D_s}\max(\lambda_i,0)$ at the single vertex $\xi^*\in\{0,1\}^{D_s}$ with $\xi^*_i=\mathbf{1}_{\{\lambda_i>0\}}$; every other vertex $\xi\ne\xi^*$ satisfies $\phi(g_\xi(v,\mathbf{h}))\le M^*-1$. By $H$-covariance of $(\F_m)$, for every $\xi\ne\xi^*$ the function $w\mapsto \conj^{|\xi|}d(T_{g_\xi(v,\mathbf{h})}w)$ is measurable with respect to $T_{g_\xi(v,\mathbf{h})}^{-1}(\F_{m_0})=\F_{m_0+\phi(g_\xi(v,\mathbf{h}))}\subseteq\F_{m_0+M^*-1}$. Conditioning the integral $I(d;v,\mathbf{h})$ on $\F_{m_0+M^*-1}$ pulls out all $2^{D_s}-1$ factors with $\xi\ne\xi^*$ and leaves
+\[
+ \E\big[\conj^{|\xi^*|}d\circ T_{g_{\xi^*}(v,\mathbf{h})}\mid \F_{m_0+M^*-1}\big]
+  = \conj^{|\xi^*|}\big(\E[d\mid\F_{m_0-1}]\circ T_{g_{\xi^*}(v,\mathbf{h})}\big)
+  = 0,
+\]
+where the first equality uses $T_g^{-1}(\F_{m_0-1})=\F_{m_0+\phi(g)-1}$ and measure-preservation of $T_g$. Hence $I(d;v,\mathbf{h})=0$ on every good tuple.
+
+We now bound the fraction of bad tuples using Lemma~\ref{lem:smallval}(a):
+\begin{itemize}
+ \item In Case~I: $\phi(U)\ne 0$, so $v_j=0$ ($1\le j\le s+1$) occurs with fraction at most $\frac{s+1}{2N-1}$. By Lemma~\ref{lem:malcev}(b), $\phi\circ y_r:\Z^r\to\Z$ is an integer-valued polynomial of some degree $\Delta_\phi\ge 1$ (nonzero by $1$-transversality of $\phi$, and nonconstant since $y_r(0)=1$ gives $\phi(y_r(0))=0$). By Lemma~\ref{lem:smallval}(a), $\phi(y_r(h))=0$ occurs with fraction at most $\frac{\Delta_\phi}{2N-1}$. Thus the total bad fraction is at most $\frac{\Delta_\phi+s+1}{2N-1}$.
+ \item In Case~II: $\phi(T_l)\ne 0$, so $v_j=0$ ($1\le j\le s+1$) occurs with fraction at most $\frac{s+1}{2N-1}$. By Theorem~\ref{thm:2step}(i) and $l$-transversality~\eqref{eq:transverse}, each $\phi(d_t(h_1,\ldots,h_t))$ is a polynomial of degree $\le 2$ satisfying $\phi(d_t(0,\ldots,0,h_t))=h_t\phi(T_l T_{m_t}^{-1})\not\equiv 0$, so its zero locus has fraction at most $\frac{2}{2N-1}$ by Lemma~\ref{lem:smallval}(a). Likewise, each $u_j=0$ has fraction $\frac{1}{2N-1}$, and each $\phi(b_j(h,h'))$ is a nonzero linear form in $(h,h')$ (specializing to $-h'\phi([T_l,T_{m_*}])\not\equiv 0$ or $\pm h_r\phi([T_l,T_{m'_r}])\not\equiv 0$ by Theorem~\ref{thm:2step}(i) and~\eqref{eq:transverse}), whose zero locus has fraction at most $\frac{1}{2N-1}$. Thus the total bad fraction is at most $\frac{2t_0+2L+s+1}{2N-1}$.
+\end{itemize}
+Setting $C_0:=\Delta_\phi$ in Case~I and $C_0:=2t_0+2L$ in Case~II, and bounding $|I(d;v,\mathbf{h})|\le 1$ on bad tuples, Theorems~\ref{thm:engel} and~\ref{thm:2step} immediately yield~\eqref{eq:hs_gowers} and~\eqref{eq:hs_L2}.
+
+\medskip
+\noindent\textbf{Part (b).} Scale so that $\|f_m\|_\infty\le 1$ for all $1\le m\le k$.
+
+\emph{Step 1: Single martingale difference $f_l=d\in L^\infty(\F_{m_0})$ with $\E[d\mid\F_{m_0-1}]=0$.}
+For any integer $q\ge 1$ (putting $s=q-1$),~\eqref{eq:hs_gowers} shows that for every rational $\rho\in(1,2)\cap\Q$ and $N_j:=\lfloor\rho^j\rfloor$ (summing over $j\ge j_0(\rho)$ where $N_j\ge 2$),
+\[
+ \sum_{j=j_0(\rho)}^{\infty}\int_X \|\tilde g_{x,N_j}^{(d)}\|_{U^q([1,N_j])}^{2^q}\,d\mu(x)
+  \le C_{q,C_0,r_0}\sum_{j=j_0(\rho)}^{\infty}\rho^{-j\cdot 2^{-r_0}} < \infty.
+\]
+By Beppo Levi's theorem and Lemma~\ref{lem:gowers}(c) (intersecting over the countably many $\rho\in(1,2)\cap\Q$ and $q\ge 1$), there is a conull set $X_1\subseteq X$ on which $\lim_{N\to\infty}\|\tilde g_{x,N}^{(d)}\|_{U^q([1,N])}=0$ for every $q\ge 1$. Similarly, for any fixed $w\in\ell^\infty(\N)$ (rescaled to $|w_n|\le 1$),~\eqref{eq:hs_L2} is summable along $N_j=\lfloor\rho^j\rfloor$ for every $\rho\in(1,2)\cap\Q$; since $|\frac{1}{N}\sum_{n=1}^N w_n g_x^{(d)}(n)-\frac{1}{M}\sum_{n=1}^M w_n g_x^{(d)}(n)|\le \frac{2(M-N)}{N}$ for $1\le N\le M$, taking $\rho\downarrow 1$ gives $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N w_n g_x^{(d)}(n)=0$ almost surely.
+
+To prove simultaneous vanishing for all nilsequences via Lemma~\ref{lem:gowers}(d), fix $q\ge 1$ and $h=(h_1,\ldots,h_q)\in\N^q$ (all $h_j\ge 1$). Because $T_m^{n+\eta\cdot h}=T_m^{\eta\cdot h}T_m^n$ holds in every group $G$,
+\[
+ \prod_{\eta\in\{0,1\}^q}\conj^{|\eta|} g_x^{(d)}(n+\eta\cdot h)
+  = D_h(T_l^n x)\prod_{m\ne l} F_{m,h}(T_m^n x),
+\]
+where $F_{m,h}(y):=\prod_{\eta\in\{0,1\}^q}\conj^{|\eta|}f_m(T_m^{\eta\cdot h}y)$ are $1$-bounded and $D_h(y):=\prod_{\eta\in\{0,1\}^q}\conj^{|\eta|}d(T_l^{\eta\cdot h}y)$ is $1$-bounded. Because $\phi(T_l)\ne 0$ and every $h_j\ge 1$, the map $\eta\mapsto (\eta\cdot h)\phi(T_l)$ on $\{0,1\}^q$ achieves its strict unique maximum $M_h^*$ at $\eta^*=(\mathbf{1}_{\{\phi(T_l)>0\}},\ldots,\mathbf{1}_{\{\phi(T_l)>0\}})$. By $H$-covariance of $(\F_m)$, every factor $\eta\ne\eta^*$ of $D_h$ is $\F_{m_0+M_h^*-1}$-measurable, while $\E[\conj^{|\eta^*|}d\circ T_l^{\eta^*\cdot h}\mid\F_{m_0+M_h^*-1}]=0$. Hence $D_h\in L^\infty(\F_{m_0+M_h^*})$ is itself a bounded $H$-covariant $\phi$-martingale difference ($\E[D_h\mid\F_{m_0+M_h^*-1}]=0$). Applying the unweighted case ($w\equiv 1$) of the fixed-weight result above to $D_h$ yields a conull set $X_{q,h}\subseteq X$ on which
+\[
+ \lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^{N}\prod_{\eta\in\{0,1\}^q}\conj^{|\eta|} g_x^{(d)}(n+\eta\cdot h) = 0.
+\]
+On the single conull set $X_2:=\bigcap_{q\ge 1}\bigcap_{h\in\N^q} X_{q,h}$, since tuples $h\in\{0,\ldots,H-1\}^q$ with at least one zero coordinate contribute at most $q/H$ (as $|g_x^{(d)}|\le 1$), we have for every $q\ge 1$ and $H\ge 1$,
+\[
+ \limsup_{N\to\infty}\frac{1}{H^q}\sum_{h_1,\ldots,h_q=0}^{H-1}
+  \left|\frac{1}{N}\sum_{n=1}^{N}\prod_{\eta\in\{0,1\}^q}\conj^{|\eta|} g_x^{(d)}(n+\eta\cdot h)\right|
+  \le \frac{q}{H} \longrightarrow 0 \qquad (H\to\infty).
+\]
+By Lemma~\ref{lem:gowers}(d), $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N \psi(n)\,g_x^{(d)}(n)=0$ simultaneously for every nilsequence $\psi$ of every finite step at every $x\in X_2$.
+
+\emph{Step 2: Transfer to all $f_l\in L^\infty(\F_\infty)$ with $\E[f_l\mid\F_{-\infty}]=0$.}
+For each integer $M\ge 1$, set $f_l^{(M)}:=\E[f_l\mid\F_M]-\E[f_l\mid\F_{-M}]=\sum_{m=-M+1}^M (\E[f_l\mid\F_m]-\E[f_l\mid\F_{m-1}])$, a finite sum of $2M$ bounded $\phi$-martingale differences with $\|f_l^{(M)}\|_\infty\le 2$. By linearity and Step~1, each $f_l^{(M)}$ satisfies~(i), (ii), and the fixed-weight conclusion on a conull set $X^{(M)}$. By martingale convergence, $\|f_l-f_l^{(M)}\|_{L^1(X)}\to 0$ as $M\to\infty$ (since $f_l\in L^\infty(\F_\infty)$ and $\E[f_l\mid\F_{-\infty}]=0$). Choose a subsequence $M_j$ with $\|f_l-f_l^{(M_j)}\|_{L^1(X)}\le 2^{-j}$ for all $j\ge 1$. By Birkhoff's ergodic theorem for the single transformation $T_l$ and Tonelli's theorem, there is a conull set $X_0\subseteq\bigcap_{j=1}^\infty X^{(M_j)}$ on which for every $j\ge 1$,
+\[
+ \lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^{N}\big|f_l(T_l^n x)-f_l^{(M_j)}(T_l^n x)\big|
+  = \E\big[|f_l-f_l^{(M_j)}|\mid\I(T_l)\big](x),
+\]
+and $\lim_{j\to\infty}\E[|f_l-f_l^{(M_j)}|\mid\I(T_l)](x)=0$. On $X_0$:
+\begin{itemize}
+ \item For every $q\ge 1$, applying Lemma~\ref{lem:gowers}(b) (with $M=1$) to $a=\tilde g_{x,N}$ and $b=\tilde g_{x,N}^{(f_l^{(M_j)})}$ (where $\|b\|_{U^q([1,N])}\to 0$ as $N\to\infty$) yields
+ \[
+  \limsup_{N\to\infty}\|\tilde g_{x,N}\|_{U^q([1,N])}^{2^q}
+   \le 2^q\,\E\big[|f_l-f_l^{(M_j)}|\mid\I(T_l)\big](x) \xrightarrow{j\to\infty} 0.
+ \]
+ \item Simultaneously for every $1$-bounded nilsequence $\psi$ (and likewise for any fixed $1$-bounded weight $w\in\ell^\infty(\N)$),
+ \[
+  \limsup_{N\to\infty}\left|\frac{1}{N}\sum_{n=1}^{N}\psi(n)\,g_x(n)\right|
+   \le \E\big[|f_l-f_l^{(M_j)}|\mid\I(T_l)\big](x) \xrightarrow{j\to\infty} 0.
+ \]
+\end{itemize}
+This completes the proof of Theorem~\ref{thm:halfspace}.
+\end{proof}
+
+To deduce Corollary~\ref{cor:pinsker} without external joining or ergodic-decomposition machinery, we recall the short self-contained non-ergodic half-space tail containment lemma for finitely generated abelian groups.
+
+\begin{lemma}[Non-ergodic half-space tail containment in $\Pi_H(X)$]\label{lem:crs}
+Let $H\cong\Z^d\oplus F$ ($d\ge 1$, $F$ finite abelian) be a finitely generated abelian group acting measure-preservingly on $(X,\B,\mu)$, and let $\phi:H\to\Z$ be a nonzero homomorphism. For every finite partition $\PP$ of $X$, the $\phi$-half-space tail $\TT_\phi(\PP):=\bigcap_{m\in\Z}\bigvee_{\phi(g)\le m} T_g^{-1}\PP$ satisfies $\TT_\phi(\PP)\subseteq\Pi_H(X)$.
+\end{lemma}
+
+\begin{proof}
+Because $F$ is finite, $\phi(F)=\{0\}$ and $\phi$ factors through $\bar\phi:\Z^d\to\Z$; replacing $\phi$ by $\phi/\gcd(\phi(\Z^d))$ does not alter $\TT_\phi(\PP)$, so we may assume $\bar\phi:\Z^d\to\Z$ is surjective and choose a $\Z$-basis $e_1,\ldots,e_d$ of $\Z^d$ with $\bar\phi(e_1)=1$ and $\bar\phi(e_j)=0$ for $2\le j\le d$. Set $\PP_F:=\bigvee_{f\in F}T_f^{-1}\PP$, and for $B_N:=\{0,\ldots,N-1\}^d\subset\Z^d$ write $\PP_{F,N}:=\bigvee_{v\in B_N}T_v^{-1}\PP_F$. Let $\QQ$ be any finite partition of $X$ measurable with respect to $\TT_\phi(\PP)$, and set $\QQ_{B_N}:=\bigvee_{v\in B_N}T_v^{-1}\QQ$; we must show $h_{\Z^d}(\QQ):=\lim_{N\to\infty}N^{-d}H(\QQ_{B_N})=0$ (since $\frac{1}{|F|}h_{\Z^d}(\QQ)\le h_{H,B_N\times F}(\QQ)\le h_{\Z^d}(\QQ)$, this is equivalent to $h_H(\QQ)=0$).
+
+Order $\Z^d$ lexicographically with $e_1$ as the most significant coordinate (so $u\prec v$ whenever $u_1<v_1$), and define the full lexicographic past $\mathcal{G}_{\prec 0}:=\bigvee_{u\prec 0}T_u^{-1}\PP_F$ and the half-space past $\HH_{-1}:=\bigvee_{\phi(g)\le -1}T_g^{-1}\PP=\bigvee_{u_1\le -1}T_u^{-1}\PP_F$. Fix $\varepsilon>0$. Since $\QQ\subseteq\TT_\phi(\PP)\subseteq\bigvee_{g\in H}T_g^{-1}\PP$, there exists $R\ge 1$ such that $H(\QQ\mid\bigvee_{\|v\|_\infty\le R}T_v^{-1}\PP_F)<\varepsilon$. By subadditivity (boundary points within $\ell^\infty$-distance $R$ of $\partial B_N$ contribute at most $2dR N^{d-1}H(\QQ)$),
+\[
+ H(\QQ_{B_N}\mid\PP_{F,N}) \le N^d\varepsilon + 2dR N^{d-1}H(\QQ).
+\]
+On the other hand, since $\QQ\subseteq\TT_\phi(\PP)$ and $\TT_\phi(\PP)$ is $H$-invariant, we have $\QQ_{B_N}\subseteq\TT_\phi(\PP)\subseteq\HH_{-1}$, whence $H(\PP_{F,N}\mid\QQ_{B_N})\ge H(\PP_{F,N}\mid\HH_{-1})$. Expanding $H(\PP_{F,N}\mid\HH_{-1})$ by the chain rule in lexicographic order on $B_N$, note that for every $v\in B_N$ (which has $v_1\ge 0$), every $u\in\Z^d$ with $u_1\le -1$ satisfies $u\prec v$, so $\HH_{-1}\vee\bigvee_{w\prec v,\,w\in B_N}T_w^{-1}\PP_F\subseteq T_v^{-1}\mathcal{G}_{\prec 0}$. By $T_v$-invariance,
+\[
+ H(\PP_{F,N}\mid\QQ_{B_N})
+  \ge \sum_{v\in B_N} H\Big(T_v^{-1}\PP_F \;\Big|\; \HH_{-1}\vee\bigvee_{w\prec v,\,w\in B_N}T_w^{-1}\PP_F\Big)
+  \ge N^d\,H(\PP_F\mid\mathcal{G}_{\prec 0}).
+\]
+Meanwhile, expanding $H(\PP_{F,N})$ directly in lexicographic order on $B_N$: for any $L\ge 1$, every interior point $v\in[L,N-1-L]^d$ satisfies $\{w\prec v:\|w-v\|_\infty\le L\}\subseteq\{w\prec v:w\in B_N\}$, giving
+\[
+ \limsup_{N\to\infty}\frac{1}{N^d}H(\PP_{F,N})
+  \le H\Big(\PP_F\;\Big|\;\bigvee_{u\prec 0,\,\|u\|_\infty\le L}T_u^{-1}\PP_F\Big)
+  \xrightarrow{L\to\infty} H(\PP_F\mid\mathcal{G}_{\prec 0})
+\]
+by martingale convergence. Substituting these bounds into the identity $H(\QQ_{B_N})=H(\PP_{F,N})-H(\PP_{F,N}\mid\QQ_{B_N})+H(\QQ_{B_N}\mid\PP_{F,N})$, dividing by $N^d$, and letting $N\to\infty$ gives $h_{\Z^d}(\QQ)\le\varepsilon$. Since $\varepsilon>0$ was arbitrary, $h_{\Z^d}(\QQ)=0$ and hence $h_H(\QQ)=0$, so $\TT_\phi(\PP)\subseteq\Pi_H(X)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:pinsker}]
+\textbf{Part (a).} Since $H$ is finitely generated abelian, $H\cong\Z^d\oplus F$ with $F=\Tor(H)$ finite. In Case~I, $U$ and $y_r(h_0)$ have infinite order, so their projections into $\Z^d$ are nonzero vectors $v_1,v_2\in\Z^d\setminus\{0\}$ (hence $d\ge 1$). In Case~II, $T_l$, all $T_l T_m^{-1}$ ($m\in\CC$), and all $[T_l,T_m]$ ($m\in\NN$) have infinite order, giving a finite list of nonzero vectors $v_1,\ldots,v_M\in\Z^d\setminus\{0\}$. Since $\Z^d$ is not a finite union of proper hyperplanes $v_i^\perp$, there exists a linear functional $\bar\phi:\Z^d\to\Z$ with $\bar\phi(v_i)\ne 0$ for every $i$. Composing with $H\to H/F\cong\Z^d$ produces an $l$-transverse homomorphism $\phi:H\to\Z$.
+
+Now let $f_1,\ldots,f_k\in L^\infty(X)$ with $\E[f_l\mid\Pi_H(X)]=0$ (scaled so $|f_m|\le 1$). Given any finite partition $\PP$ of $X$, let $\F_m:=\bigvee_{\phi(g)\le m}T_g^{-1}\PP$ be the $H$-covariant $\phi$-filtration generated by $\PP$. By Lemma~\ref{lem:crs}, $\F_{-\infty}=\TT_\phi(\PP)\subseteq\Pi_H(X)$, so any $h\in L^\infty(\PP)$ satisfies $\E[h-\E[h\mid\F_{-\infty}]\mid\F_{-\infty}]=0$. Choose a sequence of finite partitions $\PP_j$ and simple functions $h_j\in L^\infty(\PP_j)$ with $\|h_j\|_\infty\le 1$ and $\|f_l-h_j\|_{L^1(X)}\le 2^{-j}$. Since $\E[f_l\mid\Pi_H(X)]=0$ and $\TT_\phi(\PP_j)\subseteq\Pi_H(X)$, we have $\E[f_l\mid\TT_\phi(\PP_j)]=0$, and hence
+\[
+ \|\E[h_j\mid\TT_\phi(\PP_j)]\|_{L^1(X)}
+  = \|\E[h_j-f_l\mid\TT_\phi(\PP_j)]\|_{L^1(X)}
+  \le \|h_j-f_l\|_{L^1(X)} \le 2^{-j}.
+\]
+Setting $\tilde h_j:=h_j-\E[h_j\mid\TT_\phi(\PP_j)]$, we have $\|\tilde h_j\|_\infty\le 2$, $\E[\tilde h_j\mid\TT_\phi(\PP_j)]=0$, and $\|f_l-\tilde h_j\|_{L^1(X)}\le 2^{1-j}$. Applying Theorem~\ref{thm:halfspace}(b) to each $\tilde h_j$ and transferring to $f_l$ via Birkhoff's ergodic theorem along $T_l$ and Lemma~\ref{lem:gowers}(b) (exactly as in Step~2 of Theorem~\ref{thm:halfspace}(b)) proves part~(a).
+
+\medskip
+\noindent\textbf{Part (b).} Every Bernoulli shift of a countable torsion-free nilpotent group $G$ restricted to any infinite subgroup $H\le G$ is isomorphic to a Bernoulli shift of $H$ (indexed by cosets of $H$ in $G$), which has trivial Pinsker factor $\Pi_H(X)=\{\emptyset,X\}$; restricting in Case~II to the finitely generated subgroup $G_0:=\langle T_1,\ldots,T_k\rangle\le G$ preserves the Bernoulli property and ensures by Lemma~\ref{lem:malcev}(a) that $H_l^{(0)}$ is finitely generated. In any torsion-free nilpotent group, every non-identity element has infinite order, so whenever $H_l$ (respectively $H_l^{(0)}$) is finitely generated and abelian with trivial Pinsker factor $\Pi_{H_l}(X)=\{\emptyset,X\}$ (respectively $\Pi_{H_l^{(0)}}(X)=\{\emptyset,X\}$), the hypotheses of part~(a) hold for every non-central slot $l$ (and in $H_3(\Z)$, $C_{H_3(\Z)}(T_l)\cong\Z^2$ is finitely generated and abelian for every $T_l\notin Z(H_3(\Z))$). Expanding $f_m=\int f_m\,d\mu+(f_m-\int f_m\,d\mu)$ over $m=1,\ldots,k$ expresses $\prod_{m=1}^k f_m(T_m^n x)$ as $\prod_{m=1}^k\int f_m\,d\mu$ plus $2^k-1$ terms, each containing at least one zero-mean factor $f_l-\int f_l\,d\mu$. Every non-constant term containing a non-central slot vanishes simultaneously for all nilsequences by part~(a) (applied to Case~I when $k=2$, and to Case~II when $k\ge 2$ in a $2$-step group, or to Case~I with $U=T_1,V=1,f_2\equiv 1$ when $k=1$, noting that $\Pi_{\langle T_l\rangle}(X)\subseteq\Pi_{H_l}(X)$). If a single central slot $T_m\in Z(G)$ is present, the sole remaining non-constant term $(f_m-\int f_m\,d\mu)(T_m^n x)$ vanishes simultaneously for all nilsequences by Case~I of part~(a) applied with $U=T_m$, $V=1$, and $f_2\equiv 1$ (so $r=1$, $y_1(h_1)=T_m^{h_1}$, and $H_{T_m,1}=\langle T_m\rangle\cong\Z$, where $\Pi_{\langle T_m\rangle}(X)=\{\emptyset,X\}$). Finally, for the constant term $\prod_{m=1}^k\int f_m\,d\mu$, $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N \psi(n)$ exists for every nilsequence $\psi$ by Leibman~\cite[Theorem~A]{Leibman} and uniform approximation, yielding~\eqref{eq:simconv}.
+\end{proof}
+
+\section{Zero-\texorpdfstring{$H_3(\Z)$}{H3(Z)}-entropy solenoid action: proof of Theorem~\texorpdfstring{\ref{thm:solenoid}}{7}}\label{sec:solenoid}
+
+\begin{proof}[Proof of Theorem~\ref{thm:solenoid}]
+\textbf{Part (a).} For any $x=(x_k)_{k\in\Z}\in X=\Sigma_6^\Z$, direct computation from~\eqref{eq:solenoid_act} gives
+\[
+ (T_U T_V x)_k = (T_V x)_{k-1} = \alpha_{3\cdot 2^{-(k-1)}}(x_{k-1})
+               = \alpha_2\big(\alpha_{3\cdot 2^{-k}}(x_{k-1})\big)
+               = (T_Z T_V T_U x)_k,
+\]
+and clearly $T_Z$ commutes with $T_U$ and $T_V$. Thus $T_U T_V T_U^{-1} T_V^{-1}=T_Z$ and $(U,V,Z)\mapsto(T_U,T_V,T_Z)$ defines a left action of $H_3(\Z)$ by continuous measure-preserving group automorphisms of $(X,\mu)$. By induction, for every $g=U^a V^b Z^c\in H_3(\Z)$ (and $g'=V^b U^a Z^c=U^a V^b Z^{c-ab}$),
+\begin{equation}\label{eq:sol_formula}
+ (T_{U^a V^b Z^c} x)_k = \alpha_{3^b 2^{c-b(k-a)}}(x_{k-a}),
+ \qquad
+ (T_{V^b U^a Z^c} x)_k = \alpha_{3^b 2^{c-bk}}(x_{k-a}) \qquad (k\in\Z).
+\end{equation}
+If $T_{U^a V^b Z^c}=\id_X$, coordinate shifts force $a=0$, and then $3^b 2^{c-bk}=1$ for all $k\in\Z$ forces $b=c=0$; thus the action is faithful.
+
+To verify that $F_N=\{V^b U^a Z^c:|a|,|b|\le N,\;|c|\le N^2\}$ ($|F_N|=(2N+1)^2(2N^2+1)$) is a left F\o lner sequence in $H_3(\Z)$, observe that left multiplication by $V^{\pm 1}$ shifts $b\mapsto b\pm 1$ (symmetric difference $\le 2(2N+1)(2N^2+1)=O(N^3)$), left multiplication by $Z^{\pm 1}$ shifts $c\mapsto c\pm 1$ (symmetric difference $O(N^2)$), and $U^{\pm 1}V^b U^a Z^c = V^b U^{a\pm 1}Z^{c\pm b}$ shifts $a\mapsto a\pm 1$ and $c\mapsto c\pm b$ with $|b|\le N$ (symmetric difference $\le (2N+1)(2(2N^2+1)+(2N+1)\cdot 2N)=O(N^3)$), all $o(|F_N|)$ as $|F_N|\sim 8N^4$.
+
+To prove $h_{H_3(\Z)}(X)=0$ directly, realize $\Sigma_6=\widehat{\Z[1/6]}$ as the inverse limit $\{(t_j)_{j\ge 0}\in\T^{\Z_{\ge 0}}:6t_{j+1}=t_j\bmod 1\}$ with projections $\pi_m((t_j)):=t_m\in\T$ (corresponding to evaluation at $6^{-m}\in\Z[1/6]$). By density of cylinder partitions and continuity of entropy, it suffices to show $h_{H_3(\Z)}(\PP)=0$ for any finite partition $\PP$ of $X$ depending only on finitely many coordinates $k\in[-K,K]$ and, in each coordinate $k$, determined by the partition $\QQ_r$ of $\pi_m(x_k)\in\T$ into $6^r$ equal intervals of length $6^{-r}$ (for fixed $K,m,r\ge 1$). For $g=V^b U^a Z^c\in F_N$,~\eqref{eq:sol_formula} shows that $(T_g x)_k=\alpha_{3^b 2^{c-bk}}(x_{k-a})$ depends only on coordinates $j=k-a\in[-K-N,K+N]$ (at most $2N+2K+1$ coordinates), with exponents satisfying $|b|\le N$ and $|d|:=|c-bk|\le M:=N^2+NK$. On any single coordinate $x_j\in\Sigma_6$, since $3^b 2^d\cdot 6^{-m} = (3^{b+M}2^{d+M})\cdot 6^{-(m+M)}$ with $0\le b+M\le 2M$ and $0\le d+M\le 2M$ (as $|b|\le N\le M$ and $|d|\le M$), the positive integer $A_{b,d}:=3^{b+M}2^{d+M}$ \emph{divides} $6^{2M}=3^{2M}2^{2M}$ (with quotient $B_{b,d}:=3^{M-b}2^{M-d}\in\N$), and $\pi_m(\alpha_{3^b 2^d}(x_j)) = A_{b,d}\,t_{m+M}\bmod 1$ where $t_{m+M}:=\pi_{m+M}(x_j)\in\T$. Multiplying any interval $[\frac{\ell}{6^{r+2M}},\frac{\ell+1}{6^{r+2M}})$ by $A_{b,d}$ produces $[\frac{\ell}{B_{b,d} 6^r},\frac{\ell+1}{B_{b,d} 6^r})$, whose interior contains no integer multiple of $6^{-r}=B_{b,d}/(B_{b,d}6^r)$. Therefore the partition of $t_{m+M}\in\T$ into $6^{r+2M}$ equal intervals of length $6^{-(r+2M)}$ refines $\bigvee_{|b|\le N,\,|d|\le M}\alpha_{3^b 2^d}^{-1}\pi_m^{-1}\QQ_r$. By subadditivity across the $2N+2K+1$ active coordinates $j\in[-K-N,K+N]$,
+\[
+ H\left(\bigvee_{g\in F_N} T_g^{-1}\PP\right)
+  \le (2N+2K+1)\,(r+2M)\log 6
+  = (2N+2K+1)\big(r+2N^2+2NK\big)\log 6 = O(N^3).
+\]
+Dividing by $|F_N|\ge 8N^4$ and letting $N\to\infty$ gives $h_{H_3(\Z)}(\PP)=0$, so $h_{H_3(\Z)}(X)=0$.
+
+\medskip
+\noindent\textbf{Part (b).} Identify the Pontryagin dual $\widehat X$ with $\bigoplus_{k\in\Z}\Z[1/6]$ via $\chi_\gamma(x)=\prod_{k\in\Z} x_k(\gamma_k)$ for $\gamma=(\gamma_k)_{k\in\Z}\in\bigoplus_{k\in\Z}\Z[1/6]$. Let $T=U^a V^b Z^c\in H_3(\Z)$ with $a\ne 0$, set $g_0:=\gcd(|a|,|b|)\ge 1$, $a_0:=a/g_0\ne 0$, $b_0:=b/g_0$, and $T_0:=U^{a_0}V^{b_0}$. Notice that $[T_0,T]=1$ and an element $U^{a'}V^{b'}Z^{c'}\in H_3(\Z)$ commutes with $T$ iff $a'b-ab'=0$, iff $(a',b')=q(a_0,b_0)$ for some $q\in\Z$; hence $C_{H_3(\Z)}(T)=\langle T_0,Z\rangle\cong\Z^2$.
+
+Fix any integer $\lambda:=\phi(T_0)\in\Z$, and set $\phi(Z):=-1$. By~\eqref{eq:sol_formula}, the dual action of $T_{T_0}^{-1}$ (i.e.\ $\chi\mapsto\chi\circ T_{T_0}$) maps a character $\gamma_k\in\Z[1/6]$ supported at coordinate $k$ to the character $3^{b_0}2^{-b_0(k-a_0)}\gamma_k$ supported at coordinate $k'=k-a_0$, while $T_Z^{-1}$ maps $\gamma_k$ at coordinate $k$ to $2\gamma_k$ at coordinate $k$. Write every $k\in\Z$ uniquely as $k=qa_0+r$ with $q\in\Z$ and $r\in\{0,1,\ldots,|a_0|-1\}$, and define the explicit quadratic integer sequence
+\begin{equation}\label{eq:quad_val}
+ \kappa(qa_0+r) := b_0 a_0\binom{q}{2} + (b_0 r - \lambda)q \;\in\; \Z.
+\end{equation}
+Then for every $k'=qa_0+r\in\Z$,
+\[
+ \kappa(k'+a_0)-\kappa(k') = b_0 a_0\left(\binom{q+1}{2}-\binom{q}{2}\right)+(b_0 r-\lambda) = b_0(qa_0+r)-\lambda = b_0 k'-\lambda.
+\]
+For each $m\in\Z$, define the character subgroup
+\[
+ \Lambda_m := \bigoplus_{k\in\Z} 2^{\kappa(k)-m}\,\Z[1/3] \;\subset\; \bigoplus_{k\in\Z}\Z[1/6] = \widehat X,
+\]
+and let $\F_m\subseteq\B(X)$ be the sub-$\sigma$-algebra generated by the characters in $\Lambda_m$. Then:
+\begin{enumerate}
+ \item[\textup{(1)}] $\Lambda_m\subseteq\Lambda_{m+1}$ (as $2^{\kappa(k)-m}\Z[1/3]\subset 2^{\kappa(k)-(m+1)}\Z[1/3]$), so $(\F_m)_{m\in\Z}$ is increasing.
+ \item[\textup{(2)}] $T_Z^{-1}$ multiplies each summand $2^{\kappa(k)-m}\Z[1/3]$ by $2$, mapping $\Lambda_m$ onto $\Lambda_{m-1}$, so $T_Z^{-1}(\F_m)=\F_{m+\phi(Z)}$.
+ \item[\textup{(3)}] Since $3^{b_0}\Z[1/3]=\Z[1/3]$, $T_{T_0}^{-1}$ maps $2^{\kappa(k)-m}\Z[1/3]$ at coordinate $k=k'+a_0$ onto
+ \[
+  2^{\kappa(k'+a_0)-b_0 k'-m}\Z[1/3] = 2^{\kappa(k')-(m+\lambda)}\Z[1/3]
+ \]
+ at coordinate $k'$, mapping $\Lambda_m$ onto $\Lambda_{m+\lambda}$, so $T_{T_0}^{-1}(\F_m)=\F_{m+\phi(T_0)}$.
+ \item[\textup{(4)}] $\bigcup_{m\in\Z}\Lambda_m=\widehat X$, so $\F_\infty=\B(X)$ by Stone--Weierstrass / Pontryagin duality.
+ \item[\textup{(5)}] $\bigcap_{m\in\Z}\Lambda_m=\bigoplus_{k\in\Z}\big(\bigcap_{m\in\Z}2^{\kappa(k)-m}\Z[1/3]\big)=\{0\}$ (no nonzero rational in $\Z[1/3]$ is divisible by arbitrarily high powers of $2$). Because a function $f\in L^2(X,\mu)$ is $\F_m$-measurable if and only if its Fourier transform $\hat f$ is supported on $\Lambda_m$, any $f\in L^2(\F_{-\infty})$ satisfies $\supp(\hat f)\subseteq\bigcap_{m\in\Z}\Lambda_m=\{0\}$ and is therefore constant $\mu$-almost everywhere; hence $\F_{-\infty}=\{\emptyset,X\}$.
+\end{enumerate}
+
+For the second assertion of~(b), let $T=V^b Z^c\in\langle V,Z\rangle\setminus\{1\}$. If $b=0$ (so $c\ne 0$), take $\Lambda_m:=\bigoplus_{k\in\Z}2^{-m}\Z[1/3]$: then $T_T^{-1}$ multiplies every coordinate by $2^c$, mapping $\Lambda_m$ onto $\Lambda_{m-c}$ ($\phi(T)=-c\ne 0$), with $\bigcup_m\Lambda_m=\widehat X$ and $\bigcap_m\Lambda_m=\{0\}$. If $b\ne 0$, take $\Lambda_m:=\bigoplus_{k\in\Z}3^{-m}\Z[1/2]$: since $2^{c-bk}\Z[1/2]=\Z[1/2]$ for every $k\in\Z$, $T_T^{-1}$ multiplies $3^{-m}\Z[1/2]$ at coordinate $k$ by $3^b 2^{c-bk}$, mapping $\Lambda_m$ onto $\Lambda_{m-b}$ ($\phi(T)=-b\ne 0$), again with $\bigcup_m\Lambda_m=\widehat X$ and $\bigcap_m\Lambda_m=\{0\}$, giving trivial tail $\F_{-\infty}=\{\emptyset,X\}$.
+
+\medskip
+\noindent\textbf{Part (c).} Let $T_1,\ldots,T_k\in H_3(\Z)\setminus\{1\}$ be pairwise distinct with at most one $T_m$ in $\langle V,Z\rangle$, and let $f_1,\ldots,f_k\in L^\infty(X)$. Expand $f_m=\int f_m\,d\mu+(f_m-\int f_m\,d\mu)$ into $2^k$ terms. For any non-constant term containing at least one zero-mean factor $f_l-\int f_l\,d\mu$ at a slot $T_l=U^{a_l}V^{b_l}Z^{c_l}$ with $a_l\ne 0$: its centralizer is $H_l=C_{H_3(\Z)}(T_l)=\langle T_0,Z\rangle\cong\Z^2$ as in~(b). Every element of $\{T_l\}\cup\{T_l T_m^{-1}:m\in\CC\}$ has the form $T_0^{p_i}Z^{q_i}\ne 1$ (so $(p_i,q_i)\ne(0,0)$), and every commutator $[T_l,T_m]$ ($m\in\NN$) is $Z^{r_m}$ with $r_m\ne 0$. Choosing $\lambda=\phi(T_0)\in\Z$ large enough so that $p_i\lambda-q_i\ne 0$ for all finitely many $(p_i,q_i)\ne(0,0)$ (with $\phi(Z)=-1$, so $\phi(Z^{r_m})=-r_m\ne 0$ automatically) makes $\phi:H_l\to\Z$ $l$-transverse for $(T_1,\ldots,T_k)$ in Case~II of Definition~\ref{def:transverse} when $k\ge 2$ (and $1$-transverse in Case~I with $U=T_1$, $V=1$, $f_2\equiv 1$, restricting $(\F_m)$ to $\langle T_1\rangle\le H_1$, when $k=1$). By part~(b), $(\F_m)$ is an $H_l$-covariant $\phi$-filtration with $\F_\infty=\B(X)$ and $\F_{-\infty}=\{\emptyset,X\}$, so Theorem~\ref{thm:halfspace}(b) shows that this term vanishes simultaneously for all nilsequences $\mu$-almost everywhere. The only remaining non-constant term (if some $T_m\in\langle V,Z\rangle\setminus\{1\}$) has a single non-constant factor $(f_m-\int f_m\,d\mu)(T_m^n x)$; applying Case~I of Theorem~\ref{thm:halfspace}(b) with $U=T_m$, $V=1$, and $f_2\equiv 1$ (so $r=1$, $y_1(h_1)=T_m^{h_1}$, $H_{T_m,1}=\langle T_m\rangle$, and the trivial-tail $\langle T_m\rangle$-filtration of part~(b) has $\phi(T_m)\ne 0$) shows that this term also vanishes simultaneously for all nilsequences. The constant term converges by~\cite[Theorem~A]{Leibman}, proving~\eqref{eq:simconv}.
+\end{proof}
+
+\section{Edge-cover Gowers boosting for nilpotent Gaussian actions}\label{sec:gaussian}
+
+We first record the exact Gaussian edge-cover identity for products of centered real Gaussian exponentials on an arbitrary countable group $G$.
+
+\begin{lemma}[Gaussian edge-cover bound]\label{lem:edgecover}
+Let $(X_\varphi,\mu_\varphi,G)$ be a stationary real Gaussian action of a countable group $G$ with covariance $\E[Y_u Y_{u'}]=\varphi(u^{-1}u')$ and left shift $(T_g y)(u)=y(g^{-1}u)$. Let $F\subset G$ be a finite subset, let $t=(t_u)_{u\in F}\in\R^F$, and define the real Gaussian linear form $W(y):=\sum_{u\in F}t_u Y_u(y)$ and the normalized centered exponential
+\begin{equation}\label{eq:gexp}
+ \widetilde e_t(y) := \frac{1}{2}\Big(e^{\mathrm{i}W(y)}-\E_{\mu_\varphi}[e^{\mathrm{i}W}]\Big)
+ \qquad (\|\widetilde e_t\|_\infty\le 1,\;\;\E_{\mu_\varphi}[\widetilde e_t]=0).
+\end{equation}
+Let $V$ be a finite index set with $|V|=2m$ ($m\ge 1$), let $\sigma:V\to\{0,1\}$ be any sign map, and let $(g_v)_{v\in V}\subset G$. Set
+\[
+ \delta := \max_{v\ne v'\in V}\big|\E_{\mu_\varphi}\big[(W\circ T_{g_v})(W\circ T_{g_{v'}})\big]\big|.
+\]
+Then
+\begin{equation}\label{eq:edgecover}
+ \left|\int_{X_\varphi}\prod_{v\in V}\conj^{\sigma(v)}\widetilde e_t(T_{g_v} y)\,d\mu_\varphi(y)\right|
+  \le \big(2e^{2\delta}\big)^{|V|^2}\cdot \delta^{|V|/2}
+  = \big(2e^{2\delta}\big)^{4m^2}\cdot \delta^{m}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $s_v:=(-1)^{\sigma(v)}\in\{-1,1\}$, $W_v:=W\circ T_{g_v}$, $\sigma_W^2:=\E[W^2]=\E[W_v^2]$, and $c_W:=\E[e^{\mathrm{i}W}]=e^{-\sigma_W^2/2}\in(0,1]$. Expanding $\prod_{v\in V}(e^{\mathrm{i}s_v W_v}-c_W)$ over subsets $S\subseteq V$ and evaluating each Gaussian characteristic function $\E[e^{\mathrm{i}\sum_{v\in S}s_v W_v}]=\exp(-\frac{1}{2}|S|\sigma_W^2-\sum_{\{u,v\}\subset S}s_u s_v\E[W_u W_v])$ gives
+\[
+ 2^{|V|}\int_{X_\varphi}\prod_{v\in V}\conj^{\sigma(v)}\widetilde e_t(T_{g_v} y)\,d\mu_\varphi(y)
+  = c_W^{|V|}\sum_{S\subseteq V}(-1)^{|V|-|S|}
+    \prod_{\{u,v\}\subset S}\big(1+a_{uv}\big),
+\]
+where $a_{uv}:=\exp(-s_u s_v\E[W_u W_v])-1$ for each unordered pair $e=\{u,v\}\in\binom{V}{2}$. Expanding the product over all edge sets $E\subseteq\binom{V}{2}$ with $E\subseteq\binom{S}{2}$ and interchanging the order of summation gives
+\[
+ \sum_{S\subseteq V}(-1)^{|V|-|S|}\prod_{\{u,v\}\subset S}(1+a_{uv})
+  = \sum_{E\subseteq\binom{V}{2}}\left(\prod_{e\in E}a_e\right)
+    \sum_{V(E)\subseteq S\subseteq V}(-1)^{|V|-|S|},
+\]
+where $V(E)\subseteq V$ is the set of vertices incident to at least one edge of $E$. The inner alternating sum equals $0$ whenever $V(E)\subsetneq V$, and equals $1$ when $V(E)=V$ (i.e.\ $E$ is an \emph{edge cover} of $V$). Since every edge cover of a $|V|$-vertex set has at least $|V|/2=m$ edges, and $|a_e|=|e^{-s_u s_v\E[W_u W_v]}-1|\le e^\delta\delta$ for every $e\in\binom{V}{2}$, for every edge set $E$ with $|E|\ge m$ we have $(e^\delta\delta)^{|E|}=e^{\delta|E|}\delta^{|E|-m}\delta^m\le e^{2\delta|V|^2}\delta^m$ (using $\delta^{|E|-m}\le 1$ when $\delta\le 1$ and $\delta^{|E|-m}\le e^{\delta(|E|-m)}\le e^{\delta|V|^2}$ when $\delta>1$). Summing over all edge covers $E\subseteq\binom{V}{2}$ (at most $2^{\binom{|V|}{2}}\le 2^{|V|^2}$ subsets) and using $c_W\le 1$ gives
+\[
+ \sum_{\substack{E\subseteq\binom{V}{2}\\ V(E)=V}}\prod_{e\in E}|a_e|
+  \le 2^{|V|^2} e^{2\delta|V|^2}\delta^m
+  = \big(2e^{2\delta}\big)^{|V|^2}\delta^m.
+\]
+Dividing by $2^{|V|}\ge 1$ yields~\eqref{eq:edgecover}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gaussian}]
+\textbf{Part (a).} Let $S$ be the finite symmetric generating set defining $|\cdot|_G$. Let $r_0:=r$, $D_s:=s+2$, and $p_0:=r$ in Case~I; let $r_0:=R$, $D_s:=s+1+t_0+L$, and $p_0:=p$ in Case~II. Set $\theta_0:=\frac{1}{2c}$ as in Lemma~\ref{lem:malcev}(c).
+
+\emph{Step 1: Elementary tensor $f_l(x_0,y)=a(x_0)\,\widetilde e_t(y)$ ($|a|\le 1$, $\widetilde e_t$ as in~\eqref{eq:gexp}).}
+Fix $a\in L^\infty(X_0)$ with $\|a\|_\infty\le 1$, a finite set $F\subset G$ with radius $R_F:=\max_{u\in F}|u|_G$, and $t\in\R^F$. Set $T_F:=\sum_{u\in F}|t_u|$. Notice that for any $g,g'\in G$,
+\begin{equation}\label{eq:Wcov}
+ \big|\E_{\mu_\varphi}\big[(W\circ T_g)(W\circ T_{g'})\big]\big|
+  \le \sum_{u,u'\in F}|t_u||t_{u'}|\,|\varphi(u^{-1}g g'^{-1}u')|
+  \le T_F^2\sup_{u,u'\in F}|\varphi(u^{-1}g g'^{-1}u')|.
+\end{equation}
+By the triangle inequality for $|\cdot|_G$, $|u^{-1}g g'^{-1}u'|_G\ge |g g'^{-1}|_G-2R_F$.
+
+Fix any integer $s\ge 0$ and apply Theorem~\ref{thm:engel} (Case~I) or Theorem~\ref{thm:2step} (Case~II) on the product $G$-system $Y=X_0\times X_\varphi$ to $f_l=a\otimes\widetilde e_t$ and $1$-bounded $f_m\in L^\infty(Y)$ ($m\ne l$). For each parameter tuple $(v,\mathbf{h})\in(-N,N)^{s+1}\times(-N,N)^{p_0}$, Fubini's theorem factors the $2^{D_s}$-vertex box integral on $X_0\times X_\varphi$ as
+\[
+ \left|\int_{X_0\times X_\varphi}\prod_{\xi\in\{0,1\}^{D_s}}\conj^{|\xi|}(a\otimes\widetilde e_t)\big(T_{g_\xi(v,\mathbf{h})}(x_0,y)\big)\,d(\mu_0\otimes\mu_\varphi)\right|
+  \le \left|\int_{X_\varphi}\prod_{\xi\in\{0,1\}^{D_s}}\conj^{|\xi|}\widetilde e_t\big(T_{g_\xi(v,\mathbf{h})} y\big)\,d\mu_\varphi(y)\right|
+\]
+(bounding the $X_0$-integral trivially by $\|a\|_\infty^{2^{D_s}}\le 1$).
+
+We verify that for every pair of distinct vertices $\xi\ne\xi'\in\{0,1\}^{D_s}$, the pairwise difference map
+\[
+ P_{\xi,\xi'}(v,\mathbf{h}) := g_\xi(v,\mathbf{h})\,g_{\xi'}(v,\mathbf{h})^{-1} \;\in\; G
+\]
+has polynomial Mal'cev coordinates in $\bar G=G/\Tor(G)$ (by Lemma~\ref{lem:malcev}(a)(ii)) and is \emph{nonconstant} in $\bar G$:
+\begin{itemize}
+ \item In Case~I ($\xi=(\omega,\epsilon)$, $g_{\omega,\epsilon}(v,h)=U^{\omega\cdot v}y_r(h)^\epsilon$, where $U$ and $y_r(h)$ commute): $P_{\xi,\xi'}(v,h)=U^{(\omega-\omega')\cdot v}y_r(h)^{\epsilon-\epsilon'}$. If $\omega\ne\omega'$, setting $h=0$ (so $y_r(0)=1$) and varying $v_j$ (where $\omega_j\ne\omega'_j$) gives $U^{\pm v_j}$, which is nonconstant in $\bar G$ because $U\notin\Tor(G)$. If $\omega=\omega'$ and $\epsilon\ne\epsilon'$, then $P_{\xi,\xi'}(v,h)=y_r(h)^{\pm 1}$, which is nonconstant in $\bar G$ because $y_r(0)=1$ and $y_r(\Z^r)\not\subseteq\Tor(G)$.
+ \item In Case~II ($\xi=(\omega,\tau,\epsilon)$, $g_{\omega,\tau,\epsilon}(v,\mathbf{h})=T_l^{\omega\cdot v}\,d_\tau(h_{\le t_0})\prod_{j=1}^L z_j(h,h',u_j)^{\epsilon_j}$):
+ \begin{itemize}
+  \item If $\omega\ne\omega'$, setting $\mathbf{h}=0$ (so $d_\tau=1$ and $z_j=1$) and varying $v_j$ (where $\omega_j\ne\omega'_j$) gives $T_l^{\pm v_j}$, nonconstant in $\bar G$ as $T_l\notin\Tor(G)$.
+  \item If $\omega=\omega'$ and $\epsilon\ne\epsilon'$, pick $j$ with $\epsilon_j\ne\epsilon'_j$. By Theorem~\ref{thm:2step}(i), $b_j(h,h')$ specializes at a single coordinate to $[T_l,T_{m_*}]^{-h'}$ or $[T_l,T_{m'_r}]^{\pm h_r}$, which lies outside $\Tor(G)$ by hypothesis; fixing $(h,h')$ so that $b_j(h,h')\notin\Tor(G)$ and setting $u_{j'}=0$ ($j'\ne j$) while varying $u_j$ varies $P_{\xi,\xi'}$ by $b_j(h,h')^{\pm u_j}\in Z(G)$, hence nonconstant in $\bar G$.
+  \item If $\omega=\omega'$, $\epsilon=\epsilon'$, and $\tau\ne\tau'$, pick $t\in\{1,\ldots,t_0\}$ with $\tau_t\ne\tau'_t$. Setting $u=0$, $h'=0$ (unless $\NN=\emptyset$ and $t=t_0=M_1+1$, where we vary $h'$ and set all $h_s=0$), and setting $h_s=0$ for all $s\ne t$ gives $d_s=1$ for every $s\ne t$ by Theorem~\ref{thm:2step}(i), so $P_{\xi,\xi'}=(T_l T_{m_t}^{-1})^{\pm h_t}$, nonconstant in $\bar G$ because $T_l T_{m_t}^{-1}\notin\Tor(G)$.
+ \end{itemize}
+\end{itemize}
+
+Applying Lemma~\ref{lem:malcev}(c) to each of the $\binom{2^{D_s}}{2}$ pairs $\xi\ne\xi'$ shows that outside a bad set of tuples $(v,\mathbf{h})\in(-N,N)^{s+1+p_0}$ of fraction $\le C_1 N^{-1/2}$, every pair $\xi\ne\xi'$ satisfies $|g_\xi(v,\mathbf{h})g_{\xi'}(v,\mathbf{h})^{-1}|_G > N^{\theta_0}$. Whenever $N^{\theta_0}\ge 4R_F$, every good tuple satisfies $|u^{-1}g_\xi g_{\xi'}^{-1}u'|_G\ge\frac{1}{2}N^{\theta_0}$ for all $u,u'\in F$, so~\eqref{eq:logdecay} and~\eqref{eq:Wcov} yield
+\[
+ \delta \le T_F^2 C_\varphi\big(\log(2+\tfrac{1}{2}N^{\theta_0})\big)^{-\alpha} \le C_2\,(\log N)^{-\alpha}.
+\]
+Applying Lemma~\ref{lem:edgecover} (with $|V|=2^{D_s}$, so $|V|/2=2^{D_s-1}$) bounds the box integral on every good tuple by $C_{3,s,F,t}\,(\log N)^{-\alpha\cdot 2^{D_s-1}}$. Bounding bad tuples trivially by $1$, Theorems~\ref{thm:engel}(a) and~\ref{thm:2step}(ii) give, for all sufficiently large $N$,
+\begin{equation}\label{eq:gauss_boost}
+ \int_Y \|\tilde g_{y,N}\|_{U^{s+1}([1,N])}^{2^{s+1}}\,d\nu(y)
+  \le C_{4,s,F,t}\Big((\log N)^{-\alpha\cdot 2^{D_s-1-r_0}} + N^{-2^{-(r_0+1)}}\Big).
+\end{equation}
+Because $D_s-1\ge s+1$ while $r_0$ is completely \emph{independent of $s$}, for any given $\alpha>0$ we may choose an integer $s_0\ge 1$ large enough that
+\[
+ \alpha\cdot 2^{D_{s_0}-1-r_0} \ge \alpha\cdot 2^{s_0+1-r_0} > 1.
+\]
+For every $s\ge s_0$, the right-hand side of~\eqref{eq:gauss_boost} is summable along every lacunary subsequence $N_j=\lfloor\rho^j\rfloor$ ($\rho\in(1,2)\cap\Q$), since $(\log\rho^j)^{-\beta}=O_\rho(j^{-\beta})$ with $\beta>1$. By Beppo Levi's theorem and Lemma~\ref{lem:gowers}(c), $\lim_{N\to\infty}\|\tilde g_{y,N}\|_{U^{s+1}([1,N])}=0$ for $\nu$-almost every $y\in Y$ and every $s\ge s_0$. By Gowers monotonicity~\eqref{eq:gmon}, $\lim_{N\to\infty}\|\tilde g_{y,N}\|_{U^q([1,N])}=0$ simultaneously for \emph{every} integer $q\ge 1$ on a single conull set $Y_1\subseteq Y$.
+
+For fixed arbitrary $1$-bounded weights $w\in\ell^\infty(\N)$ when $\alpha>2^{r_0-1}$: applying~\eqref{eq:engel_L2} or~\eqref{eq:2step_L2} ($s=0$, where squaring the box integral inside doubles the inner exponent from $\alpha\cdot 2^{D_0-1}$ to $\alpha\cdot 2^{D_0}$ before raising to $2^{-(r_0+1)}$, yielding $(\log N)^{-\alpha\cdot 2^{D_0-1-r_0}}$ with $D_0-1\ge 1$) gives
+\[
+ \sup_{|w|\le 1}\left\|\frac{1}{N}\sum_{n=1}^{N} w_n g_y(n)\right\|_{L^2(Y)}^2
+  \le C\Big((\log N)^{-\alpha\cdot 2^{D_0-1-r_0}} + N^{-2^{-(r_0+2)}}\Big).
+\]
+Since $\alpha\cdot 2^{D_0-1-r_0}\ge \alpha\cdot 2^{1-r_0}>1$ whenever $\alpha>2^{r_0-1}$, this bound is summable along every $N_j=\lfloor\rho^j\rfloor$, yielding almost-sure vanishing for each fixed $w\in\ell^\infty(\N)$.
+
+\emph{Step 2: Simultaneous vanishing for all nilsequences for arbitrary $\alpha>0$.}
+Fix $q\ge 1$ and $h=(h_1,\ldots,h_q)\in\N^q$. Expanding the $q$-fold difference of $g_y(n)$ for $f_l=a\otimes\widetilde e_t$ gives
+\[
+ \prod_{\eta\in\{0,1\}^q}\conj^{|\eta|} g_y(n+\eta\cdot h)
+  = \big(A_h(T_l^n x_0)\,B_h(T_l^n y_1)\big)\prod_{m\ne l} F_{m,h}(T_m^n y),
+\]
+where $A_h(x_0):=\prod_{\eta\in\{0,1\}^q}\conj^{|\eta|}a(T_l^{\eta\cdot h}x_0)$ and $F_{m,h}$ are $1$-bounded, and
+\[
+ B_h(y_1):=\prod_{\eta\in\{0,1\}^q}\conj^{|\eta|}\widetilde e_t(T_l^{\eta\cdot h}y_1).
+\]
+Write $B_h=\mu_h+\widetilde B_h$ with $\mu_h:=\E_{\mu_\varphi}[B_h]$ and $\widetilde B_h:=B_h-\mu_h$. Expanding the product of $2^q$ centered exponentials expresses $\widetilde B_h$ as a finite linear combination of at most $2^{2^q}-1$ normalized centered exponentials~\eqref{eq:gexp} supported on a finite window $F_{S,h}\subset G$. Applying Step~1 (via conclusion~(i) at $q=1$, i.e.\ $\|\cdot\|_{U^1([1,N])}\to 0$) to each summand yields a conull set $Y_{q,h}\subseteq Y$ on which the contribution of $\widetilde B_h$ to $\frac{1}{N}\sum_{n=1}^N\prod_\eta\conj^{|\eta|}g_y(n+\eta\cdot h)$ tends to $0$, while the constant-mean term $\mu_h$ has modulus at most $|\mu_h|$ for all $y\in Y$ and $N\ge 1$. On the single conull set $Y_2:=\bigcap_{q\ge 1}\bigcap_{h\in\N^q} Y_{q,h}$,
+\[
+ \limsup_{N\to\infty}\frac{1}{H^q}\sum_{h_1,\ldots,h_q=0}^{H-1}
+  \left|\frac{1}{N}\sum_{n=1}^{N}\prod_{\eta\in\{0,1\}^q}\conj^{|\eta|} g_y(n+\eta\cdot h)\right|
+  \le \frac{q}{H} + \frac{1}{H^q}\sum_{h_1,\ldots,h_q=1}^{H-1}|\mu_h|.
+\]
+To bound $|\mu_h|$, note that for every $\eta\ne\eta'\in\{0,1\}^q$, the map $h\mapsto T_l^{(\eta-\eta')\cdot h}$ is nonconstant in $\bar G$ (as $T_l\notin\Tor(G)$). By Lemma~\ref{lem:malcev}(c) applied to $(0,H)^q\subset(-H,H)^q$, outside a bad set of cardinality at most $C_q H^{q-1/2}$, every pair $\eta\ne\eta'$ satisfies $|T_l^{(\eta-\eta')\cdot h}|_G>H^{\theta_0}$. For $H$ large enough,~\eqref{eq:Wcov} and Lemma~\ref{lem:edgecover} (with $|V|=2^q$) yield $|\mu_h|\le C_{q,F,t}(\log H)^{-\alpha\cdot 2^{q-1}}$ on every good $h\in\{1,\ldots,H-1\}^q$, whence the right-hand side tends to $0$ as $H\to\infty$. By Lemma~\ref{lem:gowers}(d), $\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N \psi(n)\,g_y(n)=0$ simultaneously for every nilsequence $\psi$ of every finite step at every $y\in Y_2$.
+
+\emph{Step 3: Density transfer to all $f_l\in L^\infty(Y)$ with $\E[f_l\mid X_0]=0$.}
+For any finite $F\subset G$ with Borel Gaussian law $\rho_F$ on $\R^F$, real trigonometric polynomials $\sum c_j e^{\mathrm{i}t_j\cdot x}$ are dense in $L^2(\R^F,\rho_F)$: given $\phi_0\in C_c(\R^F)$ and $\varepsilon>0$, pick $R>0$ with $\supp(\phi_0)\subset(-R,R)^F$ and $4\|\phi_0\|_\infty^2\rho_F(\R^F\setminus[-2R,2R]^F)<\varepsilon/2$, extend $\phi_0$ $4R$-periodically to $\R^F$, and take a multidimensional Fej\'er mean $P_M$ on $(\R/4R\Z)^F$ satisfying $\|P_M\|_\infty\le\|\phi_0\|_\infty$ globally and $\sup_{[-2R,2R]^F}|P_M-\phi_0|^2<\varepsilon/2$, giving $\|P_M-\phi_0\|_{L^2(\rho_F)}^2<\varepsilon$; since $C_c(\R^F)$ is dense in $L^2(\R^F,\rho_F)$, density of real trigonometric polynomials follows. Taking the union over finite $F\subset G$, the linear span of centered exponentials~\eqref{eq:gexp} is dense in $L^2_0(X_\varphi,\mu_\varphi)$, so the linear span of elementary tensors $a\otimes\widetilde e_t$ is dense in $L^2(Y,\nu)\ominus L^2(X_0,\mu_0)$. Given any $1$-bounded $f_l\in L^\infty(Y)$ with $\E[f_l\mid X_0]=0$, pick $p_j$ in this linear span with $\|f_l-p_j\|_{L^1(\nu)}\le\|f_l-p_j\|_{L^2(\nu)}\le 2^{-j}$ for all $j\ge 1$. Because Lemma~\ref{lem:gowers}(b)~\eqref{eq:gl1asym} requires \emph{no} $L^\infty$-bound on $p_j$, Birkhoff's ergodic theorem along $T_l$ transfers~(i), (ii), and (when $\alpha>2^{r_0-1}$) the fixed-weight conclusion from $p_j$ to $f_l$, completing part~(a).
+
+\medskip
+\noindent\textbf{Part (b).} Take $X_0$ trivial in part~(a). Because $G$ is torsion-free and $T_1,\ldots,T_k\in G\setminus\{1\}$ are pairwise distinct, every slot $l\in\{1,\ldots,k\}$ satisfies the hypotheses of part~(a) (for $k=1$, apply Case~I with $U=T_1$, $V=1$, and $f_2\equiv 1$). Expanding $f_m=\int f_m\,d\mu_\varphi+(f_m-\int f_m\,d\mu_\varphi)$ over $m=1,\ldots,k$ kills all $2^k-1$ non-constant terms simultaneously for all nilsequences, while the constant term converges by~\cite[Theorem~A]{Leibman}.
+
+\medskip
+\noindent\textbf{Part (c).} Fix $0<\alpha<\frac{1}{2}$, and let $\nu$ be the classical Riesz-product probability measure on $\T$ obtained as the weak-$*$ limit of $d\nu_M(\theta):=\prod_{j=1}^M(1+a_j\cos(2\pi\cdot 3^j\theta))\,dm_\T(\theta)$ with $a_j:=j^{-\alpha}\in(0,1]$. Because every integer $n\in\Z$ has at most one base-$3$ signed representation $n=\sum_{j\in S}\epsilon_j 3^j$ ($S\subset\N$ finite, $\epsilon_j\in\{-1,1\}$), $\hat\nu(0)=1$, $\hat\nu(n)=\prod_{j\in S}(a_j/2)$ when such a representation exists, and $\hat\nu(n)=0$ otherwise; in particular $\hat\nu(-n)=\hat\nu(n)\in[0,1]$ is symmetric and real. For any $n\ne 0$ with representation $S$ and $J:=\max S\ge 1$, $|n|\le\sum_{j=1}^J 3^j<\frac{3}{2}3^J$, so $J\ge c_1\log(2+|n|)$ and $|\hat\nu(n)|\le a_J/2=\frac{1}{2}J^{-\alpha}\le C(\log(2+|n|))^{-\alpha}$. Moreover, $\nu\perp m_\T$: setting $S_M(\theta):=\sum_{j=1}^M a_j\cos(2\pi\cdot 3^j\theta)$ and $B_M:=\sum_{j=1}^M a_j^2\to\infty$ (as $2\alpha<1$), under $m_\T$ we have $\int S_M\,dm_\T=0$ and $\int S_M^2\,dm_\T=\frac{1}{2}B_M$, so $S_M/B_M\to 0$ in $L^2(m_\T)$; under $\nu$, $\int\cos(2\pi\cdot 3^j\theta)\,d\nu=a_j/2$ and for $j\ne j'$, $\int\cos(2\pi\cdot 3^j\theta)\cos(2\pi\cdot 3^{j'}\theta)\,d\nu=(a_j/2)(a_{j'}/2)$ (via the product-to-sum identity and uniqueness of base-$3$ representations), so $\int S_M\,d\nu=\frac{1}{2}B_M$ while $\Var_\nu(S_M)\le B_M$, giving $S_M/B_M\to\frac{1}{2}$ in $L^2(\nu)$. Passing to a common almost-everywhere convergent subsequence proves $\nu\perp m_\T$.
+
+Now define $\varphi:H_3(\Z)\to\R$ by~\eqref{eq:heis_cov}: $\varphi(U^a V^b Z^c):=\mathbf{1}_{a=0}\hat\nu(b)\hat\nu(c)$. Clearly $\varphi(g^{-1})=\varphi(g)\in\R$ (since $(U^a V^b Z^c)^{-1}=U^{-a}V^{-b}Z^{-c-ab}$, so when $a=0$ it is $V^{-b}Z^{-c}$ and $\hat\nu$ is even). To check positive-definiteness, let $g_i=U^{a_i}V^{b_i}Z^{c_i}\in H_3(\Z)$ and $\lambda_i\in\C$ ($1\le i\le M$). Whenever $a_i=a_j=a$, we have $g_i^{-1}g_j=Z^{-c_i}V^{-b_i}U^{-a}U^a V^{b_j}Z^{c_j}=V^{b_j-b_i}Z^{c_j-c_i}$, so grouping by $a\in\Z$ gives
+\[
+ \sum_{i,j=1}^{M}\lambda_i\overline{\lambda_j}\,\varphi(g_i^{-1}g_j)
+  = \sum_{a\in\Z}\int_{\T^2}\left|\sum_{i:\,a_i=a}\lambda_i\,e(b_i\theta_1+c_i\theta_2)\right|^2 d(\nu\otimes\nu)(\theta_1,\theta_2) \ge 0.
+\]
+To check~\eqref{eq:logdecay} for the word metric $|g|_{H_3}$ with respect to $S=\{U^{\pm 1},V^{\pm 1},Z^{\pm 1}\}$: for $a\ne 0$, $\varphi(U^a V^b Z^c)=0$. For $a=0$ ($g=V^b Z^c$), writing $|c|=q^2+r$ ($q=\lfloor\sqrt{|c|}\rfloor$, $0\le r\le 2q$) and $Z^{q^2}=[U^q,V^q]$ (word length $\le 4q$) gives $|V^b Z^c|_{H_3}\le |b|+6\sqrt{|c|}+4$. Hence either $|b|\ge\frac{1}{2}(|g|_{H_3}-4)$ or $6\sqrt{|c|}\ge\frac{1}{2}(|g|_{H_3}-4)$ (giving $|c|\ge\frac{1}{144}(|g|_{H_3}-4)^2$). Since $|\hat\nu|\le 1$, in both cases $|\varphi(V^b Z^c)|=|\hat\nu(b)||\hat\nu(c)|\le C'(\log(2+|g|_{H_3}))^{-\alpha}$.
+
+To prove~(i) and~(ii) directly from $\nu\perp m_\T$: let $\Sigma_L=(\hat\nu(j-k))_{0\le j,k<L}$. Fix $\varepsilon\in[0,1]$, $\eta\in(0,1)$, and $M>0$. Since $\nu\perp m_\T$, pick compact $K\subset\T$ and open $U\supset K$ with $\nu(K)>1-\eta$ and $m_\T(U)<\eta$, and smooth $u\in C^\infty(\T)$ with $-M\le u\le 0$, $u=-M$ on $K$, and $u=0$ outside $U$, so $\bar u:=\int_\T u\,dm_\T\in[-M\eta,0]$. Writing $u(\theta)=\bar u+\sum_{j=1}^\infty(\hat u(j)e(j\theta)+\overline{\hat u(j)}e(-j\theta))$ and $h(\theta):=\bar u+2\sum_{j=1}^\infty\overline{\hat u(j)}e(-j\theta)$, the function $g(\theta):=\exp(h(\theta)-\bar u)$ has an absolutely convergent Fourier series $1+\sum_{j=1}^\infty c_j e(-j\theta)$ and satisfies $|g|=e^{u-\bar u}\le e^{M\eta}$ on $\T$ and $|g|\le e^{-M+M\eta}$ on $K$, whence $\int_\T|g|^2\,d(\nu+\varepsilon m_\T)\le e^{2M\eta}(e^{-2M}+\eta+\varepsilon)$. Approximating $g$ by partial Fourier sums and letting $\eta=M^{-2}\to 0$ yields both:
+\begin{enumerate}
+ \item[\textup{(A)}] Setting $\varepsilon=0$ yields
+ \[
+  \inf_{k\ge 1}\inf_{b_1,\ldots,b_k\in\C}\int_\T\Big|1-\sum_{j=1}^{k} b_j e(-j\theta)\Big|^2 d\nu(\theta) = 0,
+ \]
+ so $1\in\overline{\Span}_{L^2(\nu)}\{e(-j\theta):j\ge 1\}$. Fix $u_0\in H_3(\Z)$. By centrality of $Z$,
+ \[
+  \E\big[Y_{Z^{-c}u_0}Y_{Z^{-c'}u_0}\big] = \varphi(u_0^{-1}Z^{c-c'}u_0) = \varphi(Z^{c-c'}) = \hat\nu(c-c'),
+ \]
+ so $e(c\theta)\mapsto Y_{Z^{-c}u_0}$ is an $L^2$-isometry on the coset $\{Z^{-c}u_0:c\in\Z\}$. Thus $Y_{u_0}$ lies in the $L^2$-closed linear span of $\{Y_{Z^{-c}u_0}:c\le -1\}$, and by iteration in the $L^2$-closed linear span of $\{Y_{Z^{-c}u_0}:c\le -m\}$ (and by symmetry of $\nu$, of $\{Y_{Z^{-c}u_0}:c\ge m\}$) for every $m\ge 1$. For any homomorphism $\phi:\langle U,Z\rangle\to\Z$ with $\phi(Z)\ne 0$ (using $c\le -m$ if $\phi(Z)>0$ and $c\ge m$ if $\phi(Z)<0$), $c\phi(Z)\le -m|\phi(Z)|$, so $Y_{u_0}$ is measurable with respect to $\bigcap_{m\in\Z}\sigma(Y_{g^{-1}u_0}:g\in\langle U,Z\rangle,\;\phi(g)\le m)$, proving the second assertion of~(ii) (and identically on $\langle V,Z\rangle$).
+ \item[\textup{(B)}] For every $\varepsilon\in(0,1]$, the prediction error $d_k(\varepsilon):=\inf_{b_1,\ldots,b_k}\int_\T|1-\sum_{j=1}^k b_j e(-j\theta)|^2\,d(\nu+\varepsilon m_\T)$ decreases to $\varepsilon$ as $k\to\infty$, so Gram--Schmidt orthogonalization yields $\frac{1}{L}\log\det(I_L+\varepsilon^{-1}\Sigma_L)=\frac{1}{L}\sum_{k=0}^{L-1}\log(d_k(\varepsilon)/\varepsilon)\to 0$ as $L\to\infty$. Let $\PP$ be any finite coordinate-grid partition of $X_\varphi$, so $\PP=\bigvee_{u\in F}\PP_u$ for a finite set $F\subset H_3(\Z)$ where each $\PP_u$ is a finite interval partition of the single coordinate $Y_u$ (boundaries have measure $0$ as $Y_u\sim\mathcal{N}(0,1)$). For each fixed $u\in F$, the vector $U_L=(Y_{Z^{-c}u})_{0\le c<L}$ has exact covariance matrix $\Sigma_L$; letting $\tilde\PP_u$ be the same partition applied to $\tilde Y_{Z^{-c}u}=Y_{Z^{-c}u}+\sqrt{\varepsilon}W_c$ with independent i.i.d.\ $\mathcal{N}(0,1)$ noise $W_c$, data processing and subadditivity give
+ \[
+  H\Big(\bigvee_{c=0}^{L-1}T_{Z^c}^{-1}\PP_u\Big)
+   \le \frac{1}{2}\log\det(I_L+\varepsilon^{-1}\Sigma_L) + L\,H(\PP_u\mid\tilde\PP_u).
+ \]
+ Dividing by $L$, letting $L\to\infty$, and then $\varepsilon\downarrow 0$ yields $h_Z(\PP_u)=0$, and subadditivity across $u\in F$ gives $h_Z(\PP)\le\sum_{u\in F}h_Z(\PP_u)=0$. Since the F\o lner boxes $F_N=\{V^b U^a Z^c:|a|,|b|\le N,\;|c|\le N^2\}$ (as well as rectangular F\o lner boxes of $\langle U,Z\rangle$ and $\langle V,Z\rangle$) decompose into translates of $\{Z^c:|c|\le N^2\}$, subadditivity gives $h_{H_3(\Z)}(\PP)\le h_{\langle U,Z\rangle}(\PP)\le h_Z(\PP)=0$ and $h_{\langle V,Z\rangle}(\PP)\le h_Z(\PP)=0$. Because coordinate-grid partitions generate $\B(X_\varphi)$, this proves~(i). Moreover, $h_Z(\PP)=0$ implies $H(\PP\mid\bigvee_{j\ge 1}T_{Z^{\pm j}}^{-1}\PP)=0$ for both signs; for any $\phi:\langle U,Z\rangle\to\Z$ with $\phi(Z)\ne 0$, setting $\sigma_Z:=\operatorname{sgn}(\phi(Z))$ and iterating gives
+ \[
+  \PP \subseteq \bigvee_{j\ge m} T_{Z^{-\sigma_Z j}}^{-1}\PP \subseteq \bigvee_{\phi(g)\le -m} T_g^{-1}\PP \qquad (\forall m\ge 1).
+ \]
+ Hence $\PP\subseteq\TT_\phi(\PP)$, and by $\langle U,Z\rangle$-invariance $\TT_\phi(\PP)=\bigvee_{g\in\langle U,Z\rangle}T_g^{-1}\PP$ (and likewise on $\langle V,Z\rangle$), completing~(ii).
+\end{enumerate}
+Finally,~(iii) is an immediate consequence of part~(b) because $H_3(\Z)$ is torsion-free and $2$-step nilpotent.
+\end{proof}
+
+\section{Quantitative multiple mixing and sharpness}\label{sec:mixing}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixing}]
+\textbf{Part (a).} Scale $f_m$ ($m\ne l$) so that $\|f_m\|_\infty\le 1$, and fix any nonzero $f\in\mathcal{D}$ (rescaled so $\|f\|_\infty\le 1$, adjusting $C_f$ accordingly). Apply Theorem~\ref{thm:engel} (Case~I) or Theorem~\ref{thm:2step} (Case~II). As verified in Step~1 of Theorem~\ref{thm:gaussian}(a), for every pair of distinct box vertices $\xi\ne\xi'\in\{0,1\}^{D_s}$, the map $(v,\mathbf{h})\mapsto g_\xi(v,\mathbf{h})g_{\xi'}(v,\mathbf{h})^{-1}$ is nonconstant in $\bar G=G/\Tor(G)$. By Lemma~\ref{lem:malcev}(c), outside a bad set of tuples $(v,\mathbf{h})\in(-N,N)^{s+1+p_0}$ of fraction at most $C_1 N^{-1/2}$, all $2^{D_s}$ vertices $g_\xi(v,\mathbf{h})$ are pairwise distinct with minimal pairwise separation $\Delta_G(F)\ge N^{\theta_0}$ ($\theta_0=\frac{1}{2c}$). On every good tuple,~\eqref{eq:qmix} bounds the box integral by $C_f(\log(2+N^{\theta_0}))^{-\beta}\le C'_f(\log N)^{-\beta}$.
+
+Substituting into~\eqref{eq:engel_L2}/\eqref{eq:2step_L2} (when $s=0$, where squaring inside and taking $2^{-(r_0+1)}$ outside yields $(\log N)^{-\beta/2^{r_0}}$) and~\eqref{eq:engel_gowers}/\eqref{eq:2step_gowers} (when $s\ge 1$) yields
+\[
+ \sup_{|w|\le 1}\left\|\frac{1}{N}\sum_{n=1}^{N} w_n g_x(n)\right\|_{L^2(X)}^2
+  \le C''_f\Big((\log N)^{-\beta/2^{r_0}} + N^{-2^{-(r_0+2)}}\Big) \qquad (s=0),
+\]
+and
+\[
+ \int_X \|\tilde g_{x,N}\|_{U^{s+1}([1,N])}^{2^{s+1}}\,d\mu(x)
+  \le C''_{s,f}\Big((\log N)^{-\beta/2^{r_0}} + N^{-2^{-(r_0+1)}}\Big) \qquad (s\ge 1).
+\]
+Since $\beta/2^{r_0}>1$, both bounds are summable along every lacunary $N_j=\lfloor\rho^j\rfloor$ ($\rho\in(1,2)\cap\Q$). By Beppo Levi's theorem and Lemma~\ref{lem:gowers}(c), we obtain almost-sure vanishing for every fixed $w\in\ell^\infty(\N)$ when $s=0$, and $\lim_{N\to\infty}\|\tilde g_{x,N}\|_{U^{s+1}([1,N])}=0$ almost surely when $s\ge 1$. If~\eqref{eq:qmix} holds for infinitely many $s\ge 1$, Gowers monotonicity~\eqref{eq:gmon} gives $\lim_{N\to\infty}\|\tilde g_{x,N}\|_{U^q([1,N])}=0$ for all $q\ge 1$ on a single conull set. Linearity, density of $\Span(\mathcal{D})$ in $L^2_0(X,\mu)$, the asymmetric $L^1$-stability inequality~\eqref{eq:gl1asym} (requiring no $L^\infty$-bound on approximants), and Birkhoff's ergodic theorem along $T_l$ transfer all conclusions to every $f_l\in L^\infty(X)$ with $\int_X f_l\,d\mu=0$. Finally, whenever $\lim_{N\to\infty}\|\tilde g_{x,N}\|_{U^q([1,N])}=0$ for all $q\ge 1$, for every real polynomial $P\in\R[n]$ of degree $q-1$, multiplying $\tilde g_{x,N}(n)$ by $e(P(n))$ leaves $\|\cdot\|_{U^q([1,N])}$ unchanged (since the $q$-th finite difference of $P$ vanishes identically), so~\eqref{eq:gmon} yields
+\[
+ \left|\frac{1}{N}\sum_{n=1}^{N} e(P(n))\,g_x(n)\right|
+  = \|e(P(\cdot))\tilde g_{x,N}\|_{U^1([1,N])}
+  \le 2^{(q-1)/4}\|\tilde g_{x,N}\|_{U^q([1,N])} \longrightarrow 0
+\]
+simultaneously for all polynomials $P\in\R[n]$ of every degree.
+
+\medskip
+\noindent\textbf{Part (b).} Let $(X_1,\mu_1)$ be the fair Bernoulli shift $\{-1,1\}^\Z$ with shift $S$, and let $H_3(\Z)$ act on $X_1$ via the quotient homomorphism $U^a V^b Z^c\mapsto a+b\in\Z$, so $T_U^{(1)}=S$, $T_V^{(1)}=S$, and $T_Z^{(1)}=\id_{X_1}$. Let $(X_2,\mu_2,H_3(\Z))$ be the fair Bernoulli shift $\{-1,1\}^{H_3(\Z)}$ with product measure and left-shift action, and equip $X:=X_1\times X_2$ with $\mu:=\mu_1\otimes\mu_2$ and the diagonal $H_3(\Z)$-action (which is faithful because the $X_2$-component is faithful). Consider the homomorphism $\phi:\langle U,Z\rangle\to\Z$ defined by $\phi(U^a Z^c)=a$ (so $\phi(U)=1\ne 0$ while $\phi(Z)=0$), and the $\langle U,Z\rangle$-covariant $\phi$-filtration
+\[
+ \F_m := \sigma\big((x_1)_n : n\le m\big)\otimes\{\emptyset,X_2\} \qquad (m\in\Z)
+\]
+(indeed, $T_U^{-1}\F_m=\F_{m+1}$ since $(T_U^{(1)} x_1)_n=(x_1)_{n+1}$, and $T_Z^{-1}\F_m=\F_m$ since $T_Z^{(1)}=\id_{X_1}$). By Kolmogorov's $0$-$1$ law, $\F_{-\infty}=\{\emptyset,X\}$. Moreover, both $T_U^{(1)}=S$ on $X_1$ and $T_U^{(2)}$ on $X_2$ (indexed by $\langle U\rangle$-cosets in $H_3(\Z)$) are Bernoulli shifts, so $T_U=T_U^{(1)}\times T_U^{(2)}$ on $X=X_1\times X_2$ is itself a Bernoulli shift and therefore has trivial Pinsker factor $\Pi_{\langle U\rangle}(X)=\{\emptyset,X\}$. Thus for $f_1(x_1,x_2):=f_2(x_1,x_2):=(x_1)_0$ we have $\E[f_1\mid\F_{-\infty}]=\E[f_1\mid\Pi_{\langle U\rangle}(X)]=\E[f_1]=0$. Yet for every $n\in\Z$ and every $(x_1,x_2)\in X$,
+\[
+ f_1(T_U^n(x_1,x_2))\,f_2(T_V^n(x_1,x_2)) = (x_1)_n\cdot(x_1)_n = (x_1)_n^2 = 1. \qedhere
+\]
+\end{proof}
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{10}
+
+\bibitem{DonosoSun}
+S.~Donoso and W.~Sun,
+\emph{Pointwise convergence of some multiple ergodic averages},
+Adv.\ Math.\ \textbf{330} (2018), 946--996.
+
+\bibitem{GoelCommuting}
+D.~Goel,
+\emph{Finite-Scale Box Seminorms Control Gowers Uniformity for Commuting Maps},
+Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25839070}{doi:10.5281/zenodo.25839070}
+
+\bibitem{Host}
+B.~Host,
+\emph{Ergodic seminorms for commuting transformations and applications},
+Studia Math.\ \textbf{195} (2009), no.~1, 31--49.
+
+\bibitem{HK05}
+B.~Host and B.~Kra,
+\emph{Nonconventional ergodic averages and nilmanifolds},
+Ann.\ of Math.\ (2) \textbf{161} (2005), no.~1, 397--488.
+
+\bibitem{HK}
+B.~Host and B.~Kra,
+\emph{Uniformity seminorms on $\ell^\infty$ and applications},
+J.\ Anal.\ Math.\ \textbf{108} (2009), 219--276.
+
+\bibitem{HSY}
+W.~Huang, S.~Shao, and X.~Ye,
+\emph{Pointwise convergence of multiple ergodic averages and strictly ergodic models},
+J.\ Anal.\ Math.\ \textbf{139} (2019), 265--305.
+
+\bibitem{Leibman}
+A.~Leibman,
+\emph{Pointwise convergence of ergodic averages for polynomial sequences of translations on a nilmanifold},
+Ergodic Theory Dynam.\ Systems \textbf{25} (2005), no.~1, 201--213.
+
+\bibitem{Tao}
+T.~Tao,
+\emph{Norm convergence of multiple ergodic averages for commuting transformations},
+Ergodic Theory Dynam.\ Systems \textbf{28} (2008), no.~2, 657--688.
+
+\bibitem{Walsh}
+M.~N.~Walsh,
+\emph{Norm convergence of nilpotent ergodic averages},
+Ann.\ of Math.\ (2) \textbf{175} (2012), no.~3, 1667--1688.
+
+\end{thebibliography}
+
+\end{document}
