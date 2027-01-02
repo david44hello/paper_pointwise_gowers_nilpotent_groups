@@ -1,0 +1,33 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "NilpotentGowers",
+  "theorem_names": [
+    "NilpotentGowers.Statements.thm_engel_a",
+    "NilpotentGowers.Statements.thm_engel_b",
+    "NilpotentGowers.Statements.thm_2step",
+    "NilpotentGowers.Statements.thm_halfspace_a_caseI",
+    "NilpotentGowers.Statements.thm_halfspace_a_caseII",
+    "NilpotentGowers.Statements.thm_halfspace_b_caseI",
+    "NilpotentGowers.Statements.thm_halfspace_b_caseII",
+    "NilpotentGowers.Statements.cor_pinsker_a_caseI",
+    "NilpotentGowers.Statements.cor_pinsker_a_caseII",
+    "NilpotentGowers.Statements.cor_pinsker_b",
+    "NilpotentGowers.Statements.cor_pinsker_b_bernoulli",
+    "NilpotentGowers.Statements.thm_solenoid_a",
+    "NilpotentGowers.Statements.thm_solenoid_b",
+    "NilpotentGowers.Statements.thm_solenoid_c",
+    "NilpotentGowers.Statements.thm_gaussian_a_caseI",
+    "NilpotentGowers.Statements.thm_gaussian_a_caseII",
+    "NilpotentGowers.Statements.thm_gaussian_b",
+    "NilpotentGowers.Statements.thm_gaussian_c",
+    "NilpotentGowers.Statements.thm_mixing_a_caseI",
+    "NilpotentGowers.Statements.thm_mixing_a_caseII",
+    "NilpotentGowers.Statements.thm_mixing_b"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
