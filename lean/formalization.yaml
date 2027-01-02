@@ -1,0 +1,158 @@
+version: v0.4
+project:
+  name: Commutator-Box Peeling for Bilinear and Two-Step Nilpotent Ergodic Averages (given Host-Kra and Leibman)
+  description: Formalizes all twenty-one main theorem and corollary statements of commutator-box peeling for non-abelian nilpotent multiple ergodic averages and finite-interval Gowers uniformity norms. Theorems 2(a) and 2(b) establish the exact c-step Engel-commutator Gowers U^(s+1)([1,N]) and uniformly weighted L^2 box bounds with constant 2^(s+2) independent of c. Theorem 3 establishes the two-phase k-fold central-box reduction for 2-step nilpotent groups into the centralizer C_G(T_l) (and into <T_l, Z(G)> when no other T_m commutes with T_l). Theorems 5(a) and 5(b) (Cases I and II) establish quantitative N^(-gamma) Gowers decay, pointwise Gowers uniformity, fixed-weight a.e. vanishing, and (given Host-Kra 2009) simultaneous nilsequence vanishing for H-covariant phi-martingale differences under subgroup transversality. Corollaries 6(a) and 6(b) establish abelian-subgroup Pinsker factor reduction Pi_H(X) and (given Host-Kra 2009 and Leibman 2005) simultaneous nilsequence convergence for K-subgroup actions and Bernoulli shifts of countable torsion-free c-step nilpotent groups. Theorems 7(a)-(c) construct a faithful zero-H_3(Z)-entropy automorphism action on the solenoid product Sigma_6^Z with explicit trivial-tail covariant filtrations and (given Host-Kra 2009 and Leibman 2005) simultaneous nilsequence convergence. Theorems 8(a)-(c) combine Mal'cev polynomial coordinates with exact Gaussian edge-cover boosting to establish product factor reduction, simultaneous nilsequence convergence for stationary real Gaussian actions with arbitrary logarithmic decay alpha > 0 (fixed arbitrary bounded weights for alpha > 2^(r_0-1)), and an explicit zero-entropy singular Riesz-product Gaussian H_3(Z)-action with full finite coordinate-grid half-space tails on <U, Z> and <V, Z>. Theorems 9(a) (Cases I and II) and 9(b) establish a quantitative multiple-mixing criterion with polynomial-phase vanishing and a sharpness counterexample for commutator transversality. Ten of the twenty-one compared statements are unconditional; eleven take Host-Kra (2009) and/or Leibman (2005) as explicit Prop hypotheses, with zero custom axioms and zero steps of the paper's proofs assumed.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.DS, math.GR, math.PR]
+  msc2020: [37A30, 37A15, 37A25, 37A35]
+sources:
+- title: Bilinear and Two-Step Nilpotent Ergodic Averages Collapse into Centralizer Boxes
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25853257
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25853257
+  relationship: formalizes
+  note: Numbering and scope follow version 1, DOI 10.5281/zenodo.25853258 (https://zenodo.org/records/25853258).
+- title: Uniformity seminorms on l^infty and applications
+  authors: [Bernard Host, Bryna Kra]
+  id: 10.1007/s11854-009-0024-1
+  type: paper
+  location: https://doi.org/10.1007/s11854-009-0024-1
+  relationship: other
+  note: Explicit Prop hypothesis HostKraNilsequenceCriterion (Proposition 2.2 and Corollary 2.14, J. Anal. Math. 108 (2009), 219-276) used for nilsequence orthogonality at order q >= 2 in thm_halfspace_b_caseI/II, cor_pinsker_a_caseI/II, cor_pinsker_b, cor_pinsker_b_bernoulli, thm_solenoid_c, thm_gaussian_a_caseI/II, thm_gaussian_b, and thm_gaussian_c(iii).
+- title: Pointwise convergence of ergodic averages for polynomial sequences of translations on a nilmanifold
+  authors: [Amnon Leibman]
+  id: 10.1017/S0143385704000215
+  type: paper
+  location: https://doi.org/10.1017/S0143385704000215
+  relationship: other
+  note: Explicit Prop hypothesis LeibmanNilsequenceLimit (Theorem A, Ergodic Theory Dynam. Systems 25 (2005), no. 1, 201-213) used for convergence of nilsequence Cesaro averages in cor_pinsker_b, cor_pinsker_b_bernoulli, thm_solenoid_c, thm_gaussian_b, and thm_gaussian_c(iii).
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: NilpotentGowers
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: Commutator-Box Peeling for Bilinear and Two-Step Nilpotent Ergodic Averages (given Host-Kra and Leibman)
+  abstract: Lean 4 formalization of all twenty-one main theorem and corollary statements (Theorems 2, 3, 5, Corollary 6, and Theorems 7-9) and fourteen supporting lemmas (Lemmas 11-15) of commutator-box peeling for nilpotent ergodic averages, using only Lean's three standard axioms with two explicit published nilsequence hypotheses (Host-Kra 2009 and Leibman 2005) and zero custom axioms.
+status:
+  scope: All twenty-one numbered main theorem and corollary statements (Theorems 2(a)-(b), 3, 5(a)-(b) Cases I-II, Corollaries 6(a)-(b) including Bernoulli shifts, Theorems 7(a)-(c), 8(a)-(c) Cases I-II, and 9(a)-(b) Cases I-II) are compared in RegistryChallenge.lean and proved in NilpotentGowers. Ten are completely unconditional and eleven take HostKraNilsequenceCriterion (Host-Kra 2009) and/or LeibmanNilsequenceLimit (Leibman 2005) as explicit Prop hypotheses. All fourteen supporting statements (Definition 1 subgroup properties and Lemmas 11-15) are also proved in the library. Zero custom axioms and zero steps of this paper's proofs are assumed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: IsBasicNilsequence quantifies over d-step nilpotent topological groups N_0 in Type 0 with discrete cocompact subgroup Gamma rather than encoding a finite-dimensional Lie group structure. In Case II of Theorems 5(a), 8(a), and 9(a), the (G, k, T, l)-dependent exponents r_0 (and t_0, L in Theorem 9(a)) are existentially quantified per theorem rather than linked by a named function to Theorem 3. Bounded observables use measurable everywhere-bounded representatives. Two published nilsequence results (Host-Kra 2009 and Leibman 2005) are passed explicitly as Prop hypotheses where nilsequence convergence is deduced; zero steps of this paper's proofs and zero custom axioms are assumed.
+review:
+  status: machine-checked
+  reviewers: []
+  notes: "Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: NilpotentGowers.Statements
+  statements:
+  - source: Theorem 2(a). Exact c-step Engel-commutator Gowers U^(s+1)([1,N]) box bound with constant 2^(s+2) independent of c and exponent 2^(-r).
+    lean: NilpotentGowers.Statements.thm_engel_a
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 2(b). Uniformly weighted L^2 Engel-commutator peeling bound over all 1-bounded weights with exponent 2^(-(r+1)).
+    lean: NilpotentGowers.Statements.thm_engel_b
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 3. Two-phase k-fold central-box reduction for 2-step nilpotent groups into C_G(T_l) (and into <T_l, Z(G)> when no other T_m commutes with T_l) with s-independent Gowers U^(s+1) and uniformly weighted L^2 bounds.
+    lean: NilpotentGowers.Statements.thm_2step
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 5(a) (Case I). Quantitative N^(-gamma) Gowers U^(s+1) and uniformly weighted L^2 decay for H_(U,V)-covariant phi-martingale differences with 1-transverse phi.
+    lean: NilpotentGowers.Statements.thm_halfspace_a_caseI
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 5(a) (Case II). Quantitative N^(-gamma) Gowers U^(s+1) and uniformly weighted L^2 decay for H-covariant phi-martingale differences on 2-step k-tuples.
+    lean: NilpotentGowers.Statements.thm_halfspace_a_caseII
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 5(b) (Case I). Pointwise Gowers U^q uniformity and fixed-weight vanishing (unconditional), plus simultaneous nilsequence vanishing (given Host-Kra 2009), for c-step pairs.
+    lean: NilpotentGowers.Statements.thm_halfspace_b_caseI
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 5(b) (Case II). Pointwise Gowers U^q uniformity and fixed-weight vanishing (unconditional), plus simultaneous nilsequence vanishing (given Host-Kra 2009), for 2-step k-tuples.
+    lean: NilpotentGowers.Statements.thm_halfspace_b_caseII
+    module: RegistryChallenge
+    status: proved
+  - source: Corollary 6(a) (Case I). Existence of 1-transverse phi and reduction to the abelian-subgroup Pinsker factor Pi_H(X) for finitely generated abelian H_(U,V) (given Host-Kra 2009 for nilsequence vanishing).
+    lean: NilpotentGowers.Statements.cor_pinsker_a_caseI
+    module: RegistryChallenge
+    status: proved
+  - source: Corollary 6(a) (Case II). Existence of l-transverse phi and reduction to the abelian-subgroup Pinsker factor Pi_H(X) for finitely generated abelian H on 2-step k-tuples (given Host-Kra 2009 for nilsequence vanishing).
+    lean: NilpotentGowers.Statements.cor_pinsker_a_caseII
+    module: RegistryChallenge
+    status: proved
+  - source: Corollary 6(b). Simultaneous-nilsequence convergence for torsion-free c-step nilpotent actions whose relevant finitely generated abelian subgroups H_l have trivial Pinsker factor (given Host-Kra 2009 and Leibman 2005).
+    lean: NilpotentGowers.Statements.cor_pinsker_b
+    module: RegistryChallenge
+    status: proved
+  - source: Corollary 6(b) (Bernoulli). Simultaneous-nilsequence convergence for Bernoulli shifts of countable torsion-free c-step nilpotent groups (given Host-Kra 2009 and Leibman 2005).
+    lean: NilpotentGowers.Statements.cor_pinsker_b_bernoulli
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 7(a). Explicit faithful measure-preserving continuous automorphism action of H_3(Z) on Sigma_6^Z with zero H_3(Z)-entropy.
+    lean: NilpotentGowers.Statements.thm_solenoid_a
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 7(b). Explicit trivial-tail covariant filtrations on C_(H_3(Z))(T) for a != 0 and on <T> for T in <V, Z> \ {1}.
+    lean: NilpotentGowers.Statements.thm_solenoid_b
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 7(c). Simultaneous-nilsequence convergence on the zero-entropy solenoid action for pairwise distinct k-tuples in H_3(Z) \ {1} with at most one element in <V, Z> (given Host-Kra 2009 and Leibman 2005).
+    lean: NilpotentGowers.Statements.thm_solenoid_c
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 8(a) (Case I). Product factor reduction on X_0 x X_phi for c-step pairs with arbitrary logarithmic decay alpha > 0 and fixed bounded weights for alpha > 2^(r-1) (given Host-Kra 2009 for nilsequence vanishing).
+    lean: NilpotentGowers.Statements.thm_gaussian_a_caseI
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 8(a) (Case II). Product factor reduction on X_0 x X_phi for 2-step k-tuples with arbitrary logarithmic decay alpha > 0 and fixed bounded weights for alpha > 2^(r_0-1) (given Host-Kra 2009 for nilsequence vanishing).
+    lean: NilpotentGowers.Statements.thm_gaussian_a_caseII
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 8(b). Simultaneous-nilsequence convergence on stationary real Gaussian actions of torsion-free finitely generated c-step nilpotent groups with any logarithmic decay alpha > 0 (given Host-Kra 2009 and Leibman 2005).
+    lean: NilpotentGowers.Statements.thm_gaussian_b
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 8(c). Zero-entropy singular Riesz-product Gaussian H_3(Z)-action for 0 < alpha < 1/2 with zero entropies on H_3(Z), <U, Z>, <V, Z>, full coordinate and finite coordinate-grid half-space tails, and simultaneous nilsequence convergence for k >= 2 (given Host-Kra 2009 and Leibman 2005 for part (iii) only).
+    lean: NilpotentGowers.Statements.thm_gaussian_c
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 9(a) (Case I). Quantitative multiple mixing at order 2^(s+2) with beta > 2^r implies fixed-weight, Gowers U^(s+1), and simultaneous U^q and polynomial-phase vanishing.
+    lean: NilpotentGowers.Statements.thm_mixing_a_caseI
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 9(a) (Case II). Quantitative multiple mixing at order 2^(s+1+t_0+L) with beta > 2^(r_0) for 2-step k-tuples implies fixed-weight, Gowers U^(s+1), and simultaneous U^q and polynomial-phase vanishing.
+    lean: NilpotentGowers.Statements.thm_mixing_a_caseII
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 9(b). Sharpness of commutator transversality via faithful H_3(Z)-action with phi(U) = 1, phi(Z) = 0, trivial tail and <U>-Pinsker orthogonality, yet f_1(U^n x) f_2(V^n x) = 1 identically.
+    lean: NilpotentGowers.Statements.thm_mixing_b
+    module: RegistryChallenge
+    status: proved
